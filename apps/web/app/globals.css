@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+/* Scan shared UI components for class names. Design tokens arrive in Phase 2. */
+@source "../../../packages/ui/src";

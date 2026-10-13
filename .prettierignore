@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+node_modules/
+.next/
+.turbo/
+dist/
+# Architecture documents are authored as-is; do not reformat.
+docs/

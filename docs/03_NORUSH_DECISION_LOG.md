@@ -15,6 +15,7 @@ Internal packages are referenced with workspace: dependencies.
 Notes
 Development tooling only; not an application framework or architectural layer.
 Do not introduce Nx or another monorepo orchestration tool.
+Dependency build scripts are denied by default; any allowed script is listed explicitly under allowBuilds in pnpm-workspace.yaml.
 
 ADR-002 — Version baselines
 Status: Approved (Phase 1, 13 October 2026)
