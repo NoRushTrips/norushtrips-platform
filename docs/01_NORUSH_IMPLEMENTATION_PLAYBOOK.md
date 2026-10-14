@@ -120,26 +120,26 @@ Translate the approved NoRush brand system into reusable code.
 Design tokens
 
 Colours
-Alabaster #FAF9F6
+Mist #EEF2F1
 White #FFFFFF
-Limestone #F2F4F5
-Obsidian #141716
-Rich Slate #3F4743
-Lichen Grey #737B76
-Terracotta Coral #E07B67
+Cloud #D8DEE3
+Ink #1D2430
+Dusk #4E5664
+Terracotta #C8664A
+Terracotta Deep #A9503A
 
 Typography
-Newsreader — editorial/headline voice
-Inter — body, navigation, forms, metadata and UI
+Outfit — single family: Light (300) headlines, Regular (400) body/UI, Medium (500) buttons and labels
+Type scale: Display 84 · H1 56 · H2 40 · H3 26 · Body L 19 · Body 16 · Small 13 · Eyebrow 13
 
 Brand principle
-Quiet premium / editorial
-Generous whitespace
-Flat composition
-Minimal borders
+Calm, airy and contemporary (direction C4)
+Generous whitespace, 8 px spacing rhythm
+White cards on Mist with thin Cloud borders
 Minimal/no shadows
-Terracotta used sparingly
-Primary CTA generally Obsidian background with white text
+Corners: 14 px buttons, 12 px inputs, 18 px cards/images, pills for tags and the pause CTA
+Terracotta used sparingly; Terracotta Deep for accent buttons/text
+Plan Your Trip uses the pause button (‖); other primary buttons are Ink with white text
 
 Claude Prompt
 Implement the NoRush design system in packages/ui and apps/web.
@@ -160,7 +160,8 @@ Create:
 - image aspect-ratio utilities
 - accessible focus states
 
-Use Newsreader for editorial headings and Inter for UI/body text.
+Use Outfit for all text (Light for headings, Regular for UI/body).
+Build the pause-button CTA (Plan Your Trip) as a reusable component.
 
 Do not build pages yet.
 Do not create page-specific CSS.
@@ -307,7 +308,7 @@ Approved hero:
 Headline: Time well travelled.
 Supporting copy:
 Thoughtfully paced journeys that give you more time to experience a place — and less reason to rush through it.
-Primary CTA: Plan Your Trip →
+Primary CTA: Plan Your Trip (pause button)
 Secondary CTA: Explore Journeys
 
 Approved editorial statement:

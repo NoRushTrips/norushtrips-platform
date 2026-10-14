@@ -75,7 +75,7 @@ Show moments, not checklists.
 Photography: lived-in, not checked-off.
 
 Primary CTA
-Plan Your Trip →
+Plan Your Trip — presented as the pause button (‖), see 09.
 
 05 — ABOUT NORUSH
 
@@ -112,34 +112,47 @@ Overly poetic, aloof, preachy, anti-tourist, luxury-for-luxury’s-sake, or as i
 
 07 — VISUAL IDENTITY
 
-Primary logo direction
-Direction #3 is locked for now: upright “No” contrasted with forward-moving italic “rush.” The concept is calm versus momentum. Production artwork still requires final kerning, underline weight, spacing and exact colour refinement.
+Primary logo
+The nr monogram (approved weight: Bold). A lowercase “n” and “r” drawn as arches, with even, round-ended strokes, followed by a single dot. The arches suggest doorways and places worth stepping into and staying in; the dot is the pause. Production artwork still requires final vector drawing, spacing and optical-size adjustments.
+
+Wordmark
+“no rush” — lowercase, Outfit Regular, slight positive tracking (about +4%). The wordmark is always lowercase; in running text the brand name remains “NoRush”.
 
 Logo hierarchy
-Primary: No + rush.
-Compact: stacked No / rush.
-Micro mark: Nr.
-Graphic motif: spaced forward chevrons >   >, used as a supporting device rather than the main logo.
+Primary: nr monogram + “no rush” wordmark, horizontal.
+Stacked: monogram above the wordmark, for square formats, posters, merchandise and the site footer.
+Monogram alone: app icon, social avatar, favicon and small sign-offs. The stroke gets slightly heavier as the size decreases so the arches never thin out.
+Supporting motif: the pause symbol ‖, used for the Plan Your Trip CTA and selected moments such as a “Pause · [Destination]” social series. Never used as the logo.
+
+Logo colour
+Primary: Ink monogram and wordmark with a Terracotta dot, on Mist or White.
+Reversed: Mist or White on Ink, with a Terracotta dot.
+One-colour: the dot takes the same colour as the letters, for stamps, embossing and single-ink print.
+Clear space: at least twice the dot’s diameter on every side.
 
 Tagline lockup
 Time well travelled. is used selectively rather than mechanically under the logo in every application.
 
 Core colour system
-Alabaster — #FAF9F6 — primary canvas
-White — #FFFFFF — elevated surfaces
-Limestone — #F2F4F5 — muted secondary surfaces
-Obsidian — #141716 — primary ink / dark CTA
-Rich Slate — #3F4743 — body copy
-Lichen Grey — #737B76 — metadata / secondary text
-Terracotta Coral — #E07B67 — restrained accent
+Mist — #EEF2F1 — primary canvas
+White — #FFFFFF — cards, panels and form fields
+Cloud — #D8DEE3 — borders, tints and image placeholders
+Ink — #1D2430 — primary text, primary CTA and dark sections
+Dusk — #4E5664 — secondary text, captions and metadata
+Terracotta — #C8664A — logo dot, underlines, markers and active states (decorative; not for small text)
+Terracotta Deep — #A9503A — accent buttons and accent text (meets WCAG AA on Mist and with white text)
 
 Colour principle
-Approximately 75–80% light canvas, 15–20% dark typography/structure, and 5% or less Terracotta accent. The accent should behave like an editor’s annotation, not a dominant brand block.
+Approximately 80% Mist and White, 15% Ink and Dusk, and 5% or less Terracotta. The accent should behave like an editor’s annotation, not a dominant brand block.
 
 Typography
-Newsreader — editorial headlines, destination titles, pull-quotes and narrative emphasis.
-Inter — body copy, navigation, buttons, forms, metadata and UI.
-The logo wordmark is treated as a separate identity treatment.
+Outfit — a single family for the whole system.
+Light (300) — display and headlines.
+Regular (400) — body copy, navigation, forms and UI.
+Medium (500) — buttons, labels and eyebrows.
+
+Type scale
+Display 84 · H1 56 · H2 40 · H3 26 · Body L 19 · Body 16 · Small 13 · Eyebrow 13 (uppercase, +16% tracking).
 
 08 — PHOTOGRAPHY & ART DIRECTION
 
@@ -164,21 +177,25 @@ The destination supplies the colour. The NoRush interface remains quiet and cons
 09 — DIGITAL & UI PRINCIPLES
 
 Visual territory
-Quiet Premium / Editorial.
+Calm, airy and contemporary.
 
 Reference direction
-The Stitch editorial-home direction is the primary visual reference: architectural restraint, generous negative space, soft paper-like surfaces, typographic precision and restrained interaction.
+Website direction C4 (Mist, Ink & Terracotta), chosen in the October 2026 website branding exercise: airy layouts, one clean sans-serif, soft rounded shapes and a single warm accent.
 
 Core interface rules
-Use Alabaster / soft off-white as the dominant canvas.
-Use generous horizontal gutters and vertical breathing room.
+Use Mist as the dominant canvas; White for cards, panels and form fields.
+Use generous horizontal gutters and vertical breathing room, on an 8 px spacing rhythm.
 Let typography and photography do most of the visual work.
-Use flat editorial cards with subtle hairlines and minimal shadow.
-Use rounded pills selectively for utilities; avoid turning the interface into a SaaS-style system.
-Primary CTA: Obsidian background with white text.
-Use Terracotta sparingly for arrows, markers, active states, quotation marks and micro-interactions.
+Cards: White on Mist with a thin Cloud border and minimal shadow.
+Corners: 14 px for buttons, 12 px for form fields, 18 px for cards and images, pills for tags and the pause CTA. Keep pills to utilities; avoid turning the interface into a SaaS-style system.
+Primary CTA (Plan Your Trip): the pause button — an Ink-outlined pill holding an Ink circle with the ‖ symbol in Terracotta, followed by the label. Reserved for Plan Your Trip so it stays distinctive.
+Primary button (other actions): Ink background with white text.
+Accent button: Terracotta Deep background with white text, at most once per page.
+Text links: Ink with a Terracotta underline.
+Use Terracotta sparingly for the logo dot, underlines, markers, active states and micro-interactions.
 Use thin, restrained, geometric iconography.
 Avoid colourful generic travel icons, decorative clutter and aggressive conversion popups.
+Text and accent text meet WCAG AA contrast; Terracotta (#C8664A) is never used for small text.
 
 Design principle
 Space first. Typography second. Photography third. UI last.
@@ -186,7 +203,7 @@ Space first. Typography second. Photography third. UI last.
 10 — APPLICATION STATUS
 
 Website visual direction
-Locked around the Stitch reference and the NoRush brand system.
+Locked on direction C4 (Mist, Ink & Terracotta, Outfit) and the NoRush brand system. Working designs: the “No Rush Logo” design canvas (Logo and Website pages).
 
 Instagram
 Pending: profile treatment, bio, highlight covers and social design rules.
@@ -227,8 +244,8 @@ Easy to trust
 
 12 — OPEN ITEMS / NEXT
 
-Finalize production logo artwork.
-Create final compact and micro logo assets.
+Finalize production logo artwork (nr monogram vector drawing).
+Create final stacked and monogram-only logo assets.
 Define favicon and social-avatar files.
 Create Instagram application system.
 Create itinerary / quotation system.
@@ -245,16 +262,16 @@ Naming format
 NoRush_[Asset]_[Variant]_[Colour/Use]_v01.ext
 
 Examples
-NoRush_Logo_Primary_Horizontal_Obsidian_v01.svg
+NoRush_Logo_Primary_Horizontal_Ink_v01.svg
 NoRush_Logo_Primary_Horizontal_White_v01.svg
-NoRush_Logo_Compact_Obsidian_v01.png
-NoRush_MicroMark_Nr_Terracotta_v01.svg
+NoRush_Logo_Stacked_Ink_v01.png
+NoRush_Monogram_nr_Ink_v01.svg
 NoRush_Instagram_Carousel_TextLed_v01.canva
 NoRush_Itinerary_Japan_Template_v01.pdf
 
 Rules
 Use “NoRush” consistently at the start of production asset names.
-Use clear functional descriptors: Primary, Compact, MicroMark, Instagram, Itinerary, EmailSignature.
+Use clear functional descriptors: Primary, Stacked, Monogram, Instagram, Itinerary, EmailSignature.
 Use two-digit versions: v01, v02, v03. Never use FINAL, final-final, latest, new, revised or similar labels.
 Approved production assets remain in the approved/master folders; working iterations stay outside those folders.
 Create a new version only when the asset itself changes. Do not create a new version merely because it was downloaded again.

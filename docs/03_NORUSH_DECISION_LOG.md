@@ -68,6 +68,20 @@ Git initialised; baseline commit made before application development.
 Docs/ renamed to docs/ — /docs is the canonical repository path.
 Standard files: .gitignore, .editorconfig, .env.example, README.md.
 
+ADR-007 — Visual identity: nr monogram and website direction C4
+Status: Approved (pre-Phase 2, 14 October 2026)
+Decision
+Logo: the lowercase nr arch monogram (Bold) with a Terracotta dot, paired with a lowercase “no rush” wordmark in Outfit. Replaces the earlier upright “No” / italic “rush” direction, the “Nr.” micro mark and the chevron motif.
+Supporting motif: the pause symbol ‖. The Plan Your Trip CTA is presented as the pause button; the symbol is never used as the logo.
+Website direction C4: Mist #EEF2F1 canvas, White, Cloud #D8DEE3, Ink #1D2430, Dusk #4E5664, Terracotta #C8664A (decorative), Terracotta Deep #A9503A (accent buttons/text, WCAG AA).
+Typography: Outfit as the single typeface. Replaces Newsreader + Inter.
+Supersedes the Alabaster/Obsidian/Terracotta Coral palette and the Stitch editorial-home reference.
+Unchanged
+Brand idea, tagline (Time well travelled.), messaging, voice, photography direction and guardrails in 02_NORUSH_BRAND_SYSTEM.md.
+Notes
+Source of truth: 02_NORUSH_BRAND_SYSTEM.md sections 07 and 09. Working designs live in the “No Rush Logo” design canvas.
+Production vector artwork for the monogram is still to be drawn.
+
 ---
 
 Still open (from blueprint §29 and Phase 0 review)
@@ -76,4 +90,4 @@ Location of Supabase migrations relative to packages/database (decide in Phase 9
 Ways to Travel tagging on the Journey model (decide before Phase 8/9).
 Fixed-departure sales path vs. the Booking → accepted QuoteVersion invariant (decide before Phase 13/14).
 journey_number format, indicative_price currency, public display of selling modes/departures.
-Stitch visual references and production logo assets (needed from Phase 2/3).
+Production logo assets — final vector artwork of the nr monogram (needed from Phase 2/3). Visual direction resolved by ADR-007.

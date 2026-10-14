@@ -511,20 +511,22 @@ EditorialStatement
 CTASection
 PlanTripForm
 
-Approved visual system
-Quiet premium / editorial
+Approved visual system (direction C4 — see 02_NORUSH_BRAND_SYSTEM.md and ADR-007)
+Calm, airy and contemporary
 Generous whitespace
-Alabaster #FAF9F6
-Obsidian #141716
-Rich Slate #3F4743
-Lichen Grey #737B76
-Terracotta #E07B67
-Newsreader for editorial/headline voice
-Inter for body/UI
+Mist #EEF2F1
+White #FFFFFF
+Cloud #D8DEE3
+Ink #1D2430
+Dusk #4E5664
+Terracotta #C8664A (decorative accent)
+Terracotta Deep #A9503A (accent buttons/text)
+Outfit as the single typeface (Light headlines, Regular body/UI)
+Logo: nr monogram + “no rush” wordmark
 Destination photography supplies most of the colour
 
 Primary CTA
-Plan Your Trip →
+Plan Your Trip — the pause button (‖)
 
 Journey CTA
 Plan This Journey →
