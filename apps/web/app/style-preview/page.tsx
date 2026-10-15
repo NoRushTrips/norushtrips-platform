@@ -15,7 +15,7 @@ import {
 } from "@norush/ui";
 
 export const metadata: Metadata = {
-  title: "Style preview · NoRush",
+  title: "Style preview",
   robots: { index: false, follow: false },
 };
 

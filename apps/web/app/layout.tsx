@@ -11,14 +11,14 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "NoRush",
+  title: { default: "NoRush · Time well travelled.", template: "%s · NoRush" },
   description: "Time well travelled.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={outfit.variable}>
-      <body>{children}</body>
+      <body className="flex min-h-screen flex-col">{children}</body>
     </html>
   );
 }

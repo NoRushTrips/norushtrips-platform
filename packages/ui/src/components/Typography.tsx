@@ -26,7 +26,8 @@ export type HeadingProps = HTMLAttributes<HTMLHeadingElement> & {
 
 export function Heading({ size = "h2", as, className, ...props }: HeadingProps) {
   const Tag = as ?? defaultTag[size];
-  return <Tag className={cn("text-ink", headingSizes[size], className)} {...props} />;
+  // Colour is inherited (Ink on light sections, White on Ink sections).
+  return <Tag className={cn(headingSizes[size], className)} {...props} />;
 }
 
 export type TextSize = "body-lg" | "body" | "small" | "meta";
@@ -60,10 +61,7 @@ export type EyebrowProps = HTMLAttributes<HTMLElement> & {
 export function Eyebrow({ rule, as: Tag = "p", className, children, ...props }: EyebrowProps) {
   return (
     <Tag
-      className={cn(
-        "flex items-center gap-3 text-eyebrow font-medium text-ink uppercase",
-        className,
-      )}
+      className={cn("flex items-center gap-3 text-eyebrow font-medium uppercase", className)}
       {...props}
     >
       {rule && <span aria-hidden="true" className="h-[1.5px] w-7 bg-terracotta" />}
