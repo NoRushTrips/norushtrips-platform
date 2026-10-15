@@ -13,6 +13,8 @@ import {
   Text,
   TextLink,
 } from "@norush/ui";
+import { JourneyCard } from "@/components/journey/JourneyCard";
+import { mockJourneys } from "@/components/journey/mock-journeys";
 
 export const metadata: Metadata = {
   title: "Style preview",
@@ -189,6 +191,16 @@ export default function StylePreviewPage() {
 
           <Block title="Divider">
             <Divider />
+          </Block>
+
+          <Block title="Journey card · Phase 4 (mock data)">
+            <ul className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+              {mockJourneys.map((journey) => (
+                <li key={journey.slug} className="flex">
+                  <JourneyCard journey={journey} className="w-full" />
+                </li>
+              ))}
+            </ul>
           </Block>
         </Container>
       </Section>
