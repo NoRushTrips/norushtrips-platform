@@ -11,45 +11,29 @@ import {
   textLinkClasses,
 } from "@norush/ui";
 import { DestinationCard } from "../destination/DestinationCard";
+import type { DestinationCardData } from "../destination/types";
 import { JourneyCard } from "../journey/JourneyCard";
 import type { JourneyCardData } from "../journey/types";
+import { ClosingCta } from "../site/ClosingCta";
 import { PrimaryCta, SecondaryCta } from "../site/Cta";
-import { destinations, hero, principles, waysToTravel } from "./home-content";
+import { PageHero } from "../site/PageHero";
+import { hero, principles, waysToTravel } from "./home-content";
 
 /** 1 · Hero */
 export function HomeHero() {
   return (
-    <Section className="pt-10 md:pt-16">
-      <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div className="flex flex-col gap-6">
-          <Eyebrow className="text-dusk">
-            <span aria-hidden="true" className="size-2 rounded-full bg-terracotta" />
-            {hero.eyebrow}
-          </Eyebrow>
-          <Heading size="display" as="h1">
-            {hero.headline}
-          </Heading>
-          <Text size="body-lg" muted className="max-w-lg">
-            {hero.supporting}
-          </Text>
-          <div className="mt-2 flex flex-wrap items-center gap-4">
-            <PrimaryCta />
-            <SecondaryCta href="/journeys">Explore Journeys</SecondaryCta>
-          </div>
-        </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-cloud lg:aspect-[5/4]">
-          <Image
-            src={hero.image.src}
-            alt={hero.image.alt}
-            fill
-            priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            unoptimized={hero.image.src.endsWith(".svg")}
-            className="object-cover"
-          />
-        </div>
-      </Container>
-    </Section>
+    <PageHero
+      eyebrow={hero.eyebrow}
+      title={hero.headline}
+      intro={hero.supporting}
+      image={hero.image}
+      actions={
+        <>
+          <PrimaryCta />
+          <SecondaryCta href="/journeys">Explore Journeys</SecondaryCta>
+        </>
+      }
+    />
   );
 }
 
@@ -131,7 +115,7 @@ export function HomeNoRushWay() {
 }
 
 /** 5 · Destinations */
-export function HomeDestinations() {
+export function HomeDestinations({ destinations }: { destinations: DestinationCardData[] }) {
   return (
     <Section>
       <Container className="flex flex-col gap-12">
@@ -254,16 +238,10 @@ export function HomeAboutTeaser() {
 /** 9 · Final CTA */
 export function HomeFinalCta() {
   return (
-    <Section tone="white" className="border-t border-cloud">
-      <Container className="flex flex-col items-center gap-6 text-center">
-        <Heading size="h1" as="h2">
-          Take your time.
-        </Heading>
-        <Text size="body-lg" muted className="max-w-xl">
-          Start with our recommended journey, then shape it around how you like to travel.
-        </Text>
-        <PrimaryCta />
-      </Container>
-    </Section>
+    <ClosingCta
+      title="Take your time."
+      text="Start with our recommended journey, then shape it around how you like to travel."
+      action={<PrimaryCta />}
+    />
   );
 }

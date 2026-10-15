@@ -10,17 +10,21 @@ import {
   HomeNoRushWay,
   HomeWaysToTravel,
 } from "@/components/home/HomeSections";
+import { getDestinationCards } from "@/lib/destinations";
 import { getFeaturedJourneyCards } from "@/lib/journeys";
 
 export default async function HomePage() {
-  const featuredJourneys = await getFeaturedJourneyCards();
+  const [featuredJourneys, destinations] = await Promise.all([
+    getFeaturedJourneyCards(),
+    getDestinationCards(),
+  ]);
   return (
     <>
       <HomeHero />
       <HomeBrandIdea />
       <HomeFeaturedJourneys journeys={featuredJourneys} />
       <HomeNoRushWay />
-      <HomeDestinations />
+      <HomeDestinations destinations={destinations} />
       <HomeWaysToTravel />
       <HomeEditorialStatement />
       <HomeAboutTeaser />

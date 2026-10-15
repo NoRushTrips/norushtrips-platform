@@ -1,7 +1,6 @@
 // Journey Detail template sections (blueprint §10; playbook Phase 6), in canonical order.
 // Every section renders from typed JourneyDetail data; nothing here is journey-specific.
 import Image from "next/image";
-import Link from "next/link";
 import {
   AspectFrame,
   Container,
@@ -13,7 +12,9 @@ import {
   Text,
 } from "@norush/ui";
 import { formatMoney, plural } from "@/lib/format";
+import { ClosingCta } from "../../site/ClosingCta";
 import { PlanThisJourneyCta, SecondaryCta } from "../../site/Cta";
+import { PageHero } from "../../site/PageHero";
 import type { JourneyDetail } from "../types";
 
 type Props = { journey: JourneyDetail };
@@ -22,54 +23,21 @@ const journeyNo = (n: number) => String(n).padStart(2, "0");
 
 /** 1 · Hero */
 export function JourneyHero({ journey }: Props) {
-  const { heroImage } = journey;
   return (
-    <Section className="pt-8 md:pt-12">
-      <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div className="flex flex-col gap-6">
-          <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-2 text-small text-dusk">
-              <li>
-                <Link href="/journeys" className="hover:text-ink">
-                  Journeys
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page">{journey.geography.destination}</li>
-            </ol>
-          </nav>
-          <Eyebrow className="text-dusk">
-            <span aria-hidden="true" className="size-2 rounded-full bg-terracotta" />
-            Journey {journeyNo(journey.journeyNumber)} · {journey.geography.destination}
-          </Eyebrow>
-          <Heading size="display" as="h1">
-            {journey.title}
-          </Heading>
-          <Text size="body-lg" muted className="max-w-lg">
-            {journey.shortDescription}
-          </Text>
-          <div className="mt-2 flex flex-wrap items-center gap-4">
-            <PlanThisJourneyCta journeySlug={journey.slug} />
-            <SecondaryCta href="#itinerary">See the itinerary</SecondaryCta>
-          </div>
-        </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-cloud lg:aspect-[5/4]">
-          <Image
-            src={heroImage.src}
-            alt={heroImage.alt}
-            fill
-            priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            unoptimized={heroImage.src.endsWith(".svg")}
-            className="object-cover"
-          />
-          <span className="absolute top-4 left-4 flex items-center gap-2 rounded-full bg-ink py-2 pr-3.5 pl-3 text-small font-medium tracking-[0.12em] text-white uppercase">
-            <PauseIcon className="h-2.5 w-2 text-terracotta" />
-            {journey.duration} Days · {journey.paceLabel}
-          </span>
-        </div>
-      </Container>
-    </Section>
+    <PageHero
+      breadcrumbs={[{ label: "Journeys", href: "/journeys" }, { label: journey.title }]}
+      eyebrow={`Journey ${journeyNo(journey.journeyNumber)} · ${journey.geography.destination}`}
+      title={journey.title}
+      intro={journey.shortDescription}
+      image={journey.heroImage}
+      badge={`${journey.duration} Days · ${journey.paceLabel}`}
+      actions={
+        <>
+          <PlanThisJourneyCta journeySlug={journey.slug} />
+          <SecondaryCta href="#itinerary">See the itinerary</SecondaryCta>
+        </>
+      }
+    />
   );
 }
 
@@ -389,20 +357,11 @@ export function JourneyPriceAndGoodToKnow({ journey }: Props) {
 /** 13 · Plan This Journey CTA */
 export function JourneyPlanCta({ journey }: Props) {
   return (
-    <Section className="border-t border-cloud">
-      <Container className="flex flex-col items-center gap-6 text-center">
-        <Eyebrow className="text-dusk">
-          <span aria-hidden="true" className="size-2 rounded-full bg-terracotta" />
-          Journey {journeyNo(journey.journeyNumber)} · {journey.title}
-        </Eyebrow>
-        <Heading size="h1" as="h2">
-          Take your time.
-        </Heading>
-        <Text size="body-lg" muted className="max-w-xl">
-          Start with this journey, then shape it around how you like to travel.
-        </Text>
-        <PlanThisJourneyCta journeySlug={journey.slug} />
-      </Container>
-    </Section>
+    <ClosingCta
+      eyebrow={`Journey ${journeyNo(journey.journeyNumber)} · ${journey.title}`}
+      title="Take your time."
+      text="Start with this journey, then shape it around how you like to travel."
+      action={<PlanThisJourneyCta journeySlug={journey.slug} />}
+    />
   );
 }

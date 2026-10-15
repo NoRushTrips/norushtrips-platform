@@ -1,6 +1,5 @@
 // Homepage content (Phase 5). Approved copy comes from docs/02_NORUSH_BRAND_SYSTEM.md and the
 // Phase 5 brief; items marked MOCK are placeholder data until the CMS is connected.
-import type { DestinationCardData } from "../destination/types";
 import type { JourneyImage } from "../journey/types";
 
 export const hero = {
@@ -31,37 +30,6 @@ export const principles = [
   {
     title: "Flexible where it matters",
     text: "Start with our recommended journey, then shape it around your interests, family, pace or priorities.",
-  },
-];
-
-/** MOCK destinations. */
-export const destinations: DestinationCardData[] = [
-  {
-    name: "Japan",
-    slug: "japan",
-    summary: "Fewer bases, longer stays: cities, onsen towns and quiet temple mornings.",
-    journeyCount: 1,
-    image: { src: "/mock/journeys/mountains.svg", alt: "Placeholder: mountain ridges in mist" },
-  },
-  {
-    name: "Portugal",
-    slug: "portugal",
-    summary: "Long lunches, small coastal towns and time to stay put.",
-    journeyCount: 1,
-    image: { src: "/mock/journeys/coast.svg", alt: "Placeholder: coastline with low sun" },
-  },
-  {
-    name: "Scotland",
-    slug: "scotland",
-    summary: "Island lodges, coastal walks and evenings by the fire.",
-    journeyCount: 1,
-    image: { src: "/mock/journeys/forest.svg", alt: "Placeholder: wooded hills and a lodge" },
-  },
-  {
-    name: "Switzerland",
-    slug: "switzerland",
-    summary: "Lakes and mountain villages, reached slowly by train.",
-    image: { src: "/mock/journeys/lake.svg", alt: "Placeholder: a calm lake below mountains" },
   },
 ];
 
