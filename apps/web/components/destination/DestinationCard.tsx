@@ -1,0 +1,51 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Text, cn } from "@norush/ui";
+import type { DestinationCardData } from "./types";
+
+export type DestinationCardProps = {
+  destination: DestinationCardData;
+  imageSizes?: string;
+  className?: string;
+};
+
+/** Destination card: tall image, name and one-line point of view. Data-driven. */
+export function DestinationCard({
+  destination,
+  imageSizes = "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw",
+  className,
+}: DestinationCardProps) {
+  const { image, journeyCount } = destination;
+  return (
+    <article className={cn("group relative flex flex-col gap-4", className)}>
+      <div className="relative aspect-[3/4] overflow-hidden rounded-card bg-cloud">
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          sizes={imageSizes}
+          unoptimized={image.src.endsWith(".svg")}
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <div className="flex items-baseline justify-between gap-3">
+          <h3 className="text-h3 font-light">
+            <Link
+              href={`/destinations/${destination.slug}`}
+              className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-card focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-terracotta-deep"
+            >
+              {destination.name}
+            </Link>
+          </h3>
+          {journeyCount !== undefined && (
+            <Text size="meta" as="span" className="shrink-0">
+              {journeyCount} {journeyCount === 1 ? "journey" : "journeys"}
+            </Text>
+          )}
+        </div>
+        <Text muted>{destination.summary}</Text>
+      </div>
+    </article>
+  );
+}

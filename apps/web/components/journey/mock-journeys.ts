@@ -1,4 +1,5 @@
-// MOCK DATA for the internal component preview only (Phase 4). Not real journeys or copy.
+// MOCK DATA (Phases 4–5): used by the component preview and the homepage until the CMS is
+// connected. Not real journeys or copy.
 import type { JourneyCardData } from "./types";
 
 export const mockJourneys: JourneyCardData[] = [

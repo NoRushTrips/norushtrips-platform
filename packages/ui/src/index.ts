@@ -19,6 +19,8 @@ export type {
   TextProps,
   TextSize,
 } from "./components/Typography";
+export { SectionHeading } from "./components/SectionHeading";
+export type { SectionHeadingProps } from "./components/SectionHeading";
 export { Logo, Monogram } from "./components/Logo";
 export type { LogoProps, LogoTone } from "./components/Logo";
 export { AspectFrame, Container, Divider, Section } from "./components/Layout";

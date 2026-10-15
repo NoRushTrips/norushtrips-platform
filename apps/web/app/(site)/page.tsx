@@ -1,22 +1,29 @@
-// Placeholder homepage. The homepage is built in Phase 5.
-import { Container, Eyebrow, Heading, Section, Text } from "@norush/ui";
-import { PrimaryCta, SecondaryCta } from "@/components/site/Cta";
+// Homepage V1 (Phase 5). Mock structured data until the CMS is connected (Phase 9–10).
+import {
+  HomeAboutTeaser,
+  HomeBrandIdea,
+  HomeDestinations,
+  HomeEditorialStatement,
+  HomeFeaturedJourneys,
+  HomeFinalCta,
+  HomeHero,
+  HomeNoRushWay,
+  HomeWaysToTravel,
+} from "@/components/home/HomeSections";
+import { mockJourneys } from "@/components/journey/mock-journeys";
 
 export default function HomePage() {
   return (
-    <Section>
-      <Container className="flex flex-col gap-6">
-        <Eyebrow rule>Phase 5</Eyebrow>
-        <Heading size="display">Time well travelled.</Heading>
-        <Text size="body-lg" muted className="max-w-prose">
-          Thoughtfully paced journeys that give you more time to experience a place — and less
-          reason to rush through it.
-        </Text>
-        <div className="flex flex-wrap items-center gap-4">
-          <PrimaryCta />
-          <SecondaryCta href="/journeys">Explore Journeys</SecondaryCta>
-        </div>
-      </Container>
-    </Section>
+    <>
+      <HomeHero />
+      <HomeBrandIdea />
+      <HomeFeaturedJourneys journeys={mockJourneys} />
+      <HomeNoRushWay />
+      <HomeDestinations />
+      <HomeWaysToTravel />
+      <HomeEditorialStatement />
+      <HomeAboutTeaser />
+      <HomeFinalCta />
+    </>
   );
 }
