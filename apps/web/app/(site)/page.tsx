@@ -10,14 +10,15 @@ import {
   HomeNoRushWay,
   HomeWaysToTravel,
 } from "@/components/home/HomeSections";
-import { mockJourneys } from "@/components/journey/mock-journeys";
+import { getFeaturedJourneyCards } from "@/lib/journeys";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const featuredJourneys = await getFeaturedJourneyCards();
   return (
     <>
       <HomeHero />
       <HomeBrandIdea />
-      <HomeFeaturedJourneys journeys={mockJourneys} />
+      <HomeFeaturedJourneys journeys={featuredJourneys} />
       <HomeNoRushWay />
       <HomeDestinations />
       <HomeWaysToTravel />

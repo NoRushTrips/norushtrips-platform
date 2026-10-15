@@ -32,3 +32,69 @@ export type JourneyCardData = {
   pacingSummary: string;
   heroImage: JourneyImage;
 };
+
+// ── Journey Detail (blueprint §10; playbook Phase 6) ──────────────────────────────
+
+export type RouteStop = {
+  place: string;
+  nights: number;
+  /** Why this stop, in a few words. */
+  note?: string;
+};
+
+export type ItineraryDay = {
+  day: number;
+  title: string;
+  location: string;
+  description: string;
+};
+
+export type JourneyExperience = {
+  title: string;
+  description: string;
+  image?: JourneyImage;
+};
+
+export type JourneyStay = {
+  /** Descriptive name until real properties are confirmed, e.g. "Ryokan with private onsen". */
+  name: string;
+  location: string;
+  nights: number;
+  description: string;
+};
+
+/** Money is never floating point: integer minor units (paise, cents) plus an ISO 4217 code. */
+export type Money = {
+  amountMinor: number;
+  currency: string;
+};
+
+export type IndicativePrice = {
+  from: Money;
+  /** e.g. "per person, twin sharing". */
+  basis: string;
+  note?: string;
+};
+
+export type GoodToKnowItem = {
+  label: string;
+  text: string;
+};
+
+export type JourneyDetail = JourneyCardData & {
+  /** Overview paragraphs. */
+  summary: string[];
+  highlights: string[];
+  whyThisJourney: {
+    body: string;
+    /** Short statements on how the route is paced. */
+    pacingPoints: string[];
+  };
+  route: RouteStop[];
+  itinerary: ItineraryDay[];
+  experiences: JourneyExperience[];
+  stays: JourneyStay[];
+  waysToTailor: string[];
+  indicativePrice: IndicativePrice;
+  goodToKnow: GoodToKnowItem[];
+};

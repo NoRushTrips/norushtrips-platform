@@ -14,7 +14,7 @@ import {
   TextLink,
 } from "@norush/ui";
 import { JourneyCard } from "@/components/journey/JourneyCard";
-import { mockJourneys } from "@/components/journey/mock-journeys";
+import { getFeaturedJourneyCards } from "@/lib/journeys";
 
 export const metadata: Metadata = {
   title: "Style preview",
@@ -94,7 +94,8 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-export default function StylePreviewPage() {
+export default async function StylePreviewPage() {
+  const mockJourneys = await getFeaturedJourneyCards();
   return (
     <main>
       <Section>
