@@ -1,0 +1,952 @@
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+
+export type Database = {
+  public: {
+    Tables: {
+      accommodations: {
+        Row: {
+          created_at: string;
+          description: string;
+          destination_id: string | null;
+          id: string;
+          location: string;
+          media_id: string | null;
+          name: string;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          description: string;
+          destination_id?: string | null;
+          id?: string;
+          location: string;
+          media_id?: string | null;
+          name: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          description?: string;
+          destination_id?: string | null;
+          id?: string;
+          location?: string;
+          media_id?: string | null;
+          name?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "accommodations_destination_id_fkey";
+            columns: ["destination_id"];
+            isOneToOne: false;
+            referencedRelation: "destinations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "accommodations_media_id_fkey";
+            columns: ["media_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      departures: {
+        Row: {
+          capacity: number | null;
+          created_at: string;
+          end_date: string;
+          id: string;
+          notes: string | null;
+          start_date: string;
+          status: Database["public"]["Enums"]["departure_status"];
+          tour_id: string;
+          updated_at: string;
+        };
+        Insert: {
+          capacity?: number | null;
+          created_at?: string;
+          end_date: string;
+          id?: string;
+          notes?: string | null;
+          start_date: string;
+          status?: Database["public"]["Enums"]["departure_status"];
+          tour_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          capacity?: number | null;
+          created_at?: string;
+          end_date?: string;
+          id?: string;
+          notes?: string | null;
+          start_date?: string;
+          status?: Database["public"]["Enums"]["departure_status"];
+          tour_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "departures_tour_id_fkey";
+            columns: ["tour_id"];
+            isOneToOne: false;
+            referencedRelation: "tours";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      destination_places: {
+        Row: {
+          created_at: string;
+          description: string;
+          destination_id: string;
+          id: string;
+          name: string;
+          position: number;
+          suggested_stay: string;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          description: string;
+          destination_id: string;
+          id?: string;
+          name: string;
+          position?: number;
+          suggested_stay: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          description?: string;
+          destination_id?: string;
+          id?: string;
+          name?: string;
+          position?: number;
+          suggested_stay?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "destination_places_destination_id_fkey";
+            columns: ["destination_id"];
+            isOneToOne: false;
+            referencedRelation: "destinations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      destination_qualities: {
+        Row: {
+          body: string;
+          created_at: string;
+          destination_id: string;
+          id: string;
+          position: number;
+          title: string;
+          updated_at: string;
+        };
+        Insert: {
+          body: string;
+          created_at?: string;
+          destination_id: string;
+          id?: string;
+          position?: number;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          destination_id?: string;
+          id?: string;
+          position?: number;
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "destination_qualities_destination_id_fkey";
+            columns: ["destination_id"];
+            isOneToOne: false;
+            referencedRelation: "destinations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      destination_seasons: {
+        Row: {
+          created_at: string;
+          destination_id: string;
+          id: string;
+          months: string;
+          name: string;
+          note: string;
+          position: number;
+          recommended: boolean;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          destination_id: string;
+          id?: string;
+          months: string;
+          name: string;
+          note: string;
+          position?: number;
+          recommended?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          destination_id?: string;
+          id?: string;
+          months?: string;
+          name?: string;
+          note?: string;
+          position?: number;
+          recommended?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "destination_seasons_destination_id_fkey";
+            columns: ["destination_id"];
+            isOneToOne: false;
+            referencedRelation: "destinations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      destinations: {
+        Row: {
+          created_at: string;
+          display_order: number;
+          hero_media_id: string | null;
+          id: string;
+          intro: string | null;
+          last_reviewed_at: string | null;
+          name: string;
+          overview: string[];
+          point_of_view: string | null;
+          point_of_view_principles: string[];
+          publish_status: Database["public"]["Enums"]["publish_status"];
+          published_at: string | null;
+          reviewed_by: string | null;
+          seo_description: string | null;
+          seo_title: string | null;
+          share_media_id: string | null;
+          slug: string;
+          summary: string;
+          updated_at: string;
+          when_to_go_summary: string | null;
+        };
+        Insert: {
+          created_at?: string;
+          display_order?: number;
+          hero_media_id?: string | null;
+          id?: string;
+          intro?: string | null;
+          last_reviewed_at?: string | null;
+          name: string;
+          overview?: string[];
+          point_of_view?: string | null;
+          point_of_view_principles?: string[];
+          publish_status?: Database["public"]["Enums"]["publish_status"];
+          published_at?: string | null;
+          reviewed_by?: string | null;
+          seo_description?: string | null;
+          seo_title?: string | null;
+          share_media_id?: string | null;
+          slug: string;
+          summary: string;
+          updated_at?: string;
+          when_to_go_summary?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          display_order?: number;
+          hero_media_id?: string | null;
+          id?: string;
+          intro?: string | null;
+          last_reviewed_at?: string | null;
+          name?: string;
+          overview?: string[];
+          point_of_view?: string | null;
+          point_of_view_principles?: string[];
+          publish_status?: Database["public"]["Enums"]["publish_status"];
+          published_at?: string | null;
+          reviewed_by?: string | null;
+          seo_description?: string | null;
+          seo_title?: string | null;
+          share_media_id?: string | null;
+          slug?: string;
+          summary?: string;
+          updated_at?: string;
+          when_to_go_summary?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "destinations_hero_media_id_fkey";
+            columns: ["hero_media_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "destinations_share_media_id_fkey";
+            columns: ["share_media_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      experiences: {
+        Row: {
+          created_at: string;
+          description: string;
+          destination_id: string | null;
+          id: string;
+          media_id: string | null;
+          title: string;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          description: string;
+          destination_id?: string | null;
+          id?: string;
+          media_id?: string | null;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          description?: string;
+          destination_id?: string | null;
+          id?: string;
+          media_id?: string | null;
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "experiences_destination_id_fkey";
+            columns: ["destination_id"];
+            isOneToOne: false;
+            referencedRelation: "destinations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "experiences_media_id_fkey";
+            columns: ["media_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      faqs: {
+        Row: {
+          answer: string;
+          created_at: string;
+          destination_id: string | null;
+          id: string;
+          position: number;
+          question: string;
+          tour_id: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          answer: string;
+          created_at?: string;
+          destination_id?: string | null;
+          id?: string;
+          position?: number;
+          question: string;
+          tour_id?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          answer?: string;
+          created_at?: string;
+          destination_id?: string | null;
+          id?: string;
+          position?: number;
+          question?: string;
+          tour_id?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "faqs_destination_id_fkey";
+            columns: ["destination_id"];
+            isOneToOne: false;
+            referencedRelation: "destinations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "faqs_tour_id_fkey";
+            columns: ["tour_id"];
+            isOneToOne: false;
+            referencedRelation: "tours";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      itinerary_days: {
+        Row: {
+          created_at: string;
+          day_number: number;
+          description: string;
+          id: string;
+          location: string;
+          title: string;
+          tour_id: string;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          day_number: number;
+          description: string;
+          id?: string;
+          location: string;
+          title: string;
+          tour_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          day_number?: number;
+          description?: string;
+          id?: string;
+          location?: string;
+          title?: string;
+          tour_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "itinerary_days_tour_id_fkey";
+            columns: ["tour_id"];
+            isOneToOne: false;
+            referencedRelation: "tours";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      media_assets: {
+        Row: {
+          alt_text: string;
+          created_at: string;
+          credit: string | null;
+          external_url: string | null;
+          height: number | null;
+          id: string;
+          storage_path: string | null;
+          updated_at: string;
+          width: number | null;
+        };
+        Insert: {
+          alt_text: string;
+          created_at?: string;
+          credit?: string | null;
+          external_url?: string | null;
+          height?: number | null;
+          id?: string;
+          storage_path?: string | null;
+          updated_at?: string;
+          width?: number | null;
+        };
+        Update: {
+          alt_text?: string;
+          created_at?: string;
+          credit?: string | null;
+          external_url?: string | null;
+          height?: number | null;
+          id?: string;
+          storage_path?: string | null;
+          updated_at?: string;
+          width?: number | null;
+        };
+        Relationships: [];
+      };
+      redirects: {
+        Row: {
+          created_at: string;
+          from_path: string;
+          id: string;
+          status_code: number;
+          to_path: string;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          from_path: string;
+          id?: string;
+          status_code?: number;
+          to_path: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          from_path?: string;
+          id?: string;
+          status_code?: number;
+          to_path?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      tour_destinations: {
+        Row: {
+          created_at: string;
+          destination_id: string;
+          is_primary: boolean;
+          position: number;
+          tour_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          destination_id: string;
+          is_primary?: boolean;
+          position?: number;
+          tour_id: string;
+        };
+        Update: {
+          created_at?: string;
+          destination_id?: string;
+          is_primary?: boolean;
+          position?: number;
+          tour_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "tour_destinations_destination_id_fkey";
+            columns: ["destination_id"];
+            isOneToOne: false;
+            referencedRelation: "destinations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "tour_destinations_tour_id_fkey";
+            columns: ["tour_id"];
+            isOneToOne: false;
+            referencedRelation: "tours";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      tour_experiences: {
+        Row: {
+          created_at: string;
+          experience_id: string;
+          position: number;
+          tour_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          experience_id: string;
+          position?: number;
+          tour_id: string;
+        };
+        Update: {
+          created_at?: string;
+          experience_id?: string;
+          position?: number;
+          tour_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "tour_experiences_experience_id_fkey";
+            columns: ["experience_id"];
+            isOneToOne: false;
+            referencedRelation: "experiences";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "tour_experiences_tour_id_fkey";
+            columns: ["tour_id"];
+            isOneToOne: false;
+            referencedRelation: "tours";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      tour_notes: {
+        Row: {
+          body: string;
+          created_at: string;
+          id: string;
+          label: string;
+          position: number;
+          tour_id: string;
+          updated_at: string;
+        };
+        Insert: {
+          body: string;
+          created_at?: string;
+          id?: string;
+          label: string;
+          position?: number;
+          tour_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          id?: string;
+          label?: string;
+          position?: number;
+          tour_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "tour_notes_tour_id_fkey";
+            columns: ["tour_id"];
+            isOneToOne: false;
+            referencedRelation: "tours";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      tour_route_stops: {
+        Row: {
+          created_at: string;
+          id: string;
+          nights: number;
+          note: string | null;
+          place: string;
+          position: number;
+          tour_id: string;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          nights: number;
+          note?: string | null;
+          place: string;
+          position?: number;
+          tour_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          nights?: number;
+          note?: string | null;
+          place?: string;
+          position?: number;
+          tour_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "tour_route_stops_tour_id_fkey";
+            columns: ["tour_id"];
+            isOneToOne: false;
+            referencedRelation: "tours";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      tour_stays: {
+        Row: {
+          accommodation_id: string;
+          created_at: string;
+          id: string;
+          nights: number;
+          position: number;
+          tour_id: string;
+          updated_at: string;
+        };
+        Insert: {
+          accommodation_id: string;
+          created_at?: string;
+          id?: string;
+          nights: number;
+          position?: number;
+          tour_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          accommodation_id?: string;
+          created_at?: string;
+          id?: string;
+          nights?: number;
+          position?: number;
+          tour_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "tour_stays_accommodation_id_fkey";
+            columns: ["accommodation_id"];
+            isOneToOne: false;
+            referencedRelation: "accommodations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "tour_stays_tour_id_fkey";
+            columns: ["tour_id"];
+            isOneToOne: false;
+            referencedRelation: "tours";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      tours: {
+        Row: {
+          best_season: string;
+          created_at: string;
+          duration_days: number;
+          featured: boolean;
+          hero_media_id: string | null;
+          highlights: string[];
+          id: string;
+          indicative_price_amount: number | null;
+          indicative_price_basis: string | null;
+          indicative_price_currency: string | null;
+          indicative_price_note: string | null;
+          journey_number: number;
+          last_reviewed_at: string | null;
+          pace_label: string;
+          pacing_points: string[];
+          pacing_summary: string;
+          publish_status: Database["public"]["Enums"]["publish_status"];
+          published_at: string | null;
+          regions: string[];
+          reviewed_by: string | null;
+          selling_modes: Database["public"]["Enums"]["selling_mode"][];
+          seo_description: string | null;
+          seo_title: string | null;
+          share_media_id: string | null;
+          short_description: string;
+          slug: string;
+          summary: string[];
+          title: string;
+          updated_at: string;
+          ways_to_tailor: string[];
+          whats_included: string[];
+          who_its_for: string | null;
+          why_this_journey: string | null;
+        };
+        Insert: {
+          best_season: string;
+          created_at?: string;
+          duration_days: number;
+          featured?: boolean;
+          hero_media_id?: string | null;
+          highlights?: string[];
+          id?: string;
+          indicative_price_amount?: number | null;
+          indicative_price_basis?: string | null;
+          indicative_price_currency?: string | null;
+          indicative_price_note?: string | null;
+          journey_number: number;
+          last_reviewed_at?: string | null;
+          pace_label: string;
+          pacing_points?: string[];
+          pacing_summary: string;
+          publish_status?: Database["public"]["Enums"]["publish_status"];
+          published_at?: string | null;
+          regions?: string[];
+          reviewed_by?: string | null;
+          selling_modes?: Database["public"]["Enums"]["selling_mode"][];
+          seo_description?: string | null;
+          seo_title?: string | null;
+          share_media_id?: string | null;
+          short_description: string;
+          slug: string;
+          summary?: string[];
+          title: string;
+          updated_at?: string;
+          ways_to_tailor?: string[];
+          whats_included?: string[];
+          who_its_for?: string | null;
+          why_this_journey?: string | null;
+        };
+        Update: {
+          best_season?: string;
+          created_at?: string;
+          duration_days?: number;
+          featured?: boolean;
+          hero_media_id?: string | null;
+          highlights?: string[];
+          id?: string;
+          indicative_price_amount?: number | null;
+          indicative_price_basis?: string | null;
+          indicative_price_currency?: string | null;
+          indicative_price_note?: string | null;
+          journey_number?: number;
+          last_reviewed_at?: string | null;
+          pace_label?: string;
+          pacing_points?: string[];
+          pacing_summary?: string;
+          publish_status?: Database["public"]["Enums"]["publish_status"];
+          published_at?: string | null;
+          regions?: string[];
+          reviewed_by?: string | null;
+          selling_modes?: Database["public"]["Enums"]["selling_mode"][];
+          seo_description?: string | null;
+          seo_title?: string | null;
+          share_media_id?: string | null;
+          short_description?: string;
+          slug?: string;
+          summary?: string[];
+          title?: string;
+          updated_at?: string;
+          ways_to_tailor?: string[];
+          whats_included?: string[];
+          who_its_for?: string | null;
+          why_this_journey?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "tours_hero_media_id_fkey";
+            columns: ["hero_media_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "tours_share_media_id_fkey";
+            columns: ["share_media_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+    };
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      is_published_destination: { Args: { p_destination_id: string }; Returns: boolean };
+      is_published_tour: { Args: { p_tour_id: string }; Returns: boolean };
+    };
+    Enums: {
+      departure_status: "scheduled" | "closed" | "cancelled";
+      publish_status: "draft" | "published" | "archived";
+      selling_mode: "FIT" | "FIXED_DEPARTURE";
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
+};
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">];
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R;
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R;
+      }
+      ? R
+      : never
+    : never;
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I;
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I;
+      }
+      ? I
+      : never
+    : never;
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U;
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U;
+      }
+      ? U
+      : never
+    : never;
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    keyof DefaultSchema["Enums"] | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never;
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    keyof DefaultSchema["CompositeTypes"] | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never;
+
+export const Constants = {
+  public: {
+    Enums: {
+      departure_status: ["scheduled", "closed", "cancelled"],
+      publish_status: ["draft", "published", "archived"],
+      selling_mode: ["FIT", "FIXED_DEPARTURE"],
+    },
+  },
+} as const;

@@ -82,12 +82,45 @@ Notes
 Source of truth: 02_NORUSH_BRAND_SYSTEM.md sections 07 and 09. Working designs live in the “No Rush Logo” design canvas.
 Production vector artwork for the monogram is still to be drawn.
 
+ADR-008 — Database access: supabase-js plus Postgres functions
+Status: Approved (Phase 9, 15 October 2026)
+Decision
+Repositories in packages/database use @supabase/supabase-js with generated database types. No ORM and no query builder.
+Operations that must be atomic or that protect domain invariants (e.g. accepting a QuoteVersion and creating a Booking, publishing a Tour with its children) are implemented as Postgres functions called via RPC, introduced with the phases that need them (13–14).
+The public website uses the publishable key; Row Level Security restricts it to published content. The admin app works through authenticated staff sessions. The service-role/secret key is never used by apps/web.
+Notes
+Direct SQL connections (e.g. for reporting) require a separate approved decision.
+
+ADR-009 — Supabase project location and local workflow
+Status: Approved (Phase 9, 15 October 2026)
+Decision
+Supabase configuration, migrations and seed data live in packages/database/supabase/, alongside the generated types, clients and repositories in packages/database/src.
+Development uses the local Supabase stack (Docker). Wrapper scripts: db:start, db:stop, db:reset, db:types.
+The schema is built in small, ordered migrations; seed.sql provides representative content for local development.
+Notes
+When Supabase is connected to GitHub for deployments, its directory setting points to packages/database/supabase.
+
+ADR-010 — Money storage
+Status: Approved (Phase 9, 15 October 2026)
+Decision
+Money is stored as Postgres numeric (e.g. numeric(14,2)) with an ISO 4217 currency code. Never floating point.
+Repositories read numeric values as text and convert them at the boundary to the application Money type (integer minor units). No floating-point arithmetic on money in TypeScript.
+
+ADR-011 — AEO/GEO readiness
+Status: Approved (Phase 9, 15 October 2026)
+Decision
+Content tables carry structured fields that answer engines and generative search can use: FAQs for journeys and destinations; SEO title, description and share image; “who it’s for” and “what’s included” on journeys; last-reviewed date and reviewer; stable slugs with a redirects table.
+Structured data (schema.org JSON-LD), sitemap, robots.txt, llms.txt and the AI-crawler policy follow in the “Search & AI discoverability” step after Phase 9.
+Notes
+Whether to allow AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) is a business decision for the owner.
+
+Ways to Travel (Phase 9 note, 15 October 2026)
+Ways to Travel stays out of the database schema for now; the section may not be kept. The public site keeps its mock data for it. The tagging decision remains open.
+
 ---
 
 Still open (from blueprint §29 and Phase 0 review)
-Data-access approach for the repository layer without an ORM (decide before Phase 9).
-Location of Supabase migrations relative to packages/database (decide in Phase 9).
-Ways to Travel tagging on the Journey model (decide before Phase 8/9).
+Ways to Travel tagging on the Journey model, and whether the section stays (see Phase 9 note).
 Fixed-departure sales path vs. the Booking → accepted QuoteVersion invariant (decide before Phase 13/14).
 journey_number format, indicative_price currency, public display of selling modes/departures.
 Production logo assets — final vector artwork of the nr monogram (needed from Phase 2/3). Visual direction resolved by ADR-007.

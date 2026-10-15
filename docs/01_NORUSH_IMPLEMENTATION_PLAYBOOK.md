@@ -474,6 +474,30 @@ Acceptance criteria
 - web can read published records only
 - admin/authenticated flow can be expanded later
 
+Decisions for this phase: ADR-008 (data access), ADR-009 (project location), ADR-010 (money), ADR-011 (AEO/GEO fields).
+
+PHASE 9A — SEARCH & AI DISCOVERABILITY
+
+Objective
+Make public pages easy for search engines and AI answer engines to understand and cite (ADR-011).
+
+Claude Prompt
+Generate discoverability output from the structured content fields added in Phase 9.
+
+Create:
+- schema.org JSON-LD: Organization, WebSite, TouristTrip (journeys), Place / TouristDestination (destinations), FAQPage, BreadcrumbList, Offer (indicative price)
+- page metadata from SEO fields with sensible fallbacks, canonical URLs and share images
+- sitemap.xml from published records
+- robots.txt, including the AI-crawler policy agreed with the owner
+- llms.txt summarising the site
+- redirects served from the redirects table
+
+Acceptance criteria
+- structured data validates
+- every published page has a title, description and canonical URL
+- sitemap lists only published pages
+- AI-crawler policy is explicit
+
 PHASE 10 — CMS / ADMIN FOR CONTENT
 
 Objective

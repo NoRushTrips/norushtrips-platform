@@ -43,17 +43,20 @@ export function JourneyHero({ journey }: Props) {
 
 /** 2 · At a glance */
 export function JourneyAtAGlance({ journey }: Props) {
-  const facts = [
+  const { indicativePrice } = journey;
+  const facts: { label: string; value: string; detail?: string }[] = [
     { label: "Duration", value: plural(journey.duration, "day") },
     { label: "Pace", value: journey.paceLabel },
     { label: "Best season", value: journey.bestSeason },
     { label: "Route", value: journey.pacingSummary },
-    {
-      label: "From",
-      value: formatMoney(journey.indicativePrice.from),
-      detail: journey.indicativePrice.basis,
-    },
   ];
+  if (indicativePrice) {
+    facts.push({
+      label: "From",
+      value: formatMoney(indicativePrice.from),
+      detail: indicativePrice.basis,
+    });
+  }
   return (
     <section aria-labelledby="at-a-glance" className="pb-4">
       <Container>
@@ -316,24 +319,26 @@ export function JourneyPriceAndGoodToKnow({ journey }: Props) {
   return (
     <Section tone="white">
       <Container className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <section
-          aria-labelledby="indicative-price"
-          className="flex flex-col gap-4 self-start rounded-card bg-ink p-8 text-white"
-        >
-          <Eyebrow as="h2" id="indicative-price" className="text-cloud">
-            Indicative price
-          </Eyebrow>
-          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="text-body text-cloud">From</span>
-            <span className="text-h1 font-light">{formatMoney(indicativePrice.from)}</span>
-          </p>
-          <Text className="text-cloud">{indicativePrice.basis}</Text>
-          {indicativePrice.note && (
-            <Text size="small" className="border-t border-white/15 pt-4 text-cloud">
-              {indicativePrice.note}
-            </Text>
-          )}
-        </section>
+        {indicativePrice && (
+          <section
+            aria-labelledby="indicative-price"
+            className="flex flex-col gap-4 self-start rounded-card bg-ink p-8 text-white"
+          >
+            <Eyebrow as="h2" id="indicative-price" className="text-cloud">
+              Indicative price
+            </Eyebrow>
+            <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="text-body text-cloud">From</span>
+              <span className="text-h1 font-light">{formatMoney(indicativePrice.from)}</span>
+            </p>
+            <Text className="text-cloud">{indicativePrice.basis}</Text>
+            {indicativePrice.note && (
+              <Text size="small" className="border-t border-white/15 pt-4 text-cloud">
+                {indicativePrice.note}
+              </Text>
+            )}
+          </section>
+        )}
         <section aria-labelledby="good-to-know" className="flex flex-col gap-6">
           <Heading size="h2" id="good-to-know">
             Good to know

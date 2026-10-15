@@ -1,54 +1,96 @@
-// Journey data access for the public site. Reads mock data today; Phase 9 swaps these
-// functions to the repository layer without changing the pages that call them.
-import type { JourneyCardData, JourneyDetail } from "@/components/journey/types";
-import { cardOnlyJourneys, japanUnhurried } from "./mock-data";
+// Journey data for the public site: reads published Tours from the database (Phase 9) and shapes
+// them into the presentation models the pages use. Pages call only these functions.
+import {
+  getPublishedTourBySlug,
+  listPublishedTourCards,
+  listPublishedTourSlugs,
+  type TourCardRecord,
+  type TourDetailRecord,
+} from "@norush/database";
+import type { JourneyCardData, JourneyDetail, JourneyImage } from "@/components/journey/types";
+import { publicDb } from "@/lib/db";
 
-const journeyDetails: JourneyDetail[] = [japanUnhurried];
+// Shown when a journey has no image yet, so cards and heroes keep their layout.
+const FALLBACK_IMAGE: JourneyImage = { src: "/mock/journeys/lake.svg", alt: "" };
 
-/** The card fields of a journey. */
-export function toJourneyCard(journey: JourneyDetail): JourneyCardData {
-  const {
-    title,
-    slug,
-    journeyNumber,
-    geography,
-    duration,
-    paceLabel,
-    bestSeason,
-    shortDescription,
-    pacingSummary,
-    heroImage,
-  } = journey;
+function toCard(record: TourCardRecord): JourneyCardData {
   return {
-    title,
-    slug,
-    journeyNumber,
-    geography,
-    duration,
-    paceLabel,
-    bestSeason,
-    shortDescription,
-    pacingSummary,
-    heroImage,
+    title: record.title,
+    slug: record.slug,
+    journeyNumber: record.journeyNumber,
+    geography: {
+      destination: record.destination?.name ?? record.regions[0] ?? "",
+      regions: record.regions,
+    },
+    duration: record.durationDays,
+    paceLabel: record.paceLabel,
+    bestSeason: record.bestSeason,
+    shortDescription: record.shortDescription,
+    pacingSummary: record.pacingSummary,
+    heroImage: record.heroImage ?? FALLBACK_IMAGE,
   };
 }
 
+function toDetail(record: TourDetailRecord): JourneyDetail {
+  return {
+    ...toCard(record),
+    summary: record.summary,
+    highlights: record.highlights,
+    whyThisJourney: {
+      body: record.whyThisJourney ?? "",
+      pacingPoints: record.pacingPoints,
+    },
+    route: record.routeStops.map((s) => ({
+      place: s.place,
+      nights: s.nights,
+      note: s.note ?? undefined,
+    })),
+    itinerary: record.itineraryDays.map((d) => ({
+      day: d.dayNumber,
+      title: d.title,
+      location: d.location,
+      description: d.description,
+    })),
+    experiences: record.experiences,
+    stays: record.stays,
+    waysToTailor: record.waysToTailor,
+    indicativePrice: record.indicativePrice && {
+      from: record.indicativePrice.from,
+      basis: record.indicativePrice.basis ?? "",
+      note: record.indicativePrice.note ?? undefined,
+    },
+    goodToKnow: record.notes.map((n) => ({ label: n.label, text: n.body })),
+  };
+}
+
+/** A journey's detail page exists once its overview and itinerary are written. */
+function hasDetail(record: TourDetailRecord): boolean {
+  return record.summary.length > 0 && record.itineraryDays.length > 0;
+}
+
 export async function getJourney(slug: string): Promise<JourneyDetail | undefined> {
-  return journeyDetails.find((j) => j.slug === slug);
+  const record = await getPublishedTourBySlug(publicDb(), slug);
+  return record && hasDetail(record) ? toDetail(record) : undefined;
 }
 
 export async function getJourneySlugs(): Promise<string[]> {
-  return journeyDetails.map((j) => j.slug);
+  const slugs = await listPublishedTourSlugs(publicDb());
+  const withDetail = await Promise.all(
+    slugs.map(async (slug) => ((await getJourney(slug)) ? slug : undefined)),
+  );
+  return withDetail.filter((slug): slug is string => slug !== undefined);
 }
 
 /** Every published journey as a card, in journey-number order. */
 export async function getJourneyCards(): Promise<JourneyCardData[]> {
-  return [...journeyDetails.map(toJourneyCard), ...cardOnlyJourneys].sort(
-    (a, b) => a.journeyNumber - b.journeyNumber,
-  );
+  return (await listPublishedTourCards(publicDb())).map(toCard);
 }
 
-/** Journeys for the homepage. All of them for now; a `featured` flag arrives with the CMS. */
+/** Journeys marked as featured, for the homepage (up to three). */
 export async function getFeaturedJourneyCards(): Promise<JourneyCardData[]> {
-  return (await getJourneyCards()).slice(0, 3);
+  const cards = await listPublishedTourCards(publicDb());
+  return cards
+    .filter((c) => c.featured)
+    .slice(0, 3)
+    .map(toCard);
 }

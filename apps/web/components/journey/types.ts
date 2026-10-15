@@ -95,6 +95,7 @@ export type JourneyDetail = JourneyCardData & {
   experiences: JourneyExperience[];
   stays: JourneyStay[];
   waysToTailor: string[];
-  indicativePrice: IndicativePrice;
+  /** Omitted until a price is set. */
+  indicativePrice?: IndicativePrice;
   goodToKnow: GoodToKnowItem[];
 };

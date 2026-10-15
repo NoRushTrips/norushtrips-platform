@@ -10,6 +10,7 @@ allowBuilds:
 # Single place for pinned shared versions (ADR-002). Reference with "catalog:".
 catalog:
   "@eslint/js": 9.39.5
+  "@supabase/supabase-js": 2.117.2
   "@tailwindcss/postcss": 4.3.3
   "@types/node": 24.19.2
   "@types/react": 19.3.0
@@ -20,6 +21,7 @@ catalog:
   prettier: 3.9.10
   react: 19.3.0
   react-dom: 19.3.0
+  supabase: 2.119.0
   tailwindcss: 4.3.3
   turbo: 2.11.7
   typescript: 6.0.3

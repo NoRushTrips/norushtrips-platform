@@ -1,18 +1,42 @@
-// Destination data access for the public site. Reads mock data today; Phase 9 swaps these
-// functions to the repository layer without changing the pages that call them.
+// Destination data for the public site: reads published destinations from the database (Phase 9).
+import {
+  getPublishedDestinationBySlug,
+  listPublishedDestinationCards,
+  listPublishedDestinationSlugs,
+} from "@norush/database";
 import type { DestinationCardData, DestinationDetail } from "@/components/destination/types";
-import type { JourneyCardData } from "@/components/journey/types";
+import type { JourneyCardData, JourneyImage } from "@/components/journey/types";
+import { publicDb } from "@/lib/db";
 import { getJourneyCards } from "@/lib/journeys";
-import { cardOnlyDestinations, japan } from "./mock-data";
 
-const destinationDetails: DestinationDetail[] = [japan];
+const FALLBACK_IMAGE: JourneyImage = { src: "/mock/journeys/lake.svg", alt: "" };
 
 export async function getDestination(slug: string): Promise<DestinationDetail | undefined> {
-  return destinationDetails.find((d) => d.slug === slug);
+  const record = await getPublishedDestinationBySlug(publicDb(), slug);
+  if (!record) return undefined;
+  return {
+    name: record.name,
+    slug: record.slug,
+    summary: record.summary,
+    heroImage: record.heroImage ?? FALLBACK_IMAGE,
+    intro: record.intro,
+    overview: record.overview,
+    pointOfView: {
+      body: record.pointOfView ?? "",
+      principles: record.pointOfViewPrinciples,
+    },
+    keyQualities: record.qualities.map((q) => ({ title: q.title, text: q.body })),
+    whenToGo: {
+      summary: record.whenToGoSummary ?? "",
+      seasons: record.seasons,
+    },
+    recommendedJourneySlugs: record.tourSlugs,
+    placesWorthTime: record.places,
+  };
 }
 
 export async function getDestinationSlugs(): Promise<string[]> {
-  return destinationDetails.map((d) => d.slug);
+  return listPublishedDestinationSlugs(publicDb());
 }
 
 /** Recommended journeys for a destination, as cards, in the destination's chosen order. */
@@ -25,20 +49,14 @@ export async function getRecommendedJourneys(
     .filter((c): c is JourneyCardData => c !== undefined);
 }
 
-/** Destination cards, with journey counts derived from the journeys data. */
+/** Destination cards, with journey counts of published tours. */
 export async function getDestinationCards(): Promise<DestinationCardData[]> {
-  const journeys = await getJourneyCards();
-  const countFor = (name: string) =>
-    journeys.filter((j) => j.geography.destination === name).length;
-
-  const detailed = destinationDetails.map((d) => ({
-    name: d.name,
-    slug: d.slug,
-    summary: d.summary,
-    image: d.heroImage,
+  const records = await listPublishedDestinationCards(publicDb());
+  return records.map((r) => ({
+    name: r.name,
+    slug: r.slug,
+    summary: r.summary,
+    image: r.heroImage ?? FALLBACK_IMAGE,
+    ...(r.journeyCount > 0 ? { journeyCount: r.journeyCount } : {}),
   }));
-  return [...detailed, ...cardOnlyDestinations].map((card) => {
-    const count = countFor(card.name);
-    return count > 0 ? { ...card, journeyCount: count } : card;
-  });
 }
