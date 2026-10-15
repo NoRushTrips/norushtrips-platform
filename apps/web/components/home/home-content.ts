@@ -1,5 +1,5 @@
 // Homepage content (Phase 5). Approved copy comes from docs/02_NORUSH_BRAND_SYSTEM.md and the
-// Phase 5 brief; items marked MOCK are placeholder data until the CMS is connected.
+// Phase 5 brief. Journeys, destinations and Ways to Travel come from lib/ data layers.
 import type { JourneyImage } from "../journey/types";
 
 export const hero = {
@@ -12,39 +12,3 @@ export const hero = {
     alt: "Placeholder: a calm lake below mountains",
   } satisfies JourneyImage,
 };
-
-/** The NoRush Way (brand system §03). */
-export const principles = [
-  {
-    title: "Thoughtfully paced",
-    text: "Enough time in each place, not just enough time to get there.",
-  },
-  {
-    title: "Experience before movement",
-    text: "Less unnecessary transit; more room for meaningful experiences and moments.",
-  },
-  {
-    title: "Recommended, not overwhelming",
-    text: "We suggest how we believe a destination is best experienced rather than presenting endless options.",
-  },
-  {
-    title: "Flexible where it matters",
-    text: "Start with our recommended journey, then shape it around your interests, family, pace or priorities.",
-  },
-];
-
-/** Ways to Travel (blueprint §05: only these two). Descriptions are DRAFT copy. */
-export const waysToTravel = [
-  {
-    title: "Family Journeys",
-    href: "/ways-to-travel/family",
-    text: "Fewer hotel changes and room to breathe between plans, paced for every age in the group.",
-    image: { src: "/mock/journeys/coast.svg", alt: "Placeholder: coastline with low sun" },
-  },
-  {
-    title: "Couples & Celebrations",
-    href: "/ways-to-travel/couples-celebrations",
-    text: "Honeymoons, anniversaries and milestones, with time set aside for the moments that matter.",
-    image: { src: "/mock/journeys/forest.svg", alt: "Placeholder: wooded hills and a lodge" },
-  },
-];

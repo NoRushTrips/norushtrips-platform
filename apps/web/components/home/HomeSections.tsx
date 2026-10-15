@@ -10,14 +10,16 @@ import {
   Text,
   textLinkClasses,
 } from "@norush/ui";
-import { DestinationCard } from "../destination/DestinationCard";
+import { DestinationGrid } from "../destination/DestinationGrid";
 import type { DestinationCardData } from "../destination/types";
-import { JourneyCard } from "../journey/JourneyCard";
+import { JourneyGrid } from "../journey/JourneyGrid";
 import type { JourneyCardData } from "../journey/types";
 import { ClosingCta } from "../site/ClosingCta";
 import { PrimaryCta, SecondaryCta } from "../site/Cta";
+import { NoRushWaySection } from "../site/NoRushWay";
 import { PageHero } from "../site/PageHero";
-import { hero, principles, waysToTravel } from "./home-content";
+import type { WayToTravel } from "../ways-to-travel/types";
+import { hero } from "./home-content";
 
 /** 1 · Hero */
 export function HomeHero() {
@@ -75,13 +77,7 @@ export function HomeFeaturedJourneys({ journeys }: { journeys: JourneyCardData[]
           }
           intro="Journeys that give each destination the time it deserves — not just time to see it, but time to experience it."
         />
-        <ul className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {journeys.map((journey) => (
-            <li key={journey.slug} className="flex">
-              <JourneyCard journey={journey} className="w-full" />
-            </li>
-          ))}
-        </ul>
+        <JourneyGrid journeys={journeys} />
         <div>
           <SecondaryCta href="/journeys">Explore all journeys</SecondaryCta>
         </div>
@@ -92,26 +88,7 @@ export function HomeFeaturedJourneys({ journeys }: { journeys: JourneyCardData[]
 
 /** 4 · The NoRush Way */
 export function HomeNoRushWay() {
-  return (
-    <Section tone="white">
-      <Container className="flex flex-col gap-12">
-        <SectionHeading eyebrow="The NoRush Way" title="How we plan a journey" />
-        <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {principles.map((p, i) => (
-            <li key={p.title} className="flex flex-col gap-3 border-t border-ink pt-5">
-              <span className="text-small font-medium text-terracotta-deep">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <Heading size="h3" as="h3">
-                {p.title}
-              </Heading>
-              <Text muted>{p.text}</Text>
-            </li>
-          ))}
-        </ol>
-      </Container>
-    </Section>
-  );
+  return <NoRushWaySection />;
 }
 
 /** 5 · Destinations */
@@ -128,20 +105,14 @@ export function HomeDestinations({ destinations }: { destinations: DestinationCa
             </Link>
           }
         />
-        <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {destinations.map((d) => (
-            <li key={d.slug}>
-              <DestinationCard destination={d} />
-            </li>
-          ))}
-        </ul>
+        <DestinationGrid destinations={destinations} />
       </Container>
     </Section>
   );
 }
 
 /** 6 · Ways to Travel */
-export function HomeWaysToTravel() {
+export function HomeWaysToTravel({ waysToTravel }: { waysToTravel: WayToTravel[] }) {
   return (
     <Section tone="white">
       <Container className="flex flex-col gap-12">
@@ -152,7 +123,7 @@ export function HomeWaysToTravel() {
         <ul className="grid gap-7 md:grid-cols-2">
           {waysToTravel.map((w) => (
             <li
-              key={w.href}
+              key={w.slug}
               className="group relative flex flex-col overflow-hidden rounded-card border border-cloud bg-mist sm:flex-row"
             >
               <div className="relative aspect-[4/3] bg-cloud sm:aspect-auto sm:w-2/5">
@@ -168,13 +139,13 @@ export function HomeWaysToTravel() {
               <div className="flex flex-1 flex-col gap-3 p-6 md:p-8">
                 <Heading size="h3" as="h3">
                   <Link
-                    href={w.href}
+                    href={`/ways-to-travel/${w.slug}`}
                     className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-card focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-terracotta-deep"
                   >
                     {w.title}
                   </Link>
                 </Heading>
-                <Text muted>{w.text}</Text>
+                <Text muted>{w.summary}</Text>
                 <span
                   aria-hidden="true"
                   className={textLinkClasses("mt-auto self-start pt-2 group-hover:border-ink")}

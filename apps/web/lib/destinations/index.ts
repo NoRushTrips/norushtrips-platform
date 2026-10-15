@@ -2,7 +2,7 @@
 // functions to the repository layer without changing the pages that call them.
 import type { DestinationCardData, DestinationDetail } from "@/components/destination/types";
 import type { JourneyCardData } from "@/components/journey/types";
-import { getFeaturedJourneyCards } from "@/lib/journeys";
+import { getJourneyCards } from "@/lib/journeys";
 import { cardOnlyDestinations, japan } from "./mock-data";
 
 const destinationDetails: DestinationDetail[] = [japan];
@@ -19,7 +19,7 @@ export async function getDestinationSlugs(): Promise<string[]> {
 export async function getRecommendedJourneys(
   destination: DestinationDetail,
 ): Promise<JourneyCardData[]> {
-  const cards = await getFeaturedJourneyCards();
+  const cards = await getJourneyCards();
   return destination.recommendedJourneySlugs
     .map((slug) => cards.find((c) => c.slug === slug))
     .filter((c): c is JourneyCardData => c !== undefined);
@@ -27,7 +27,7 @@ export async function getRecommendedJourneys(
 
 /** Destination cards, with journey counts derived from the journeys data. */
 export async function getDestinationCards(): Promise<DestinationCardData[]> {
-  const journeys = await getFeaturedJourneyCards();
+  const journeys = await getJourneyCards();
   const countFor = (name: string) =>
     journeys.filter((j) => j.geography.destination === name).length;
 

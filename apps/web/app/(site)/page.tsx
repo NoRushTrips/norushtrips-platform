@@ -12,11 +12,13 @@ import {
 } from "@/components/home/HomeSections";
 import { getDestinationCards } from "@/lib/destinations";
 import { getFeaturedJourneyCards } from "@/lib/journeys";
+import { getWaysToTravel } from "@/lib/ways-to-travel";
 
 export default async function HomePage() {
-  const [featuredJourneys, destinations] = await Promise.all([
+  const [featuredJourneys, destinations, waysToTravel] = await Promise.all([
     getFeaturedJourneyCards(),
     getDestinationCards(),
+    getWaysToTravel(),
   ]);
   return (
     <>
@@ -25,7 +27,7 @@ export default async function HomePage() {
       <HomeFeaturedJourneys journeys={featuredJourneys} />
       <HomeNoRushWay />
       <HomeDestinations destinations={destinations} />
-      <HomeWaysToTravel />
+      <HomeWaysToTravel waysToTravel={waysToTravel} />
       <HomeEditorialStatement />
       <HomeAboutTeaser />
       <HomeFinalCta />

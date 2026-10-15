@@ -1,8 +1,32 @@
 import type { Metadata } from "next";
-import { PagePlaceholder } from "@/components/site/PagePlaceholder";
+import { JourneyGrid } from "@/components/journey/JourneyGrid";
+import { ClosingCta } from "@/components/site/ClosingCta";
+import { PrimaryCta } from "@/components/site/Cta";
+import { PageIntro } from "@/components/site/PageIntro";
+import { getJourneyCards } from "@/lib/journeys";
 
-export const metadata: Metadata = { title: "Journeys" };
+export const metadata: Metadata = {
+  title: "Journeys",
+  description:
+    "Thoughtfully paced journeys, recommended the way we believe each place is best experienced.",
+};
 
-export default function JourneysPage() {
-  return <PagePlaceholder title="Journeys" phase="Phase 8" />;
+export default async function JourneysPage() {
+  const journeys = await getJourneyCards();
+  return (
+    <>
+      <PageIntro
+        eyebrow="Journeys"
+        title="Fewer stops. More of each place."
+        intro="Each journey is our recommendation for how a destination is best experienced — a starting point you can shape around how you like to travel."
+      >
+        <JourneyGrid journeys={journeys} />
+      </PageIntro>
+      <ClosingCta
+        title="Not sure where to start?"
+        text="Tell us how you like to travel and we will suggest a journey, or shape one from scratch."
+        action={<PrimaryCta />}
+      />
+    </>
+  );
 }

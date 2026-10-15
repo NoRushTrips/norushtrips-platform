@@ -41,8 +41,14 @@ export async function getJourneySlugs(): Promise<string[]> {
   return journeyDetails.map((j) => j.slug);
 }
 
-export async function getFeaturedJourneyCards(): Promise<JourneyCardData[]> {
+/** Every published journey as a card, in journey-number order. */
+export async function getJourneyCards(): Promise<JourneyCardData[]> {
   return [...journeyDetails.map(toJourneyCard), ...cardOnlyJourneys].sort(
     (a, b) => a.journeyNumber - b.journeyNumber,
   );
+}
+
+/** Journeys for the homepage. All of them for now; a `featured` flag arrives with the CMS. */
+export async function getFeaturedJourneyCards(): Promise<JourneyCardData[]> {
+  return (await getJourneyCards()).slice(0, 3);
 }

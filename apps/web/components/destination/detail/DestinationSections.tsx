@@ -1,9 +1,10 @@
 // Destination template sections (blueprint §09; playbook Phase 7), in canonical order.
 // Every section renders from typed DestinationDetail data; nothing here is destination-specific.
 import { Container, Eyebrow, Heading, PauseIcon, Section, SectionHeading, Text } from "@norush/ui";
-import { JourneyCard } from "../../journey/JourneyCard";
+import { JourneyGrid } from "../../journey/JourneyGrid";
 import type { JourneyCardData } from "../../journey/types";
 import { ClosingCta } from "../../site/ClosingCta";
+import { NumberedPoints } from "../../site/NumberedPoints";
 import { PrimaryCta, SecondaryCta } from "../../site/Cta";
 import { PageHero } from "../../site/PageHero";
 import type { DestinationDetail } from "../types";
@@ -88,17 +89,7 @@ export function DestinationKeyQualities({ destination }: Props) {
     <Section>
       <Container className="flex flex-col gap-10">
         <SectionHeading title="What makes it special" />
-        <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {destination.keyQualities.map((q, i) => (
-            <li key={q.title} className="flex flex-col gap-3 border-t border-ink pt-5">
-              <span className="text-small font-medium text-terracotta-deep">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="text-h3">{q.title}</h3>
-              <Text muted>{q.text}</Text>
-            </li>
-          ))}
-        </ol>
+        <NumberedPoints points={destination.keyQualities} />
       </Container>
     </Section>
   );
@@ -156,13 +147,7 @@ export function DestinationJourneys({
           intro="Start with a recommended journey, then shape it around how you like to travel."
         />
         {journeys.length > 0 ? (
-          <ul className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {journeys.map((journey) => (
-              <li key={journey.slug} className="flex">
-                <JourneyCard journey={journey} className="w-full" />
-              </li>
-            ))}
-          </ul>
+          <JourneyGrid journeys={journeys} />
         ) : (
           <div className="flex flex-col items-start gap-4 rounded-card border border-cloud bg-white p-8">
             <Text size="body-lg">We are still shaping journeys here.</Text>
