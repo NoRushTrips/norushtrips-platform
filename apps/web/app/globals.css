@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@norush/ui/tokens.css";
 
-/* Scan shared UI components for class names. Design tokens arrive in Phase 2. */
+/* Scan shared UI components for class names. */
 @source "../../../packages/ui/src";

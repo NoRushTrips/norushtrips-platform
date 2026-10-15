@@ -1,0 +1,80 @@
+/*
+ * NoRush design tokens — direction C4 (docs/02_NORUSH_BRAND_SYSTEM.md §07, §09; ADR-007).
+ * The single source of colour, type, radius and layout values. Import after Tailwind.
+ */
+
+@theme {
+  /* Brand palette only: Tailwind's default colours are removed so no stray hex values creep in. */
+  --color-*: initial;
+  --color-mist: #eef2f1;
+  --color-white: #ffffff;
+  --color-cloud: #d8dee3;
+  --color-dusk: #4e5664;
+  --color-ink: #1d2430;
+  --color-terracotta: #c8664a;
+  --color-terracotta-deep: #a9503a;
+
+  /* Type scale: Display 84 · H1 56 · H2 40 · H3 26 · Body L 19 · Body 16 · Small 13 · Eyebrow 13.
+     The three largest sizes scale down on small screens and reach full size on desktop. */
+  --text-*: initial;
+  --text-display: clamp(3rem, 2.25rem + 3.75vw, 5.25rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: clamp(2.5rem, 1.75rem + 2.5vw, 3.5rem);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: clamp(2rem, 1.5rem + 1.5vw, 2.5rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: 1.625rem;
+  --text-h3--line-height: 1.2;
+  --text-body-lg: 1.1875rem;
+  --text-body-lg--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.5;
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.16em;
+
+  /* Corners: buttons 14 · inputs 12 · cards and images 18 · pills use rounded-full. */
+  --radius-input: 12px;
+  --radius-button: 14px;
+  --radius-card: 18px;
+
+  /* Layout widths. */
+  --container-page: 82rem;
+  --container-prose: 40rem;
+}
+
+/* Outfit is loaded by the app (next/font) and exposed as --font-outfit. */
+@theme inline {
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Vertical rhythm between page sections (8 px grid: 64 → 96). */
+@utility section-y {
+  padding-block: clamp(4rem, 8vw, 6rem);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-mist);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  /* One visible focus style for every interactive element. */
+  :focus-visible {
+    outline: 2px solid var(--color-terracotta-deep);
+    outline-offset: 3px;
+  }
+}

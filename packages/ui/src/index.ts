@@ -1,3 +1,30 @@
-// @norush/ui — Shared NoRush design system and reusable UI components (Phase 2 onwards).
-// Scaffold only (Phase 1). No exports yet.
-export {};
+// @norush/ui — Shared NoRush design system (Phase 2). Tokens live in ./styles/tokens.css.
+export { cn } from "./cn";
+export { Button, buttonClasses } from "./components/Button";
+export type { ButtonProps, ButtonVariant } from "./components/Button";
+export {
+  PlanTripButton,
+  PauseBadge,
+  PauseIcon,
+  planTripClasses,
+} from "./components/PlanTripButton";
+export type { PlanTripButtonProps } from "./components/PlanTripButton";
+export { TextLink, textLinkClasses } from "./components/TextLink";
+export type { TextLinkProps } from "./components/TextLink";
+export { Eyebrow, Heading, Text } from "./components/Typography";
+export type {
+  EyebrowProps,
+  HeadingProps,
+  HeadingSize,
+  TextProps,
+  TextSize,
+} from "./components/Typography";
+export { AspectFrame, Container, Divider, Section } from "./components/Layout";
+export type {
+  AspectFrameProps,
+  AspectRatio,
+  ContainerProps,
+  DividerProps,
+  SectionProps,
+  SectionTone,
+} from "./components/Layout";

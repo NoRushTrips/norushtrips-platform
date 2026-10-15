@@ -176,7 +176,7 @@ Acceptance criteria
 - typography is reusable
 - button variants are defined centrally
 - spacing feels editorial, not SaaS-like
-- no excessive rounded cards/pills
+- corner sizes follow ADR-007; pills only for tags and the pause CTA
 - style-preview page demonstrates all primitives
 
 PHASE 3 — PUBLIC SITE SHELL
