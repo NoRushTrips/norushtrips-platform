@@ -25,6 +25,9 @@ export function toRepositoryError(action: string, error: PgError, thing: string)
       "journeyNumber",
     );
   }
+  if (error.code === "23503") {
+    return new RepositoryError(`This ${thing} is still used elsewhere, so it cannot be removed.`);
+  }
   if (error.code === "42501") {
     return new RepositoryError(
       error.message.includes("ADMIN")

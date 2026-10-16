@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { can } from "@norush/auth";
-import { getTourForEdit, listDestinationOptions, listMediaOptions } from "@norush/database";
+import {
+  getTourForEdit,
+  listAccommodationOptions,
+  listDestinationOptions,
+  listExperienceOptions,
+  listMediaOptions,
+} from "@norush/database";
 import { availableActions } from "@norush/domain";
 import { Eyebrow, Heading, Text } from "@norush/ui";
 import { PublishBar } from "@/components/PublishBar";
@@ -24,10 +30,12 @@ export default async function EditTourPage({ params, searchParams }: PageProps) 
   const { id } = await params;
   const { created } = await searchParams;
   const db = await staffDb();
-  const [tour, destinations, media] = await Promise.all([
+  const [tour, destinations, media, experiences, accommodations] = await Promise.all([
     getTourForEdit(db, id),
     listDestinationOptions(db),
     listMediaOptions(db),
+    listExperienceOptions(db),
+    listAccommodationOptions(db),
   ]);
   if (!tour) notFound();
 
@@ -65,7 +73,7 @@ export default async function EditTourPage({ params, searchParams }: PageProps) 
         )}
       </div>
       {canEdit ? (
-        <TourForm tour={tour} destinations={destinations} media={media} />
+        <TourForm tour={tour} options={{ destinations, media, experiences, accommodations }} />
       ) : (
         <Text muted>You can view tours but not edit them.</Text>
       )}

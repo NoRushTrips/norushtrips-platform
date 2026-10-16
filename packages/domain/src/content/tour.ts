@@ -27,6 +27,8 @@ export type ItineraryDayInput = {
   description: string;
 };
 export type NoteInput = { label: string; body: string };
+export type ExperiencePickInput = { experience_id: string };
+export type StayInput = { accommodation_id: string; nights: string };
 
 /** Raw editor input: every value as typed. */
 export type TourInput = {
@@ -62,6 +64,8 @@ export type TourInput = {
   itinerary: ItineraryDayInput[];
   notes: NoteInput[];
   faqs: FaqInput[];
+  experiences: ExperiencePickInput[];
+  stays: StayInput[];
 };
 
 export type ValidTour = {
@@ -95,6 +99,9 @@ export type ValidTour = {
   itinerary: { dayNumber: number; title: string; location: string; description: string }[];
   notes: { label: string; body: string }[];
   faqs: { question: string; answer: string }[];
+  /** Experience ids, in display order. */
+  experiences: string[];
+  stays: { accommodationId: string; nights: number }[];
 };
 
 export function validateTour(input: TourInput): Result<ValidTour> {
@@ -193,6 +200,25 @@ export function validateTour(input: TourInput): Result<ValidTour> {
     });
 
   const faqs = validateFaqs(input.faqs, errors);
+
+  const experiences: string[] = [];
+  input.experiences.forEach((e, i) => {
+    const id = e.experience_id.trim();
+    if (!id) return;
+    if (experiences.includes(id)) errors[`experiences.${i}.experience_id`] = "Listed twice.";
+    experiences.push(id);
+  });
+
+  const stays = input.stays
+    .filter((s) => s.accommodation_id.trim() || s.nights.trim())
+    .map((s, i) => {
+      const nights = parseWholeNumber(s.nights);
+      if (!s.accommodation_id.trim()) {
+        errors[`stays.${i}.accommodation_id`] = "Choose a place to stay.";
+      }
+      if (!nights || nights < 1) errors[`stays.${i}.nights`] = "Nights must be 1 or more.";
+      return { accommodationId: s.accommodation_id.trim(), nights: nights ?? 0 };
+    });
   const lastReviewedAt = validateReviewDate(input.lastReviewedAt, errors);
 
   if (Object.keys(errors).length > 0) return { ok: false, errors };
@@ -232,6 +258,8 @@ export function validateTour(input: TourInput): Result<ValidTour> {
       itinerary: itinerary.sort((a, b) => a.dayNumber - b.dayNumber),
       notes,
       faqs,
+      experiences,
+      stays,
     },
   };
 }

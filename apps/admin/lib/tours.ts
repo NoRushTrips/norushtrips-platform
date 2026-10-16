@@ -47,6 +47,8 @@ export function tourInputFromForm(fd: FormData): TourInput {
     itinerary: rows(fd, "itinerary"),
     notes: rows(fd, "notes"),
     faqs: rows(fd, "faqs"),
+    experiences: rows(fd, "experiences"),
+    stays: rows(fd, "stays"),
   };
 }
 

@@ -11,8 +11,8 @@ export const ADMIN_NAV: NavItem[] = [
   { label: "Dashboard", href: "/", ready: true },
   { label: "Tours", href: "/tours", ready: true },
   { label: "Destinations", href: "/destinations", ready: true },
-  { label: "Experiences", href: "/experiences", ready: false },
-  { label: "Accommodations", href: "/accommodations", ready: false },
+  { label: "Experiences", href: "/experiences", ready: true },
+  { label: "Accommodations", href: "/accommodations", ready: true },
   { label: "Media", href: "/media", ready: false },
   { label: "Departures", href: "/departures", ready: false },
 ];

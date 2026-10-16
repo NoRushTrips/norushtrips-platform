@@ -47,3 +47,24 @@ export type {
   AdminDestinationRecord,
   NewDestinationDraft,
 } from "./repositories/admin-destinations";
+export {
+  createAccommodation,
+  createExperience,
+  deleteAccommodation,
+  deleteExperience,
+  getAccommodationForEdit,
+  getExperienceForEdit,
+  listAccommodationOptions,
+  listAccommodationsForAdmin,
+  listExperienceOptions,
+  listExperiencesForAdmin,
+  updateAccommodation,
+  updateExperience,
+} from "./repositories/admin-library";
+export type {
+  AdminAccommodationListItem,
+  AdminAccommodationRecord,
+  AdminExperienceListItem,
+  AdminExperienceRecord,
+  UsedBy,
+} from "./repositories/admin-library";

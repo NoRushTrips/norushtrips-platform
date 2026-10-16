@@ -73,6 +73,9 @@ export type AdminTourRecord = {
   itinerary: { dayNumber: number; title: string; location: string; description: string }[];
   notes: { label: string; body: string }[];
   faqs: { question: string; answer: string }[];
+  /** Experience ids, in display order. */
+  experiences: string[];
+  stays: { accommodationId: string; nights: number }[];
 };
 
 export async function getTourForEdit(
@@ -92,7 +95,9 @@ export async function getTourForEdit(
       tour_route_stops(position, place, nights, note),
       itinerary_days(day_number, title, location, description),
       tour_notes(position, label, body),
-      faqs(position, question, answer)`,
+      faqs(position, question, answer),
+      tour_experiences(position, experience_id),
+      tour_stays(position, accommodation_id, nights)`,
     )
     .eq("id", id)
     .maybeSingle();
@@ -136,6 +141,8 @@ export async function getTourForEdit(
     itinerary_days: { day_number: number; title: string; location: string; description: string }[];
     tour_notes: { position: number; label: string; body: string }[];
     faqs: { position: number; question: string; answer: string }[];
+    tour_experiences: { position: number; experience_id: string }[];
+    tour_stays: { position: number; accommodation_id: string; nights: number }[];
   };
   const byPosition = <T extends { position: number }>(xs: T[]) =>
     [...xs].sort((a, b) => a.position - b.position);
@@ -188,6 +195,11 @@ export async function getTourForEdit(
       })),
     notes: byPosition(t.tour_notes).map(({ label, body }) => ({ label, body })),
     faqs: byPosition(t.faqs).map(({ question, answer }) => ({ question, answer })),
+    experiences: byPosition(t.tour_experiences).map((e) => e.experience_id),
+    stays: byPosition(t.tour_stays).map((st) => ({
+      accommodationId: st.accommodation_id,
+      nights: st.nights,
+    })),
   };
 }
 
@@ -267,6 +279,8 @@ export async function saveTour(client: NoRushClient, id: string, tour: ValidTour
     p_notes: tour.notes,
     p_faqs: tour.faqs,
     p_primary_destination_id: tour.primaryDestinationId ?? undefined,
+    p_experiences: tour.experiences.map((id) => ({ experience_id: id })),
+    p_stays: tour.stays.map((st) => ({ accommodation_id: st.accommodationId, nights: st.nights })),
   });
   if (error) throw fail("save the tour", error);
 }

@@ -9,8 +9,10 @@ import { inputClass } from "./fields";
 export type RowColumn = {
   key: string;
   label: string;
-  /** "checkbox" stores "true" or "". */
-  kind?: "text" | "number" | "textarea" | "checkbox";
+  /** "checkbox" stores "true" or ""; "select" stores the chosen option id. */
+  kind?: "text" | "number" | "textarea" | "checkbox" | "select";
+  /** Choices for a "select" column. */
+  options?: { id: string; label: string }[];
   /** Grid column span on wide screens, out of 12. */
   span?: number;
   placeholder?: string;
@@ -96,7 +98,16 @@ export function RowsEditor({
                     <label htmlFor={id} className="text-small font-medium">
                       {col.label}
                     </label>
-                    {col.kind === "textarea" ? (
+                    {col.kind === "select" ? (
+                      <select {...common} onChange={(e) => update(i, col.key, e.target.value)}>
+                        <option value="">— Choose —</option>
+                        {col.options?.map((o) => (
+                          <option key={o.id} value={o.id}>
+                            {o.label}
+                          </option>
+                        ))}
+                      </select>
+                    ) : col.kind === "textarea" ? (
                       <textarea
                         rows={2}
                         {...common}

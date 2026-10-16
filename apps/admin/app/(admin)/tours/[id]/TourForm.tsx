@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import type { AdminTourRecord, Option } from "@norush/database";
 import { Button } from "@norush/ui";
@@ -15,14 +16,19 @@ import { useSubmitWithoutReset } from "@/components/form/useSubmitWithoutReset";
 import type { FormState } from "@/lib/forms";
 import { saveTourAction } from "../actions";
 
-export function TourForm({
-  tour,
-  destinations,
-  media,
-}: {
-  tour: AdminTourRecord;
+type TourOptions = {
   destinations: Option[];
   media: Option[];
+  experiences: Option[];
+  accommodations: Option[];
+};
+
+export function TourForm({
+  tour,
+  options: { destinations, media, experiences, accommodations },
+}: {
+  tour: AdminTourRecord;
+  options: TourOptions;
 }) {
   const [state, action, pending] = useActionState<FormState, FormData>(
     saveTourAction.bind(null, tour.id),
@@ -269,6 +275,49 @@ export function TourForm({
             description: "",
           })}
         />
+      </FormSection>
+
+      <FormSection
+        title="Experiences"
+        description="Chosen from the shared list, in the order shown on the journey page."
+      >
+        <RowsEditor
+          name="experiences"
+          addLabel="Add experience"
+          errors={e}
+          columns={[
+            { key: "experience_id", label: "Experience", kind: "select", options: experiences },
+          ]}
+          initialRows={tour.experiences.map((id) => ({ experience_id: id }))}
+        />
+        <Link href="/experiences/new" className="self-start text-small text-dusk underline">
+          Create a new experience
+        </Link>
+      </FormSection>
+
+      <FormSection title="Stays" description="Places to stay, in route order.">
+        <RowsEditor
+          name="stays"
+          addLabel="Add stay"
+          errors={e}
+          columns={[
+            {
+              key: "accommodation_id",
+              label: "Place to stay",
+              kind: "select",
+              options: accommodations,
+              span: 9,
+            },
+            { key: "nights", label: "Nights", kind: "number", span: 3 },
+          ]}
+          initialRows={tour.stays.map((st) => ({
+            accommodation_id: st.accommodationId,
+            nights: String(st.nights),
+          }))}
+        />
+        <Link href="/accommodations/new" className="self-start text-small text-dusk underline">
+          Create a new place to stay
+        </Link>
       </FormSection>
 
       <FormSection title="Good to know">

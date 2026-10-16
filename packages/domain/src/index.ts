@@ -13,10 +13,12 @@ export {
 export type { FaqInput, FieldErrors, Result } from "./content/validation";
 export { MAX_TOUR_DAYS, SELLING_MODES, validateTour } from "./content/tour";
 export type {
+  ExperiencePickInput,
   ItineraryDayInput,
   NoteInput,
   RouteStopInput,
   SellingMode,
+  StayInput,
   TourInput,
   ValidTour,
 } from "./content/tour";
@@ -30,3 +32,10 @@ export type {
 } from "./content/destination";
 export { PUBLISH_ACTIONS, PUBLISH_STATUSES, availableActions } from "./content/publishing";
 export type { PublishAction, PublishStatus } from "./content/publishing";
+export { validateAccommodation, validateExperience } from "./content/library";
+export type {
+  AccommodationInput,
+  ExperienceInput,
+  ValidAccommodation,
+  ValidExperience,
+} from "./content/library";

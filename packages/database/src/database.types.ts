@@ -894,12 +894,14 @@ export type Database = {
       };
       save_tour: {
         Args: {
+          p_experiences?: Json;
           p_faqs?: Json;
           p_id: string;
           p_itinerary?: Json;
           p_notes?: Json;
           p_primary_destination_id?: string;
           p_route?: Json;
+          p_stays?: Json;
           p_tour: Json;
         };
         Returns: undefined;
