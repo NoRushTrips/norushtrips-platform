@@ -39,3 +39,17 @@ export type {
   ValidAccommodation,
   ValidExperience,
 } from "./content/library";
+export {
+  MAX_ALT_TEXT,
+  MAX_MEDIA_BYTES,
+  MEDIA_TYPES,
+  validateMediaDetails,
+  validateMediaUpload,
+} from "./content/media";
+export type {
+  MediaDetailsInput,
+  MediaType,
+  MediaUploadInput,
+  ValidMediaDetails,
+  ValidMediaUpload,
+} from "./content/media";

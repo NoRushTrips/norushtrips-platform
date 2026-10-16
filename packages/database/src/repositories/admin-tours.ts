@@ -320,6 +320,6 @@ export async function listMediaOptions(client: NoRushClient): Promise<Option[]> 
   if (error) throw fail("load media", error);
   return data.map((m) => ({
     id: m.id,
-    label: `${m.alt_text} (${m.storage_path ?? m.external_url ?? "no file"})`,
+    label: m.storage_path ? m.alt_text : `${m.alt_text} (bundled)`,
   }));
 }

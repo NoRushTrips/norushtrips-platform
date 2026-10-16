@@ -124,6 +124,17 @@ Publishing lifecycle: draft → review → published → archived. Any content e
 Notes
 Permissions are enforced in Row Level Security; the admin UI mirrors them but is not the security boundary.
 
+ADR-013 — Media uploads
+Status: Approved (Phase 10.5, 16 October 2026)
+Decision
+Content editors (ADMIN, CONTENT) upload images through the admin to the public Supabase Storage bucket "media"; Storage policies enforce this. Every image has a media_assets row with required alt text.
+Uploads are JPEG, PNG, WebP or AVIF, up to 10 MB. SVG uploads are not allowed because SVG files can carry scripts; the bundled SVG placeholders stay as external URLs.
+Stored file names are generated (year/uuid.ext), never taken from the upload.
+An image that is still used by a tour, destination, experience or place to stay cannot be deleted from the admin.
+The public site optimises Storage images with next/image (remote pattern limited to the media bucket path).
+Notes
+Image dimensions are measured in the browser at upload time. Locally, Storage runs on 127.0.0.1, so the web app allows local-IP image optimisation only when the Supabase URL is local.
+
 Ways to Travel (Phase 9 note, 15 October 2026)
 Ways to Travel stays out of the database schema for now; the section may not be kept. The public site keeps its mock data for it. The tagging decision remains open.
 

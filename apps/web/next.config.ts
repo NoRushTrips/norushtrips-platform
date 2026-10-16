@@ -22,10 +22,32 @@ async function databaseRedirects() {
   }));
 }
 
+/**
+ * Uploaded images are served from the Supabase Storage public bucket (ADR-013). Locally that host is
+ * 127.0.0.1, which Next.js refuses to optimise unless allowed; production uses a public host.
+ */
+function storageImages(): NextConfig["images"] {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!url) return {};
+  const { protocol, hostname, port } = new URL(url);
+  return {
+    remotePatterns: [
+      {
+        protocol: protocol.replace(":", "") as "http" | "https",
+        hostname,
+        port,
+        pathname: "/storage/v1/object/public/media/**",
+      },
+    ],
+    dangerouslyAllowLocalIP: ["127.0.0.1", "localhost"].includes(hostname),
+  };
+}
+
 const nextConfig: NextConfig = {
   // Internal workspace packages ship TypeScript source and are compiled by Next.
   transpilePackages: ["@norush/database", "@norush/domain", "@norush/ui"],
   redirects: databaseRedirects,
+  images: storageImages(),
 };
 
 export default nextConfig;

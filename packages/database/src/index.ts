@@ -68,3 +68,11 @@ export type {
   AdminExperienceRecord,
   UsedBy,
 } from "./repositories/admin-library";
+export {
+  deleteMedia,
+  getMediaForEdit,
+  listMediaForAdmin,
+  updateMediaDetails,
+  uploadMedia,
+} from "./repositories/admin-media";
+export type { AdminMediaItem, MediaUse } from "./repositories/admin-media";

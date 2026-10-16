@@ -1,0 +1,50 @@
+"use client";
+
+import { useActionState } from "react";
+import type { AdminMediaItem } from "@norush/database";
+import { MAX_ALT_TEXT } from "@norush/domain";
+import { Button } from "@norush/ui";
+import { FormSection, TextAreaField, TextField } from "@/components/form/fields";
+import { useSubmitWithoutReset } from "@/components/form/useSubmitWithoutReset";
+import type { FormState } from "@/lib/forms";
+import { saveImageDetailsAction } from "../actions";
+
+export function DetailsForm({ media }: { media: AdminMediaItem }) {
+  const [state, action, pending] = useActionState<FormState, FormData>(
+    saveImageDetailsAction.bind(null, media.id),
+    {},
+  );
+  const onSubmit = useSubmitWithoutReset(action);
+  const e = state.errors ?? {};
+
+  return (
+    <form onSubmit={onSubmit} className="flex flex-col gap-6">
+      <FormSection title="Details">
+        <TextAreaField
+          label="Alt text"
+          name="altText"
+          rows={2}
+          maxLength={MAX_ALT_TEXT}
+          defaultValue={media.altText}
+          hint="Describe what the image shows."
+          error={e.altText}
+          required
+        />
+        <TextField label="Credit" name="credit" defaultValue={media.credit ?? ""} />
+      </FormSection>
+      <div className="flex items-center gap-4">
+        <Button type="submit" disabled={pending}>
+          {pending ? "Saving…" : "Save changes"}
+        </Button>
+        {state.message && (
+          <p
+            role="status"
+            className={state.ok ? "text-small text-dusk" : "text-small text-terracotta-deep"}
+          >
+            {state.message}
+          </p>
+        )}
+      </div>
+    </form>
+  );
+}
