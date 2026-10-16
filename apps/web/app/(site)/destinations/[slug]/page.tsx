@@ -18,8 +18,8 @@ import { breadcrumbJsonLd, destinationJsonLd, faqJsonLd, pageMetadata } from "@/
 
 type PageProps = { params: Promise<{ slug: string }> };
 
-// Only known destinations are pre-rendered; anything else is a 404.
-export const dynamicParams = false;
+// Published destinations are pre-rendered at build time. One published later is rendered on its first
+// visit and cached until the admin refreshes the site (Phase 10.7); anything else is a 404.
 
 export async function generateStaticParams() {
   return (await getDestinationSlugs()).map((slug) => ({ slug }));

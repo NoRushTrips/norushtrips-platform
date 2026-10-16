@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import type { PublishAction } from "@norush/domain";
 import { changeDestinationStatus, createDestination, updateDestination } from "@/lib/destinations";
 import type { FormState } from "@/lib/forms";
+import { withWebsiteRefresh } from "@/lib/website";
 
 export async function createDestinationAction(_prev: FormState, fd: FormData): Promise<FormState> {
   const result = await createDestination(fd);
@@ -23,7 +24,7 @@ export async function saveDestinationAction(
     revalidatePath("/destinations");
     revalidatePath(`/destinations/${id}`);
   }
-  return result;
+  return withWebsiteRefresh(result);
 }
 
 export async function changeDestinationStatusAction(
@@ -36,5 +37,5 @@ export async function changeDestinationStatusAction(
     revalidatePath(`/destinations/${id}`);
     revalidatePath("/");
   }
-  return result;
+  return withWebsiteRefresh(result);
 }

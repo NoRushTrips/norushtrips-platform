@@ -23,8 +23,8 @@ import { breadcrumbJsonLd, faqJsonLd, journeyJsonLd, pageMetadata } from "@/lib/
 
 type PageProps = { params: Promise<{ slug: string }> };
 
-// Only known journeys are pre-rendered; anything else is a 404.
-export const dynamicParams = false;
+// Published journeys are pre-rendered at build time. One published later is rendered on its first
+// visit and cached until the admin refreshes the site (Phase 10.7); anything else is a 404.
 
 export async function generateStaticParams() {
   return (await getJourneySlugs()).map((slug) => ({ slug }));

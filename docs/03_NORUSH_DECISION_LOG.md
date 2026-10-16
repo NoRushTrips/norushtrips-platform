@@ -145,6 +145,16 @@ Every staff member may read tours, including drafts; writing stays with content 
 Notes
 Departures remain non-public (open decision). Inventory (places sold) arrives with bookings.
 
+ADR-015 — Instant publishing
+Status: Approved (Phase 10.7, 16 October 2026)
+Decision
+Public pages stay statically generated and cached. After a content change (save, publish, unpublish), the admin calls the website's POST /api/revalidate, which refreshes every cached page, the sitemap and llms.txt; pages rebuild on their next visit.
+The call carries a shared secret (REVALIDATE_SECRET in apps/web, WEBSITE_REVALIDATE_SECRET in apps/admin), compared in constant time. Without the secret configured, the endpoint is disabled.
+Journeys and destinations published after a deploy render on their first visit; unknown or unpublished addresses return 404.
+A failed refresh never undoes the change; the editor is told the website will update at the next deploy.
+Notes
+The whole site is refreshed rather than individual pages, because content appears in many places (cards, listings, JSON-LD). Redirects are still loaded at build time.
+
 Ways to Travel (Phase 9 note, 15 October 2026)
 Ways to Travel stays out of the database schema for now; the section may not be kept. The public site keeps its mock data for it. The tagging decision remains open.
 

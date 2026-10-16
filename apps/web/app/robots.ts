@@ -3,7 +3,7 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
 
-const INTERNAL = ["/style-preview"];
+const INTERNAL = ["/style-preview", "/api/"];
 
 // Named explicitly so the policy is clear to every operator.
 const AI_AGENTS = [

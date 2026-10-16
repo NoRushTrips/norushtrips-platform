@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { PublishAction } from "@norush/domain";
 import type { FormState } from "@/lib/forms";
+import { withWebsiteRefresh } from "@/lib/website";
 import { changeTourStatus, createTour, updateTour } from "@/lib/tours";
 
 export async function createTourAction(_prev: FormState, fd: FormData): Promise<FormState> {
@@ -23,7 +24,7 @@ export async function saveTourAction(
     revalidatePath("/tours");
     revalidatePath(`/tours/${id}`);
   }
-  return result;
+  return withWebsiteRefresh(result);
 }
 
 export async function changeTourStatusAction(
@@ -36,5 +37,5 @@ export async function changeTourStatusAction(
     revalidatePath(`/tours/${id}`);
     revalidatePath("/");
   }
-  return result;
+  return withWebsiteRefresh(result);
 }

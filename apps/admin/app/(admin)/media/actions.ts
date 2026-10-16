@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { FormState } from "@/lib/forms";
+import { withWebsiteRefresh } from "@/lib/website";
 import { removeImage, saveImageDetails, uploadImage } from "@/lib/media";
 
 export async function uploadImageAction(_prev: FormState, fd: FormData): Promise<FormState> {
@@ -22,7 +23,7 @@ export async function saveImageDetailsAction(
     revalidatePath("/media");
     revalidatePath(`/media/${id}`);
   }
-  return result;
+  return withWebsiteRefresh(result);
 }
 
 export async function deleteImageAction(id: string): Promise<FormState> {
