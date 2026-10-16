@@ -16,6 +16,7 @@
     "db:types": "supabase gen types typescript --local --schema public > src/database.types.ts && prettier --write src/database.types.ts"
   },
   "dependencies": {
+    "@norush/domain": "workspace:*",
     "@supabase/supabase-js": "catalog:"
   },
   "devDependencies": {

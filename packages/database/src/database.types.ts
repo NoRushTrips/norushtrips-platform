@@ -881,6 +881,18 @@ export type Database = {
       is_published_destination: { Args: { p_destination_id: string }; Returns: boolean };
       is_published_tour: { Args: { p_tour_id: string }; Returns: boolean };
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
+      save_tour: {
+        Args: {
+          p_faqs?: Json;
+          p_id: string;
+          p_itinerary?: Json;
+          p_notes?: Json;
+          p_primary_destination_id?: string;
+          p_route?: Json;
+          p_tour: Json;
+        };
+        Returns: undefined;
+      };
     };
     Enums: {
       departure_status: "scheduled" | "closed" | "cancelled";

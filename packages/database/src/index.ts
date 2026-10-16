@@ -18,3 +18,20 @@ export {
   listPublishedDestinationSlugs,
 } from "./repositories/destinations";
 export type { DestinationCardRecord, DestinationDetailRecord } from "./repositories/destinations";
+export {
+  RepositoryError,
+  createTourDraft,
+  getTourForEdit,
+  listDestinationOptions,
+  listMediaOptions,
+  listToursForAdmin,
+  nextJourneyNumber,
+  saveTour,
+  setTourStatus,
+} from "./repositories/admin-tours";
+export type {
+  AdminTourListItem,
+  AdminTourRecord,
+  NewTourDraft,
+  Option,
+} from "./repositories/admin-tours";

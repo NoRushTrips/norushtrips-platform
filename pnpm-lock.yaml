@@ -364,6 +364,9 @@ importers:
 
   packages/database:
     dependencies:
+      '@norush/domain':
+        specifier: workspace:*
+        version: link:../domain
       '@supabase/supabase-js':
         specifier: 'catalog:'
         version: 2.117.2
