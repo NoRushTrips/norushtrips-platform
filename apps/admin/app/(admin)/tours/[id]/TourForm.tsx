@@ -12,7 +12,7 @@ import {
 } from "@/components/form/fields";
 import { RowsEditor } from "@/components/form/RowsEditor";
 import { useSubmitWithoutReset } from "@/components/form/useSubmitWithoutReset";
-import type { FormState } from "@/lib/tours";
+import type { FormState } from "@/lib/forms";
 import { saveTourAction } from "../actions";
 
 export function TourForm({

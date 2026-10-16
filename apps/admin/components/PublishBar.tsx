@@ -3,14 +3,13 @@
 import { useActionState } from "react";
 import { PUBLISH_ACTIONS, type PublishAction } from "@norush/domain";
 import { cn } from "@norush/ui";
-import type { FormState } from "@/lib/tours";
-import { publishActionAction } from "../actions";
+import type { FormState } from "@/lib/forms";
 
-function ActionButton({ tourId, action }: { tourId: string; action: PublishAction }) {
-  const [state, formAction, pending] = useActionState<FormState>(
-    publishActionAction.bind(null, tourId, action),
-    {},
-  );
+/** A server action bound to one record, e.g. changeTourStatusAction.bind(null, id). */
+export type RunPublishAction = (action: PublishAction) => Promise<FormState>;
+
+function ActionButton({ run, action }: { run: RunPublishAction; action: PublishAction }) {
+  const [state, formAction, pending] = useActionState<FormState>(() => run(action), {});
   const rule = PUBLISH_ACTIONS[action];
   const primary = action === "publish" || action === "submitForReview";
   return (
@@ -36,12 +35,12 @@ function ActionButton({ tourId, action }: { tourId: string; action: PublishActio
   );
 }
 
-export function PublishBar({ tourId, actions }: { tourId: string; actions: PublishAction[] }) {
+export function PublishBar({ run, actions }: { run: RunPublishAction; actions: PublishAction[] }) {
   if (actions.length === 0) return null;
   return (
     <div className="flex flex-wrap items-start gap-3">
       {actions.map((action) => (
-        <ActionButton key={action} tourId={tourId} action={action} />
+        <ActionButton key={action} run={run} action={action} />
       ))}
     </div>
   );

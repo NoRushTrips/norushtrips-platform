@@ -3,9 +3,13 @@
 import {
   SLUG_PATTERN,
   lines,
+  optional,
   paragraphs,
   parseDecimalAmount,
   parseWholeNumber,
+  validateFaqs,
+  validateReviewDate,
+  type FaqInput,
   type FieldErrors,
   type Result,
 } from "./validation";
@@ -23,7 +27,6 @@ export type ItineraryDayInput = {
   description: string;
 };
 export type NoteInput = { label: string; body: string };
-export type FaqInput = { question: string; answer: string };
 
 /** Raw editor input: every value as typed. */
 export type TourInput = {
@@ -93,8 +96,6 @@ export type ValidTour = {
   notes: { label: string; body: string }[];
   faqs: { question: string; answer: string }[];
 };
-
-const optional = (s: string) => (s.trim() ? s.trim() : null);
 
 export function validateTour(input: TourInput): Result<ValidTour> {
   const errors: FieldErrors = {};
@@ -191,18 +192,8 @@ export function validateTour(input: TourInput): Result<ValidTour> {
       return { label: n.label.trim(), body: n.body.trim() };
     });
 
-  const faqs = input.faqs
-    .filter((f) => f.question.trim() || f.answer.trim())
-    .map((f, i) => {
-      if (!f.question.trim()) errors[`faqs.${i}.question`] = "Question is required.";
-      if (!f.answer.trim()) errors[`faqs.${i}.answer`] = "Answer is required.";
-      return { question: f.question.trim(), answer: f.answer.trim() };
-    });
-
-  const lastReviewedAt = input.lastReviewedAt.trim();
-  if (lastReviewedAt && !/^\d{4}-\d{2}-\d{2}$/.test(lastReviewedAt)) {
-    errors.lastReviewedAt = "Use a date like 2026-10-16.";
-  }
+  const faqs = validateFaqs(input.faqs, errors);
+  const lastReviewedAt = validateReviewDate(input.lastReviewedAt, errors);
 
   if (Object.keys(errors).length > 0) return { ok: false, errors };
 
@@ -235,7 +226,7 @@ export function validateTour(input: TourInput): Result<ValidTour> {
       primaryDestinationId: optional(input.primaryDestinationId),
       seoTitle: optional(input.seoTitle),
       seoDescription: optional(input.seoDescription),
-      lastReviewedAt: lastReviewedAt || null,
+      lastReviewedAt,
       reviewedBy: optional(input.reviewedBy),
       route,
       itinerary: itinerary.sort((a, b) => a.dayNumber - b.dayNumber),
@@ -243,41 +234,4 @@ export function validateTour(input: TourInput): Result<ValidTour> {
       faqs,
     },
   };
-}
-
-// ── Publishing lifecycle (ADR-012) ────────────────────────────────────────────
-
-export const PUBLISH_STATUSES = ["draft", "review", "published", "archived"] as const;
-export type PublishStatus = (typeof PUBLISH_STATUSES)[number];
-
-export type PublishAction =
-  "submitForReview" | "returnToDraft" | "publish" | "unpublish" | "archive";
-
-/** Target status for each action, and whether only an ADMIN may take it. */
-export const PUBLISH_ACTIONS: Record<
-  PublishAction,
-  { from: readonly PublishStatus[]; to: PublishStatus; label: string; adminOnly: boolean }
-> = {
-  submitForReview: { from: ["draft"], to: "review", label: "Submit for review", adminOnly: false },
-  returnToDraft: { from: ["review"], to: "draft", label: "Back to draft", adminOnly: false },
-  publish: {
-    from: ["draft", "review", "archived"],
-    to: "published",
-    label: "Publish",
-    adminOnly: true,
-  },
-  unpublish: { from: ["published"], to: "draft", label: "Unpublish", adminOnly: true },
-  archive: {
-    from: ["draft", "review", "published"],
-    to: "archived",
-    label: "Archive",
-    adminOnly: true,
-  },
-};
-
-export function availableActions(status: PublishStatus, isAdmin: boolean): PublishAction[] {
-  return (Object.keys(PUBLISH_ACTIONS) as PublishAction[]).filter((action) => {
-    const rule = PUBLISH_ACTIONS[action];
-    return rule.from.includes(status) && (isAdmin || !rule.adminOnly);
-  });
 }

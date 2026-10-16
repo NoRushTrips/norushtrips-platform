@@ -43,3 +43,29 @@ export function parseDecimalAmount(text: string): string | undefined {
   const t = text.trim().replace(/,/g, "");
   return /^\d{1,12}(\.\d{1,2})?$/.test(t) ? t : undefined;
 }
+
+/** Trimmed text, or null when empty. */
+export const optional = (s: string) => (s.trim() ? s.trim() : null);
+
+export type FaqInput = { question: string; answer: string };
+
+/** Drops empty rows; reports missing halves as "faqs.<i>.question" / "faqs.<i>.answer". */
+export function validateFaqs(
+  input: FaqInput[],
+  errors: FieldErrors,
+): { question: string; answer: string }[] {
+  return input
+    .filter((f) => f.question.trim() || f.answer.trim())
+    .map((f, i) => {
+      if (!f.question.trim()) errors[`faqs.${i}.question`] = "Question is required.";
+      if (!f.answer.trim()) errors[`faqs.${i}.answer`] = "Answer is required.";
+      return { question: f.question.trim(), answer: f.answer.trim() };
+    });
+}
+
+/** "2026-10-16" or empty; reports other values as `lastReviewedAt`. */
+export function validateReviewDate(text: string, errors: FieldErrors): string | null {
+  const t = text.trim();
+  if (t && !/^\d{4}-\d{2}-\d{2}$/.test(t)) errors.lastReviewedAt = "Use a date like 2026-10-16.";
+  return t || null;
+}

@@ -10,7 +10,7 @@ export type NavItem = { label: string; href: string; ready: boolean };
 export const ADMIN_NAV: NavItem[] = [
   { label: "Dashboard", href: "/", ready: true },
   { label: "Tours", href: "/tours", ready: true },
-  { label: "Destinations", href: "/destinations", ready: false },
+  { label: "Destinations", href: "/destinations", ready: true },
   { label: "Experiences", href: "/experiences", ready: false },
   { label: "Accommodations", href: "/accommodations", ready: false },
   { label: "Media", href: "/media", ready: false },

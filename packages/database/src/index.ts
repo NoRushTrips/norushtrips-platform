@@ -18,8 +18,8 @@ export {
   listPublishedDestinationSlugs,
 } from "./repositories/destinations";
 export type { DestinationCardRecord, DestinationDetailRecord } from "./repositories/destinations";
+export { RepositoryError } from "./repositories/errors";
 export {
-  RepositoryError,
   createTourDraft,
   getTourForEdit,
   listDestinationOptions,
@@ -35,3 +35,15 @@ export type {
   NewTourDraft,
   Option,
 } from "./repositories/admin-tours";
+export {
+  createDestinationDraft,
+  getDestinationForEdit,
+  listDestinationsForAdmin,
+  saveDestination,
+  setDestinationStatus,
+} from "./repositories/admin-destinations";
+export type {
+  AdminDestinationListItem,
+  AdminDestinationRecord,
+  NewDestinationDraft,
+} from "./repositories/admin-destinations";

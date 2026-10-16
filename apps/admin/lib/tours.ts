@@ -1,41 +1,17 @@
 // Tour application service for the admin: form input → domain validation → repository.
 // Keeps business rules out of React components (CLAUDE.md request flow).
+import { slugify, validateTour, type PublishAction, type TourInput } from "@norush/domain";
 import {
-  PUBLISH_ACTIONS,
-  slugify,
-  validateTour,
-  type FieldErrors,
-  type PublishAction,
-  type TourInput,
-} from "@norush/domain";
-import {
-  RepositoryError,
   createTourDraft,
   getTourForEdit,
   nextJourneyNumber,
   saveTour,
   setTourStatus,
 } from "@norush/database";
-import { can } from "@norush/auth";
+import { invalid, repositoryFailure, rows, text, type FormState } from "./forms";
+import { applyPublishAction } from "./publishing";
 import { requirePermission } from "./staff";
 import { staffDb } from "./supabase";
-
-export type FormState = {
-  ok?: boolean;
-  message?: string;
-  errors?: FieldErrors;
-};
-
-const text = (fd: FormData, key: string) => String(fd.get(key) ?? "");
-
-function rows<T>(fd: FormData, key: string): T[] {
-  try {
-    const parsed: unknown = JSON.parse(text(fd, key) || "[]");
-    return Array.isArray(parsed) ? (parsed as T[]) : [];
-  } catch {
-    return [];
-  }
-}
 
 export function tourInputFromForm(fd: FormData): TourInput {
   return {
@@ -74,22 +50,11 @@ export function tourInputFromForm(fd: FormData): TourInput {
   };
 }
 
-function repositoryFailure(error: unknown): FormState {
-  if (error instanceof RepositoryError) {
-    return error.field
-      ? { message: "Please fix the highlighted field.", errors: { [error.field]: error.message } }
-      : { message: error.message };
-  }
-  throw error;
-}
-
 /** Validates and saves a tour. */
 export async function updateTour(id: string, fd: FormData): Promise<FormState> {
   await requirePermission("content.edit");
   const result = validateTour(tourInputFromForm(fd));
-  if (!result.ok) {
-    return { message: "Please fix the highlighted fields.", errors: result.errors };
-  }
+  if (!result.ok) return invalid(result.errors);
   try {
     await saveTour(await staffDb(), id, result.value);
   } catch (error) {
@@ -116,7 +81,7 @@ export async function createTour(fd: FormData): Promise<{ id: string } | FormSta
     pacingSummary: text(fd, "pacingSummary"),
     sellingModes: ["FIT"],
   });
-  if (!result.ok) return { message: "Please fix the highlighted fields.", errors: result.errors };
+  if (!result.ok) return invalid(result.errors);
   try {
     const v = result.value;
     return {
@@ -137,22 +102,11 @@ export async function createTour(fd: FormData): Promise<{ id: string } | FormSta
 }
 
 /** Moves a tour through the publishing lifecycle (ADR-012). */
-export async function applyPublishAction(id: string, action: PublishAction): Promise<FormState> {
-  const staff = await requirePermission("content.edit");
-  const rule = PUBLISH_ACTIONS[action];
-  if (rule.adminOnly && !can(staff.roles, "content.publish")) {
-    return { message: "Only an ADMIN can do that." };
-  }
+export async function changeTourStatus(id: string, action: PublishAction): Promise<FormState> {
   const db = await staffDb();
-  const tour = await getTourForEdit(db, id);
-  if (!tour) return { message: "Tour not found." };
-  if (!rule.from.includes(tour.status)) {
-    return { message: `A ${tour.status} tour cannot be moved with “${rule.label}”.` };
-  }
-  try {
-    await setTourStatus(db, id, rule.to);
-  } catch (error) {
-    return repositoryFailure(error);
-  }
-  return { ok: true, message: `${rule.label}: done.` };
+  return applyPublishAction(action, {
+    thing: "tour",
+    currentStatus: async () => (await getTourForEdit(db, id))?.status,
+    setStatus: (status) => setTourStatus(db, id, status),
+  });
 }

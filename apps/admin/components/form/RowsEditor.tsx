@@ -9,7 +9,8 @@ import { inputClass } from "./fields";
 export type RowColumn = {
   key: string;
   label: string;
-  kind?: "text" | "number" | "textarea";
+  /** "checkbox" stores "true" or "". */
+  kind?: "text" | "number" | "textarea" | "checkbox";
   /** Grid column span on wide screens, out of 12. */
   span?: number;
   placeholder?: string;
@@ -67,6 +68,25 @@ export function RowsEditor({
                   "aria-invalid": error ? true : undefined,
                   className: inputClass,
                 };
+                if (col.kind === "checkbox") {
+                  return (
+                    <label
+                      key={col.key}
+                      htmlFor={id}
+                      className="flex items-center gap-2.5 text-small font-medium md:pt-7"
+                      style={{ gridColumn: `span ${col.span ?? 12} / span ${col.span ?? 12}` }}
+                    >
+                      <input
+                        id={id}
+                        type="checkbox"
+                        checked={row[col.key] === "true"}
+                        onChange={(e) => update(i, col.key, e.target.checked ? "true" : "")}
+                        className="size-4 accent-ink"
+                      />
+                      {col.label}
+                    </label>
+                  );
+                }
                 return (
                   <div
                     key={col.key}

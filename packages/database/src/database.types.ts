@@ -881,6 +881,17 @@ export type Database = {
       is_published_destination: { Args: { p_destination_id: string }; Returns: boolean };
       is_published_tour: { Args: { p_tour_id: string }; Returns: boolean };
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
+      save_destination: {
+        Args: {
+          p_destination: Json;
+          p_faqs?: Json;
+          p_id: string;
+          p_places?: Json;
+          p_qualities?: Json;
+          p_seasons?: Json;
+        };
+        Returns: undefined;
+      };
       save_tour: {
         Args: {
           p_faqs?: Json;

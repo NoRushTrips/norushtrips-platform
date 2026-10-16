@@ -5,10 +5,11 @@ import { can } from "@norush/auth";
 import { getTourForEdit, listDestinationOptions, listMediaOptions } from "@norush/database";
 import { availableActions } from "@norush/domain";
 import { Eyebrow, Heading, Text } from "@norush/ui";
+import { PublishBar } from "@/components/PublishBar";
 import { StatusBadge } from "@/components/StatusBadge";
 import { requireStaff } from "@/lib/staff";
 import { staffDb } from "@/lib/supabase";
-import { PublishBar } from "./PublishBar";
+import { changeTourStatusAction } from "../actions";
 import { TourForm } from "./TourForm";
 
 type PageProps = { params: Promise<{ id: string }>; searchParams: Promise<{ created?: string }> };
@@ -52,7 +53,7 @@ export default async function EditTourPage({ params, searchParams }: PageProps) 
               </Text>
             </div>
           </div>
-          <PublishBar tourId={tour.id} actions={actions} />
+          <PublishBar run={changeTourStatusAction.bind(null, tour.id)} actions={actions} />
         </div>
         {created && (
           <p

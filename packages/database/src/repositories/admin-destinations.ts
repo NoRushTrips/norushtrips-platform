@@ -1,0 +1,241 @@
+// Destination repository for the admin (staff sessions; RLS lets content editors see and edit all
+// destinations).
+import type { PublishStatus, ValidDestination } from "@norush/domain";
+import type { NoRushClient } from "../client";
+import { toRepositoryError } from "./errors";
+
+const fail = (action: string, error: Parameters<typeof toRepositoryError>[1]) =>
+  toRepositoryError(action, error, "destination");
+
+export type AdminDestinationListItem = {
+  id: string;
+  slug: string;
+  name: string;
+  status: PublishStatus;
+  displayOrder: number;
+  /** Whether the detail page is written (intro present). */
+  hasDetail: boolean;
+  tourCount: number;
+  updatedAt: string;
+};
+
+export async function listDestinationsForAdmin(
+  client: NoRushClient,
+): Promise<AdminDestinationListItem[]> {
+  const { data, error } = await client
+    .from("destinations")
+    .select(
+      "id, slug, name, publish_status, display_order, intro, updated_at, tour_destinations(tour_id)",
+    )
+    .order("display_order")
+    .order("name");
+  if (error) throw fail("load destinations", error);
+  return data.map((d) => ({
+    id: d.id,
+    slug: d.slug,
+    name: d.name,
+    status: d.publish_status,
+    displayOrder: d.display_order,
+    hasDetail: d.intro !== null,
+    tourCount: d.tour_destinations.length,
+    updatedAt: d.updated_at,
+  }));
+}
+
+export type AdminDestinationRecord = {
+  id: string;
+  status: PublishStatus;
+  publishedAt: string | null;
+  updatedAt: string;
+  name: string;
+  slug: string;
+  summary: string;
+  intro: string | null;
+  overview: string[];
+  pointOfView: string | null;
+  pointOfViewPrinciples: string[];
+  whenToGoSummary: string | null;
+  heroMediaId: string | null;
+  shareMediaId: string | null;
+  displayOrder: number;
+  seoTitle: string | null;
+  seoDescription: string | null;
+  lastReviewedAt: string | null;
+  reviewedBy: string | null;
+  qualities: { title: string; body: string }[];
+  seasons: { name: string; months: string; note: string; recommended: boolean }[];
+  places: { name: string; suggestedStay: string; description: string }[];
+  faqs: { question: string; answer: string }[];
+  /** Tours that list this destination (managed from each tour). */
+  tours: { id: string; title: string; isPrimary: boolean }[];
+};
+
+export async function getDestinationForEdit(
+  client: NoRushClient,
+  id: string,
+): Promise<AdminDestinationRecord | undefined> {
+  const { data, error } = await client
+    .from("destinations")
+    .select(
+      `id, publish_status, published_at, updated_at, name, slug, summary, intro, overview,
+      point_of_view, point_of_view_principles, when_to_go_summary, hero_media_id, share_media_id,
+      display_order, seo_title, seo_description, last_reviewed_at, reviewed_by,
+      destination_qualities(position, title, body),
+      destination_seasons(position, name, months, note, recommended),
+      destination_places(position, name, suggested_stay, description),
+      faqs(position, question, answer),
+      tour_destinations(is_primary, tour:tours(id, title, journey_number))`,
+    )
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw fail("load the destination", error);
+  if (!data) return undefined;
+
+  const d = data as unknown as {
+    id: string;
+    publish_status: PublishStatus;
+    published_at: string | null;
+    updated_at: string;
+    name: string;
+    slug: string;
+    summary: string;
+    intro: string | null;
+    overview: string[];
+    point_of_view: string | null;
+    point_of_view_principles: string[];
+    when_to_go_summary: string | null;
+    hero_media_id: string | null;
+    share_media_id: string | null;
+    display_order: number;
+    seo_title: string | null;
+    seo_description: string | null;
+    last_reviewed_at: string | null;
+    reviewed_by: string | null;
+    destination_qualities: { position: number; title: string; body: string }[];
+    destination_seasons: {
+      position: number;
+      name: string;
+      months: string;
+      note: string;
+      recommended: boolean;
+    }[];
+    destination_places: {
+      position: number;
+      name: string;
+      suggested_stay: string;
+      description: string;
+    }[];
+    faqs: { position: number; question: string; answer: string }[];
+    tour_destinations: {
+      is_primary: boolean;
+      tour: { id: string; title: string; journey_number: number } | null;
+    }[];
+  };
+  const byPosition = <T extends { position: number }>(xs: T[]) =>
+    [...xs].sort((a, b) => a.position - b.position);
+
+  return {
+    id: d.id,
+    status: d.publish_status,
+    publishedAt: d.published_at,
+    updatedAt: d.updated_at,
+    name: d.name,
+    slug: d.slug,
+    summary: d.summary,
+    intro: d.intro,
+    overview: d.overview,
+    pointOfView: d.point_of_view,
+    pointOfViewPrinciples: d.point_of_view_principles,
+    whenToGoSummary: d.when_to_go_summary,
+    heroMediaId: d.hero_media_id,
+    shareMediaId: d.share_media_id,
+    displayOrder: d.display_order,
+    seoTitle: d.seo_title,
+    seoDescription: d.seo_description,
+    lastReviewedAt: d.last_reviewed_at,
+    reviewedBy: d.reviewed_by,
+    qualities: byPosition(d.destination_qualities).map(({ title, body }) => ({ title, body })),
+    seasons: byPosition(d.destination_seasons).map(({ name, months, note, recommended }) => ({
+      name,
+      months,
+      note,
+      recommended,
+    })),
+    places: byPosition(d.destination_places).map(({ name, suggested_stay, description }) => ({
+      name,
+      suggestedStay: suggested_stay,
+      description,
+    })),
+    faqs: byPosition(d.faqs).map(({ question, answer }) => ({ question, answer })),
+    tours: d.tour_destinations
+      .filter((td) => td.tour !== null)
+      .sort((a, b) => a.tour!.journey_number - b.tour!.journey_number)
+      .map((td) => ({ id: td.tour!.id, title: td.tour!.title, isPrimary: td.is_primary })),
+  };
+}
+
+export type NewDestinationDraft = { name: string; slug: string; summary: string };
+
+/** Creates a draft destination and returns its id. */
+export async function createDestinationDraft(
+  client: NoRushClient,
+  draft: NewDestinationDraft,
+): Promise<string> {
+  const { data, error } = await client
+    .from("destinations")
+    .insert({ ...draft, publish_status: "draft" })
+    .select("id")
+    .single();
+  if (error) throw fail("create the destination", error);
+  return data.id;
+}
+
+/** Saves a validated destination and its children in one transaction (save_destination, ADR-008). */
+export async function saveDestination(
+  client: NoRushClient,
+  id: string,
+  destination: ValidDestination,
+): Promise<void> {
+  const d = destination;
+  const { error } = await client.rpc("save_destination", {
+    p_id: id,
+    p_destination: {
+      name: d.name,
+      slug: d.slug,
+      summary: d.summary,
+      intro: d.intro ?? "",
+      overview: d.overview,
+      point_of_view: d.pointOfView ?? "",
+      point_of_view_principles: d.pointOfViewPrinciples,
+      when_to_go_summary: d.whenToGoSummary ?? "",
+      hero_media_id: d.heroMediaId ?? "",
+      share_media_id: d.shareMediaId ?? "",
+      display_order: d.displayOrder,
+      seo_title: d.seoTitle ?? "",
+      seo_description: d.seoDescription ?? "",
+      last_reviewed_at: d.lastReviewedAt ?? "",
+      reviewed_by: d.reviewedBy ?? "",
+    },
+    p_qualities: d.qualities,
+    p_seasons: d.seasons,
+    p_places: d.places.map((p) => ({
+      name: p.name,
+      suggested_stay: p.suggestedStay,
+      description: p.description,
+    })),
+    p_faqs: d.faqs,
+  });
+  if (error) throw fail("save the destination", error);
+}
+
+export async function setDestinationStatus(
+  client: NoRushClient,
+  id: string,
+  status: PublishStatus,
+): Promise<void> {
+  const { error } = await client
+    .from("destinations")
+    .update({ publish_status: status })
+    .eq("id", id);
+  if (error) throw fail("change the status", error);
+}

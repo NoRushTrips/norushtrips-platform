@@ -1,38 +1,10 @@
 // Tour repository for the admin (staff sessions; RLS lets content editors see and edit all tours).
 import type { PublishStatus, ValidTour } from "@norush/domain";
 import type { NoRushClient } from "../client";
+import { toRepositoryError } from "./errors";
 
-export class RepositoryError extends Error {
-  constructor(
-    message: string,
-    /** Field the error relates to, when known (e.g. "slug"). */
-    readonly field?: string,
-  ) {
-    super(message);
-    this.name = "RepositoryError";
-  }
-}
-
-type PgError = { code?: string; message: string; details?: string | null };
-
-/** Turns database errors into messages an editor can act on. */
-function toRepositoryError(action: string, error: PgError): RepositoryError {
-  const text = `${error.message} ${error.details ?? ""}`;
-  if (error.code === "23505" && text.includes("slug")) {
-    return new RepositoryError("Another tour already uses this slug.", "slug");
-  }
-  if (error.code === "23505" && text.includes("journey_number")) {
-    return new RepositoryError("Another tour already uses this journey number.", "journeyNumber");
-  }
-  if (error.code === "42501") {
-    return new RepositoryError(
-      error.message.includes("ADMIN")
-        ? "Only an ADMIN can publish or unpublish."
-        : "You do not have permission to do that.",
-    );
-  }
-  return new RepositoryError(`Could not ${action}: ${error.message}`);
-}
+const fail = (action: string, error: Parameters<typeof toRepositoryError>[1]) =>
+  toRepositoryError(action, error, "tour");
 
 export type AdminTourListItem = {
   id: string;
@@ -51,7 +23,7 @@ export async function listToursForAdmin(client: NoRushClient): Promise<AdminTour
       "id, slug, title, journey_number, publish_status, updated_at, tour_destinations(is_primary, destinations(name))",
     )
     .order("journey_number");
-  if (error) throw toRepositoryError("load tours", error);
+  if (error) throw fail("load tours", error);
   return data.map((t) => ({
     id: t.id,
     slug: t.slug,
@@ -124,7 +96,7 @@ export async function getTourForEdit(
     )
     .eq("id", id)
     .maybeSingle();
-  if (error) throw toRepositoryError("load the tour", error);
+  if (error) throw fail("load the tour", error);
   if (!data) return undefined;
 
   const t = data as unknown as {
@@ -247,7 +219,7 @@ export async function createTourDraft(client: NoRushClient, draft: NewTourDraft)
     })
     .select("id")
     .single();
-  if (error) throw toRepositoryError("create the tour", error);
+  if (error) throw fail("create the tour", error);
   return data.id;
 }
 
@@ -296,7 +268,7 @@ export async function saveTour(client: NoRushClient, id: string, tour: ValidTour
     p_faqs: tour.faqs,
     p_primary_destination_id: tour.primaryDestinationId ?? undefined,
   });
-  if (error) throw toRepositoryError("save the tour", error);
+  if (error) throw fail("save the tour", error);
 }
 
 export async function setTourStatus(
@@ -305,7 +277,7 @@ export async function setTourStatus(
   status: PublishStatus,
 ): Promise<void> {
   const { error } = await client.from("tours").update({ publish_status: status }).eq("id", id);
-  if (error) throw toRepositoryError("change the status", error);
+  if (error) throw fail("change the status", error);
 }
 
 export async function nextJourneyNumber(client: NoRushClient): Promise<number> {
@@ -314,7 +286,7 @@ export async function nextJourneyNumber(client: NoRushClient): Promise<number> {
     .select("journey_number")
     .order("journey_number", { ascending: false })
     .limit(1);
-  if (error) throw toRepositoryError("find the next journey number", error);
+  if (error) throw fail("find the next journey number", error);
   return (data[0]?.journey_number ?? 0) + 1;
 }
 
@@ -322,7 +294,7 @@ export type Option = { id: string; label: string };
 
 export async function listDestinationOptions(client: NoRushClient): Promise<Option[]> {
   const { data, error } = await client.from("destinations").select("id, name").order("name");
-  if (error) throw toRepositoryError("load destinations", error);
+  if (error) throw fail("load destinations", error);
   return data.map((d) => ({ id: d.id, label: d.name }));
 }
 
@@ -331,7 +303,7 @@ export async function listMediaOptions(client: NoRushClient): Promise<Option[]> 
     .from("media_assets")
     .select("id, alt_text, storage_path, external_url")
     .order("created_at", { ascending: false });
-  if (error) throw toRepositoryError("load media", error);
+  if (error) throw fail("load media", error);
   return data.map((m) => ({
     id: m.id,
     label: `${m.alt_text} (${m.storage_path ?? m.external_url ?? "no file"})`,

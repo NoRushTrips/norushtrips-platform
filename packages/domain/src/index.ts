@@ -2,28 +2,31 @@
 export {
   SLUG_PATTERN,
   lines,
+  optional,
   paragraphs,
   parseDecimalAmount,
   parseWholeNumber,
   slugify,
+  validateFaqs,
+  validateReviewDate,
 } from "./content/validation";
-export type { FieldErrors, Result } from "./content/validation";
-export {
-  MAX_TOUR_DAYS,
-  PUBLISH_ACTIONS,
-  PUBLISH_STATUSES,
-  SELLING_MODES,
-  availableActions,
-  validateTour,
-} from "./content/tour";
+export type { FaqInput, FieldErrors, Result } from "./content/validation";
+export { MAX_TOUR_DAYS, SELLING_MODES, validateTour } from "./content/tour";
 export type {
-  FaqInput,
   ItineraryDayInput,
   NoteInput,
-  PublishAction,
-  PublishStatus,
   RouteStopInput,
   SellingMode,
   TourInput,
   ValidTour,
 } from "./content/tour";
+export { validateDestination } from "./content/destination";
+export type {
+  DestinationInput,
+  PlaceInput,
+  QualityInput,
+  SeasonInput,
+  ValidDestination,
+} from "./content/destination";
+export { PUBLISH_ACTIONS, PUBLISH_STATUSES, availableActions } from "./content/publishing";
+export type { PublishAction, PublishStatus } from "./content/publishing";

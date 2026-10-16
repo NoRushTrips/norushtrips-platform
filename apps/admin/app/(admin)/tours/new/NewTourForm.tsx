@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { Button } from "@norush/ui";
 import { FormSection, TextAreaField, TextField } from "@/components/form/fields";
 import { useSubmitWithoutReset } from "@/components/form/useSubmitWithoutReset";
-import type { FormState } from "@/lib/tours";
+import type { FormState } from "@/lib/forms";
 import { createTourAction } from "../actions";
 
 export function NewTourForm({ nextNumber }: { nextNumber: number }) {
