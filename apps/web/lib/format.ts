@@ -14,3 +14,13 @@ export function formatMoney({ amountMinor, currency }: Money): string {
 export function plural(count: number, one: string, many = `${one}s`): string {
   return `${count} ${count === 1 ? one : many}`;
 }
+
+/** "2026-10-15" → "15 October 2026". Dates are calendar dates, so format in UTC. */
+export function formatDate(isoDate: string): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${isoDate.slice(0, 10)}T00:00:00Z`));
+}

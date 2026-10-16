@@ -1,5 +1,5 @@
 // Presentation data for Destination cards and pages (blueprint §09, §20).
-import type { JourneyImage } from "../journey/types";
+import type { Faq, JourneyImage, SeoFields } from "../journey/types";
 
 export type DestinationCardData = {
   name: string;
@@ -56,4 +56,9 @@ export type DestinationDetail = {
   /** Slugs of journeys recommended for this destination, in display order. */
   recommendedJourneySlugs: string[];
   placesWorthTime: PlaceWorthTime[];
+  // ── Search & AI discoverability (ADR-011) ──
+  faqs: Faq[];
+  seo: SeoFields;
+  /** ISO date the content was last reviewed. */
+  lastReviewedAt?: string;
 };

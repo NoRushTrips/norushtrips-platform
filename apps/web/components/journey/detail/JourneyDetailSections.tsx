@@ -11,7 +11,7 @@ import {
   SectionHeading,
   Text,
 } from "@norush/ui";
-import { formatMoney, plural } from "@/lib/format";
+import { formatDate, formatMoney, plural } from "@/lib/format";
 import { ClosingCta } from "../../site/ClosingCta";
 import { PlanThisJourneyCta, SecondaryCta } from "../../site/Cta";
 import { PageHero } from "../../site/PageHero";
@@ -101,6 +101,38 @@ export function JourneyOverview({ journey }: Props) {
               {paragraph}
             </Text>
           ))}
+          {(journey.whoItsFor || journey.whatsIncluded.length > 0) && (
+            <dl className="mt-4 grid gap-6 border-t border-cloud pt-6 sm:grid-cols-2">
+              {journey.whoItsFor && (
+                <div className="flex flex-col gap-2">
+                  <dt className="text-small font-medium tracking-[0.16em] text-dusk uppercase">
+                    Who it’s for
+                  </dt>
+                  <dd className="text-body">{journey.whoItsFor}</dd>
+                </div>
+              )}
+              {journey.whatsIncluded.length > 0 && (
+                <div className="flex flex-col gap-2">
+                  <dt className="text-small font-medium tracking-[0.16em] text-dusk uppercase">
+                    What’s included
+                  </dt>
+                  <dd>
+                    <ul className="flex flex-col gap-1.5 text-body">
+                      {journey.whatsIncluded.map((item) => (
+                        <li key={item} className="flex gap-3">
+                          <span
+                            aria-hidden="true"
+                            className="mt-2.5 size-1.5 shrink-0 rounded-full bg-terracotta"
+                          />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          )}
         </div>
       </Container>
     </Section>
@@ -353,6 +385,12 @@ export function JourneyPriceAndGoodToKnow({ journey }: Props) {
               </div>
             ))}
           </dl>
+          {journey.lastReviewedAt && (
+            <Text size="meta">
+              Last reviewed{" "}
+              <time dateTime={journey.lastReviewedAt}>{formatDate(journey.lastReviewedAt)}</time>
+            </Text>
+          )}
         </section>
       </Container>
     </Section>

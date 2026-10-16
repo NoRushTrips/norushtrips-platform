@@ -32,6 +32,12 @@ export async function getDestination(slug: string): Promise<DestinationDetail | 
     },
     recommendedJourneySlugs: record.tourSlugs,
     placesWorthTime: record.places,
+    faqs: record.faqs,
+    seo: {
+      title: record.seoTitle ?? undefined,
+      description: record.seoDescription ?? undefined,
+    },
+    lastReviewedAt: record.lastReviewedAt ?? undefined,
   };
 }
 

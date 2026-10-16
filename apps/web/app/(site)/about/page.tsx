@@ -7,6 +7,7 @@ import { NoRushWaySection } from "@/components/site/NoRushWay";
 import { PageIntro } from "@/components/site/PageIntro";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About",
   description:
     "We started NoRush with a simple belief: a good holiday shouldn’t feel like a race from one place to the next.",

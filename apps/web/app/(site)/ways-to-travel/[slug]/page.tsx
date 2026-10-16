@@ -20,7 +20,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const way = await getWayToTravel((await params).slug);
   if (!way) return {};
-  return { title: way.title, description: way.intro };
+  return {
+    title: way.title,
+    description: way.intro,
+    alternates: { canonical: `/ways-to-travel/${way.slug}` },
+  };
 }
 
 export default async function WayToTravelPage({ params }: PageProps) {

@@ -98,4 +98,17 @@ export type JourneyDetail = JourneyCardData & {
   /** Omitted until a price is set. */
   indicativePrice?: IndicativePrice;
   goodToKnow: GoodToKnowItem[];
+  // ── Search & AI discoverability (ADR-011) ──
+  /** Who this journey suits, in one sentence. */
+  whoItsFor?: string;
+  whatsIncluded: string[];
+  faqs: Faq[];
+  seo: SeoFields;
+  /** ISO date the content was last reviewed. */
+  lastReviewedAt?: string;
 };
+
+export type Faq = { question: string; answer: string };
+
+/** Optional overrides; pages fall back to their title and description. */
+export type SeoFields = { title?: string; description?: string };

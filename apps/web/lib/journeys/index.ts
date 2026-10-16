@@ -60,6 +60,14 @@ function toDetail(record: TourDetailRecord): JourneyDetail {
       note: record.indicativePrice.note ?? undefined,
     },
     goodToKnow: record.notes.map((n) => ({ label: n.label, text: n.body })),
+    whoItsFor: record.whoItsFor ?? undefined,
+    whatsIncluded: record.whatsIncluded,
+    faqs: record.faqs,
+    seo: {
+      title: record.seoTitle ?? undefined,
+      description: record.seoDescription ?? undefined,
+    },
+    lastReviewedAt: record.lastReviewedAt ?? undefined,
   };
 }
 

@@ -6,6 +6,7 @@ import { PageIntro } from "@/components/site/PageIntro";
 import { getJourneyCards } from "@/lib/journeys";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/journeys" },
   title: "Journeys",
   description:
     "Thoughtfully paced journeys, recommended the way we believe each place is best experienced.",

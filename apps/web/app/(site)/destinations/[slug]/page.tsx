@@ -11,7 +11,10 @@ import {
   DestinationPointOfView,
   DestinationWhenToGo,
 } from "@/components/destination/detail/DestinationSections";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { FaqSection } from "@/components/site/FaqSection";
 import { getDestination, getDestinationSlugs, getRecommendedJourneys } from "@/lib/destinations";
+import { breadcrumbJsonLd, destinationJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -25,7 +28,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const destination = await getDestination((await params).slug);
   if (!destination) return {};
-  return { title: destination.name, description: destination.intro };
+  return pageMetadata({
+    title: destination.seo.title ?? destination.name,
+    description: destination.seo.description ?? destination.intro,
+    path: `/destinations/${destination.slug}`,
+    image: destination.heroImage,
+  });
 }
 
 export default async function DestinationPage({ params }: PageProps) {
@@ -35,6 +43,15 @@ export default async function DestinationPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd data={destinationJsonLd(destination)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Destinations", path: "/destinations" },
+          { name: destination.name, path: `/destinations/${destination.slug}` },
+        ])}
+      />
+      <JsonLd data={faqJsonLd(destination.faqs)} />
+
       <DestinationHero destination={destination} />
       <DestinationOverview destination={destination} />
       <DestinationPointOfView destination={destination} />
@@ -42,6 +59,7 @@ export default async function DestinationPage({ params }: PageProps) {
       <DestinationWhenToGo destination={destination} />
       <DestinationJourneys destination={destination} journeys={journeys} />
       <DestinationPlaces destination={destination} />
+      <FaqSection faqs={destination.faqs} title={`${destination.name}: questions`} />
       <DestinationPlanCta destination={destination} />
     </>
   );

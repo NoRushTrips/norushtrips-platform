@@ -1,0 +1,31 @@
+// robots.txt (Phase 9A). Owner decision: search engines and AI crawlers are allowed, so NoRush
+// content can be found and cited in AI answers (decision log, ADR-011).
+import type { MetadataRoute } from "next";
+import { absoluteUrl } from "@/lib/seo";
+
+const INTERNAL = ["/style-preview"];
+
+// Named explicitly so the policy is clear to every operator.
+const AI_AGENTS = [
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "PerplexityBot",
+  "Perplexity-User",
+  "Google-Extended",
+  "Applebot-Extended",
+  "CCBot",
+];
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [
+      { userAgent: "*", allow: "/", disallow: INTERNAL },
+      { userAgent: AI_AGENTS, allow: "/", disallow: INTERNAL },
+    ],
+    sitemap: absoluteUrl("/sitemap.xml"),
+  };
+}

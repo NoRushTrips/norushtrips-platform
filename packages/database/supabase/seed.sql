@@ -236,3 +236,7 @@ from public.destinations d,
     (2, 'How many places should I visit in Japan?', 'Two or three bases on a first trip, with day trips rather than frequent hotel changes.')
   ) as f(position, question, answer)
 where d.slug = 'japan';
+
+-- ── Redirects (ADR-011): example of keeping old URLs working. ────────────────
+insert into public.redirects (from_path, to_path, status_code) values
+  ('/journeys/japan', '/journeys/japan-unhurried', 308);

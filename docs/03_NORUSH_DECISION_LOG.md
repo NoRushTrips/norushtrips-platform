@@ -111,8 +111,8 @@ Status: Approved (Phase 9, 15 October 2026)
 Decision
 Content tables carry structured fields that answer engines and generative search can use: FAQs for journeys and destinations; SEO title, description and share image; “who it’s for” and “what’s included” on journeys; last-reviewed date and reviewer; stable slugs with a redirects table.
 Structured data (schema.org JSON-LD), sitemap, robots.txt, llms.txt and the AI-crawler policy follow in the “Search & AI discoverability” step after Phase 9.
-Notes
-Whether to allow AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) is a business decision for the owner.
+AI-crawler policy (owner decision, 15 October 2026)
+AI crawlers are allowed. robots.txt explicitly allows search and AI agents (including GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Google-Extended, Applebot-Extended and CCBot) so that NoRush content can be found and cited in AI answers. Internal pages stay disallowed.
 
 Ways to Travel (Phase 9 note, 15 October 2026)
 Ways to Travel stays out of the database schema for now; the section may not be kept. The public site keeps its mock data for it. The tagging decision remains open.
