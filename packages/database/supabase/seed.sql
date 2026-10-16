@@ -127,6 +127,19 @@ insert into public.tours (
     8, 'Gentle', 'Late Summer', '2 Lodges • Longer Stays', array['Skye', 'Harris'], true,
     (select id from public.media_assets where external_url = '/mock/journeys/forest.svg'), 'published', now());
 
+-- Scotland is also sold as small-group fixed departures (MOCK dates and prices).
+update public.tours set selling_modes = '{FIT,FIXED_DEPARTURE}' where slug = 'scotland-islands-slowly';
+
+insert into public.departures (tour_id, start_date, end_date, status, capacity, price_amount, price_currency, notes)
+select t.id, d.start_date, d.start_date + (t.duration_days - 1), d.status::public.departure_status,
+  d.capacity, d.price_amount, d.price_currency, d.notes
+from public.tours t,
+  (values
+    (date '2027-08-21', 'scheduled', 10, 285000.00, 'INR', 'Lodge rooms held until 1 June.'),
+    (date '2027-09-11', 'scheduled', 10, null, null, null)
+  ) as d(start_date, status, capacity, price_amount, price_currency, notes)
+where t.slug = 'scotland-islands-slowly';
+
 -- A DRAFT tour: must never be visible on the public site (RLS check).
 insert into public.tours (
   slug, title, journey_number, short_description, duration_days, pace_label, best_season, pacing_summary
@@ -245,6 +258,7 @@ insert into public.redirects (from_path, to_path, status_code) values
 -- Sign in to the admin (http://localhost:3001/login) with:
 --   ADMIN    admin@norush.test   / nr-5mh83sBiyGm9AlfE
 --   CONTENT  content@norush.test / nr-UAurnRVeDUcnCDLV
+--   OPERATIONS ops@norush.test    / nr-ar0jYuVaXALHLF2B
 insert into auth.users (
   instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
   raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
@@ -255,18 +269,23 @@ insert into auth.users (
    '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', ''),
   ('00000000-0000-0000-0000-000000000000', '9bf270cf-9ad1-449f-93f6-92cb2f854a43', 'authenticated', 'authenticated',
    'content@norush.test', extensions.crypt('nr-UAurnRVeDUcnCDLV', extensions.gen_salt('bf')), now(),
+   '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', ''),
+  ('00000000-0000-0000-0000-000000000000', '5d2f0b8e-3c41-4a7e-9f6d-2b8c1e7a4d90', 'authenticated', 'authenticated',
+   'ops@norush.test', extensions.crypt('nr-ar0jYuVaXALHLF2B', extensions.gen_salt('bf')), now(),
    '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', '');
 
 insert into auth.identities (id, user_id, provider_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
 select gen_random_uuid(), u.id, u.id::text,
   jsonb_build_object('sub', u.id::text, 'email', u.email, 'email_verified', true),
   'email', now(), now(), now()
-from auth.users u where u.email in ('admin@norush.test', 'content@norush.test');
+from auth.users u where u.email in ('admin@norush.test', 'content@norush.test', 'ops@norush.test');
 
 insert into public.staff_profiles (id, full_name) values
   ('014ee47c-5e08-4c6b-902e-df1bfec13b9a', 'Local Admin'),
-  ('9bf270cf-9ad1-449f-93f6-92cb2f854a43', 'Local Content Editor');
+  ('9bf270cf-9ad1-449f-93f6-92cb2f854a43', 'Local Content Editor'),
+  ('5d2f0b8e-3c41-4a7e-9f6d-2b8c1e7a4d90', 'Local Operations');
 
 insert into public.staff_roles (user_id, role) values
   ('014ee47c-5e08-4c6b-902e-df1bfec13b9a', 'ADMIN'),
-  ('9bf270cf-9ad1-449f-93f6-92cb2f854a43', 'CONTENT');
+  ('9bf270cf-9ad1-449f-93f6-92cb2f854a43', 'CONTENT'),
+  ('5d2f0b8e-3c41-4a7e-9f6d-2b8c1e7a4d90', 'OPERATIONS');

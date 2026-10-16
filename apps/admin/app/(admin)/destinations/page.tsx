@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { can } from "@norush/auth";
 import { listDestinationsForAdmin } from "@norush/database";
 import { Eyebrow, Heading, Text, buttonClasses } from "@norush/ui";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -15,7 +16,7 @@ const updated = new Intl.DateTimeFormat("en-GB", {
 });
 
 export default async function DestinationsPage() {
-  await requireStaff();
+  const staff = await requireStaff();
   const destinations = await listDestinationsForAdmin(await staffDb());
 
   return (
@@ -31,9 +32,11 @@ export default async function DestinationsPage() {
             introduction is written; until then it appears as a card only.
           </Text>
         </div>
-        <Link href="/destinations/new" className={buttonClasses("primary")}>
-          New destination
-        </Link>
+        {can(staff.roles, "content.edit") && (
+          <Link href="/destinations/new" className={buttonClasses("primary")}>
+            New destination
+          </Link>
+        )}
       </div>
 
       <div className="overflow-x-auto rounded-card border border-cloud bg-white">

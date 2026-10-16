@@ -135,6 +135,16 @@ The public site optimises Storage images with next/image (remote pattern limited
 Notes
 Image dimensions are measured in the browser at upload time. Locally, Storage runs on 127.0.0.1, so the web app allows local-IP image optimisation only when the Supabase URL is local.
 
+ADR-014 — Departures management
+Status: Approved (Phase 10.6, 16 October 2026)
+Decision
+Departures are managed in the admin by ADMIN, CONTENT and OPERATIONS, only for tours sold as FIXED_DEPARTURE.
+A departure may carry its own price (numeric, with currency, both or neither; ADR-010). When empty, the tour's indicative price applies. One departure per tour per start date.
+The end date defaults to the start date plus the tour's duration minus one day.
+Every staff member may read tours, including drafts; writing stays with content editors.
+Notes
+Departures remain non-public (open decision). Inventory (places sold) arrives with bookings.
+
 Ways to Travel (Phase 9 note, 15 October 2026)
 Ways to Travel stays out of the database schema for now; the section may not be kept. The public site keeps its mock data for it. The tagging decision remains open.
 

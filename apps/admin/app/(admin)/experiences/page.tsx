@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { can } from "@norush/auth";
 import { listExperiencesForAdmin } from "@norush/database";
 import { Eyebrow, Heading, Text, buttonClasses } from "@norush/ui";
 import { requireStaff } from "@/lib/staff";
@@ -8,7 +9,7 @@ import { staffDb } from "@/lib/supabase";
 export const metadata: Metadata = { title: "Experiences" };
 
 export default async function ExperiencesPage() {
-  await requireStaff();
+  const staff = await requireStaff();
   const experiences = await listExperiencesForAdmin(await staffDb());
 
   return (
@@ -24,9 +25,11 @@ export default async function ExperiencesPage() {
             uses it.
           </Text>
         </div>
-        <Link href="/experiences/new" className={buttonClasses("primary")}>
-          New experience
-        </Link>
+        {can(staff.roles, "content.edit") && (
+          <Link href="/experiences/new" className={buttonClasses("primary")}>
+            New experience
+          </Link>
+        )}
       </div>
 
       <div className="overflow-x-auto rounded-card border border-cloud bg-white">

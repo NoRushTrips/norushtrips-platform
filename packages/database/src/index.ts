@@ -76,3 +76,13 @@ export {
   uploadMedia,
 } from "./repositories/admin-media";
 export type { AdminMediaItem, MediaUse } from "./repositories/admin-media";
+export {
+  createDeparture,
+  deleteDeparture,
+  getDepartureForEdit,
+  getDepartureTour,
+  listDepartures,
+  listFixedDepartureTours,
+  updateDeparture,
+} from "./repositories/admin-departures";
+export type { AdminDeparture, DepartureTourOption } from "./repositories/admin-departures";

@@ -5,16 +5,19 @@ import { can } from "@norush/auth";
 import {
   getTourForEdit,
   listAccommodationOptions,
+  listDepartures,
   listDestinationOptions,
   listExperienceOptions,
   listMediaOptions,
 } from "@norush/database";
 import { availableActions } from "@norush/domain";
-import { Eyebrow, Heading, Text } from "@norush/ui";
+import { Eyebrow, Heading, Text, buttonClasses } from "@norush/ui";
 import { PublishBar } from "@/components/PublishBar";
 import { StatusBadge } from "@/components/StatusBadge";
+import { today } from "@/lib/format";
 import { requireStaff } from "@/lib/staff";
 import { staffDb } from "@/lib/supabase";
+import { DepartureTable } from "../../departures/DepartureTable";
 import { changeTourStatusAction } from "../actions";
 import { TourForm } from "./TourForm";
 
@@ -38,6 +41,10 @@ export default async function EditTourPage({ params, searchParams }: PageProps) 
     listAccommodationOptions(db),
   ]);
   if (!tour) notFound();
+  const fixedDepartures = tour.sellingModes.includes("FIXED_DEPARTURE");
+  const departures = fixedDepartures
+    ? await listDepartures(db, { tourId: tour.id, fromDate: today() })
+    : [];
 
   const canEdit = can(staff.roles, "content.edit");
   const actions = canEdit ? availableActions(tour.status, can(staff.roles, "content.publish")) : [];
@@ -72,6 +79,22 @@ export default async function EditTourPage({ params, searchParams }: PageProps) 
           </p>
         )}
       </div>
+      {fixedDepartures && (
+        <section className="flex flex-col gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="flex flex-col gap-1">
+              <h2 className="text-h3">Upcoming departures</h2>
+              <Text size="meta">This tour is sold as fixed departures.</Text>
+            </div>
+            {can(staff.roles, "departures.manage") && (
+              <Link href={`/departures/new?tour=${tour.id}`} className={buttonClasses("secondary")}>
+                Add departure
+              </Link>
+            )}
+          </div>
+          <DepartureTable departures={departures} showTour={false} />
+        </section>
+      )}
       {canEdit ? (
         <TourForm tour={tour} options={{ destinations, media, experiences, accommodations }} />
       ) : (

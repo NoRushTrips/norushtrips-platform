@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { can } from "@norush/auth";
 import { listToursForAdmin } from "@norush/database";
 import { Eyebrow, Heading, Text, buttonClasses } from "@norush/ui";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -15,7 +16,7 @@ const updated = new Intl.DateTimeFormat("en-GB", {
 });
 
 export default async function ToursPage() {
-  await requireStaff();
+  const staff = await requireStaff();
   const tours = await listToursForAdmin(await staffDb());
 
   return (
@@ -28,9 +29,11 @@ export default async function ToursPage() {
           </Heading>
           <Text muted>Shown on the website as Journeys. Only published tours are public.</Text>
         </div>
-        <Link href="/tours/new" className={buttonClasses("primary")}>
-          New tour
-        </Link>
+        {can(staff.roles, "content.edit") && (
+          <Link href="/tours/new" className={buttonClasses("primary")}>
+            New tour
+          </Link>
+        )}
       </div>
 
       <div className="overflow-x-auto rounded-card border border-cloud bg-white">

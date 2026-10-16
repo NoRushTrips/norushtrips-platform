@@ -58,6 +58,8 @@ export type Database = {
           end_date: string;
           id: string;
           notes: string | null;
+          price_amount: number | null;
+          price_currency: string | null;
           start_date: string;
           status: Database["public"]["Enums"]["departure_status"];
           tour_id: string;
@@ -69,6 +71,8 @@ export type Database = {
           end_date: string;
           id?: string;
           notes?: string | null;
+          price_amount?: number | null;
+          price_currency?: string | null;
           start_date: string;
           status?: Database["public"]["Enums"]["departure_status"];
           tour_id: string;
@@ -80,6 +84,8 @@ export type Database = {
           end_date?: string;
           id?: string;
           notes?: string | null;
+          price_amount?: number | null;
+          price_currency?: string | null;
           start_date?: string;
           status?: Database["public"]["Enums"]["departure_status"];
           tour_id?: string;

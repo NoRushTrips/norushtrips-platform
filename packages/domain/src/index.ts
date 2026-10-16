@@ -53,3 +53,10 @@ export type {
   ValidMediaDetails,
   ValidMediaUpload,
 } from "./content/media";
+export { DEPARTURE_STATUSES, MAX_DEPARTURE_CAPACITY, validateDeparture } from "./content/departure";
+export type {
+  DepartureInput,
+  DepartureStatus,
+  DepartureTour,
+  ValidDeparture,
+} from "./content/departure";
