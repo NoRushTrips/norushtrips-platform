@@ -11,6 +11,8 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@norush/auth": "workspace:*",
+    "@norush/database": "workspace:*",
     "@norush/domain": "workspace:*",
     "@norush/ui": "workspace:*",
     "next": "catalog:",

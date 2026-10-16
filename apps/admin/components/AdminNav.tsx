@@ -1,0 +1,52 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cn } from "@norush/ui";
+
+export type NavItem = { label: string; href: string; ready: boolean };
+
+/** Admin modules (blueprint §18). Content modules arrive in Phase 10; the rest in later phases. */
+export const ADMIN_NAV: NavItem[] = [
+  { label: "Dashboard", href: "/", ready: true },
+  { label: "Tours", href: "/tours", ready: false },
+  { label: "Destinations", href: "/destinations", ready: false },
+  { label: "Experiences", href: "/experiences", ready: false },
+  { label: "Accommodations", href: "/accommodations", ready: false },
+  { label: "Media", href: "/media", ready: false },
+  { label: "Departures", href: "/departures", ready: false },
+];
+
+export function AdminNav({ items = ADMIN_NAV }: { items?: NavItem[] }) {
+  const pathname = usePathname();
+  return (
+    <nav aria-label="Admin">
+      <ul className="flex flex-col gap-0.5">
+        {items.map((item) => {
+          const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+          return (
+            <li key={item.href}>
+              {item.ready ? (
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "flex items-center gap-2.5 rounded-input px-3 py-2.5 text-body transition-colors",
+                    active ? "bg-ink text-white" : "text-ink hover:bg-mist",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <span className="flex items-center justify-between rounded-input px-3 py-2.5 text-body text-dusk">
+                  {item.label}
+                  <span className="text-small">Soon</span>
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}

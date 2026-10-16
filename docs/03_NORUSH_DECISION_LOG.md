@@ -114,6 +114,16 @@ Structured data (schema.org JSON-LD), sitemap, robots.txt, llms.txt and the AI-c
 AI-crawler policy (owner decision, 15 October 2026)
 AI crawlers are allowed. robots.txt explicitly allows search and AI agents (including GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Google-Extended, Applebot-Extended and CCBot) so that NoRush content can be found and cited in AI answers. Internal pages stay disallowed.
 
+ADR-012 — Admin authentication, roles and publishing
+Status: Approved (Phase 10, 16 October 2026)
+Decision
+Staff sign in to apps/admin with email and password (Supabase Auth). Public sign-up stays disabled; staff accounts are created by an ADMIN.
+Sessions use @supabase/ssr (cookie-based, server-side). packages/auth holds session helpers, roles and permissions.
+All six blueprint roles exist from the start: ADMIN, CONTENT, SALES, TRIP_DESIGNER, OPERATIONS, FINANCE. The owner is ADMIN. Content may be edited by ADMIN and CONTENT.
+Publishing lifecycle: draft → review → published → archived. Any content editor may move content to review; only ADMIN may publish. The database enforces this, and sets published_at, independently of the app.
+Notes
+Permissions are enforced in Row Level Security; the admin UI mirrors them but is not the security boundary.
+
 Ways to Travel (Phase 9 note, 15 October 2026)
 Ways to Travel stays out of the database schema for now; the section may not be kept. The public site keeps its mock data for it. The tagging decision remains open.
 

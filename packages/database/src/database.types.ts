@@ -499,6 +499,56 @@ export type Database = {
         };
         Relationships: [];
       };
+      staff_profiles: {
+        Row: {
+          created_at: string;
+          full_name: string;
+          id: string;
+          is_active: boolean;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          full_name: string;
+          id: string;
+          is_active?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          full_name?: string;
+          id?: string;
+          is_active?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      staff_roles: {
+        Row: {
+          created_at: string;
+          role: Database["public"]["Enums"]["staff_role"];
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          role: Database["public"]["Enums"]["staff_role"];
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          role?: Database["public"]["Enums"]["staff_role"];
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "staff_roles_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "staff_profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       tour_destinations: {
         Row: {
           created_at: string;
@@ -826,13 +876,17 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      can_edit_content: { Args: Record<PropertyKey, never>; Returns: boolean };
+      has_role: { Args: { p_role: Database["public"]["Enums"]["staff_role"] }; Returns: boolean };
       is_published_destination: { Args: { p_destination_id: string }; Returns: boolean };
       is_published_tour: { Args: { p_tour_id: string }; Returns: boolean };
+      is_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
     };
     Enums: {
       departure_status: "scheduled" | "closed" | "cancelled";
-      publish_status: "draft" | "published" | "archived";
+      publish_status: "draft" | "review" | "published" | "archived";
       selling_mode: "FIT" | "FIXED_DEPARTURE";
+      staff_role: "ADMIN" | "CONTENT" | "SALES" | "TRIP_DESIGNER" | "OPERATIONS" | "FINANCE";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -945,8 +999,9 @@ export const Constants = {
   public: {
     Enums: {
       departure_status: ["scheduled", "closed", "cancelled"],
-      publish_status: ["draft", "published", "archived"],
+      publish_status: ["draft", "review", "published", "archived"],
       selling_mode: ["FIT", "FIXED_DEPARTURE"],
+      staff_role: ["ADMIN", "CONTENT", "SALES", "TRIP_DESIGNER", "OPERATIONS", "FINANCE"],
     },
   },
 } as const;
