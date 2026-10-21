@@ -133,6 +133,8 @@ Stored file names are generated (year/uuid.ext), never taken from the upload.
 An image that is still used by a tour, destination, experience or place to stay cannot be deleted from the admin.
 The public site optimises Storage images with next/image (remote pattern limited to the media bucket path).
 Notes
+One image per upload; video is not supported.
+The browser's native file picker is visually hidden and replaced by a "Choose image" button that shows the chosen file's name, because its built-in "No file chosen" text confused editors (owner decision, 21 October 2026). The hidden input stays focusable and required.
 Image dimensions are measured in the browser at upload time. Locally, Storage runs on 127.0.0.1, so the web app allows local-IP image optimisation only when the Supabase URL is local.
 
 ADR-014 — Departures management

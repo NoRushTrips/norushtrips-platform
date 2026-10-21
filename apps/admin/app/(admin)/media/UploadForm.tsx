@@ -14,6 +14,7 @@ export function UploadForm() {
   const [state, action, pending] = useActionState<FormState, FormData>(uploadImageAction, {});
   const onSubmit = useSubmitWithoutReset(action);
   const [preview, setPreview] = useState<Preview | null>(null);
+  const [fileName, setFileName] = useState<string | null>(null);
   const e = state.errors ?? {};
 
   // Free the previous preview's object URL when it changes or the form unmounts.
@@ -38,19 +39,35 @@ export function UploadForm() {
         description="JPEG, PNG, WebP or AVIF, up to 10 MB. Landscape images at least 2000 px wide work best for heroes."
       >
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="file" className="text-small font-medium">
+          <span id="file-label" className="text-small font-medium">
             Image
-          </label>
-          <input
-            id="file"
-            name="file"
-            type="file"
-            accept={Object.keys(MEDIA_TYPES).join(",")}
-            required
-            aria-invalid={e.file ? true : undefined}
-            onChange={(event) => choose(event.target.files?.[0])}
-            className="text-body file:mr-4 file:rounded-button file:border-[1.5px] file:border-ink file:bg-white file:px-4 file:py-2 file:text-small file:font-medium"
-          />
+          </span>
+          {/* The native picker is visually hidden: its browser-drawn "No file chosen" text confused
+              editors (ADR-013). The label below acts as the button; the input stays keyboard-focusable. */}
+          <div className="flex items-center gap-4">
+            <input
+              id="file"
+              name="file"
+              type="file"
+              accept={Object.keys(MEDIA_TYPES).join(",")}
+              required
+              aria-labelledby="file-label"
+              aria-invalid={e.file ? true : undefined}
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                setFileName(file?.name ?? null);
+                choose(file);
+              }}
+              className="peer sr-only"
+            />
+            <label
+              htmlFor="file"
+              className="cursor-pointer rounded-button border-[1.5px] border-ink bg-white px-4 py-2 text-small font-medium peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink"
+            >
+              {fileName ? "Change image" : "Choose image"}
+            </label>
+            {fileName && <span className="text-small text-dusk break-all">{fileName}</span>}
+          </div>
           {e.file && <p className="text-small text-terracotta-deep">{e.file}</p>}
         </div>
         {preview && (
