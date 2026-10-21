@@ -9,6 +9,8 @@ export type DestinationCardData = {
   /** Number of published journeys; omitted when not known. */
   journeyCount?: number;
   image: JourneyImage;
+  /** Whether the destination has its own page yet; without one, the card leads to Plan Your Trip. */
+  hasPage: boolean;
 };
 
 export type DestinationQuality = {

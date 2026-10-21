@@ -6,6 +6,8 @@ import type { DestinationCardData } from "./types";
 export type DestinationCardProps = {
   destination: DestinationCardData;
   imageSizes?: string;
+  /** Heading level for the name: h2 when the cards sit directly under the page's h1. */
+  headingAs?: "h2" | "h3";
   className?: string;
 };
 
@@ -13,6 +15,7 @@ export type DestinationCardProps = {
 export function DestinationCard({
   destination,
   imageSizes = "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw",
+  headingAs: HeadingTag = "h3",
   className,
 }: DestinationCardProps) {
   const { image, journeyCount } = destination;
@@ -30,14 +33,15 @@ export function DestinationCard({
       </div>
       <div className="flex flex-col gap-1.5">
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className="text-h3 font-light">
+          <HeadingTag className="text-h3 font-light">
             <Link
-              href={`/destinations/${destination.slug}`}
+              href={destination.hasPage ? `/destinations/${destination.slug}` : "/plan-your-trip"}
               className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-card focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-terracotta-deep"
             >
               {destination.name}
+              {!destination.hasPage && <span className="sr-only">: plan a trip here</span>}
             </Link>
-          </h3>
+          </HeadingTag>
           {journeyCount !== undefined && (
             <Text size="meta" as="span" className="shrink-0">
               {journeyCount} {journeyCount === 1 ? "journey" : "journeys"}

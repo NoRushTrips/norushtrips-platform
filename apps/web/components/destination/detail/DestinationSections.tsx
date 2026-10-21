@@ -4,6 +4,7 @@ import { Container, Eyebrow, Heading, PauseIcon, Section, SectionHeading, Text }
 import { JourneyGrid } from "../../journey/JourneyGrid";
 import type { JourneyCardData } from "../../journey/types";
 import { ClosingCta } from "../../site/ClosingCta";
+import { EmptyState } from "../../site/EmptyState";
 import { NumberedPoints } from "../../site/NumberedPoints";
 import { PrimaryCta, SecondaryCta } from "../../site/Cta";
 import { PageHero } from "../../site/PageHero";
@@ -53,6 +54,8 @@ export function DestinationOverview({ destination }: Props) {
 
 /** 3 · NoRush point of view */
 export function DestinationPointOfView({ destination }: Props) {
+  const { pointOfView } = destination;
+  if (!pointOfView.body && pointOfView.principles.length === 0) return null;
   return (
     <Section tone="ink">
       <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
@@ -85,6 +88,7 @@ export function DestinationPointOfView({ destination }: Props) {
 
 /** 4 · Key qualities */
 export function DestinationKeyQualities({ destination }: Props) {
+  if (destination.keyQualities.length === 0) return null;
   return (
     <Section>
       <Container className="flex flex-col gap-10">
@@ -98,36 +102,39 @@ export function DestinationKeyQualities({ destination }: Props) {
 /** 5 · When to go */
 export function DestinationWhenToGo({ destination }: Props) {
   const { whenToGo } = destination;
+  if (!whenToGo.summary && whenToGo.seasons.length === 0) return null;
   return (
     <Section tone="white">
       <Container className="flex flex-col gap-10">
         <SectionHeading title="When to go" intro={whenToGo.summary} />
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {whenToGo.seasons.map((s) => (
-            <li
-              key={s.name}
-              className={
-                s.recommended
-                  ? "flex flex-col gap-2 rounded-card border-[1.5px] border-ink bg-white p-6"
-                  : "flex flex-col gap-2 rounded-card border border-cloud bg-mist p-6"
-              }
-            >
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="text-h3 font-light">{s.name}</h3>
-                {s.recommended && (
-                  <span className="flex items-center gap-1.5 rounded-full bg-ink px-2.5 py-1 text-small font-medium text-white">
-                    <span aria-hidden="true" className="size-1.5 rounded-full bg-terracotta" />
-                    Our pick
-                  </span>
-                )}
-              </div>
-              <Text size="meta" as="span">
-                {s.months}
-              </Text>
-              <Text muted>{s.note}</Text>
-            </li>
-          ))}
-        </ul>
+        {whenToGo.seasons.length > 0 && (
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {whenToGo.seasons.map((s) => (
+              <li
+                key={s.name}
+                className={
+                  s.recommended
+                    ? "flex flex-col gap-2 rounded-card border-[1.5px] border-ink bg-white p-6"
+                    : "flex flex-col gap-2 rounded-card border border-cloud bg-mist p-6"
+                }
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-h3 font-light">{s.name}</h3>
+                  {s.recommended && (
+                    <span className="flex items-center gap-1.5 rounded-full bg-ink px-2.5 py-1 text-small font-medium text-white">
+                      <span aria-hidden="true" className="size-1.5 rounded-full bg-terracotta" />
+                      Our pick
+                    </span>
+                  )}
+                </div>
+                <Text size="meta" as="span">
+                  {s.months}
+                </Text>
+                <Text muted>{s.note}</Text>
+              </li>
+            ))}
+          </ul>
+        )}
       </Container>
     </Section>
   );
@@ -149,11 +156,10 @@ export function DestinationJourneys({
         {journeys.length > 0 ? (
           <JourneyGrid journeys={journeys} />
         ) : (
-          <div className="flex flex-col items-start gap-4 rounded-card border border-cloud bg-white p-8">
-            <Text size="body-lg">We are still shaping journeys here.</Text>
-            <Text muted>Tell us how you would like to travel and we will plan it with you.</Text>
-            <PrimaryCta />
-          </div>
+          <EmptyState
+            title="We are still shaping journeys here."
+            text="Tell us how you would like to travel and we will plan it with you."
+          />
         )}
       </Container>
     </Section>
@@ -162,6 +168,7 @@ export function DestinationJourneys({
 
 /** 7 · Regions / places worth time */
 export function DestinationPlaces({ destination }: Props) {
+  if (destination.placesWorthTime.length === 0) return null;
   return (
     <Section tone="white">
       <Container className="flex flex-col gap-10">

@@ -32,7 +32,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const journey = await getJourney((await params).slug);
-  if (!journey) return {};
+  if (!journey) return { title: "Page not found", robots: { index: false } };
   return pageMetadata({
     title: journey.seo.title ?? journey.title,
     description: journey.seo.description ?? journey.shortDescription,

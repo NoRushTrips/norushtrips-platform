@@ -11,6 +11,7 @@ export function MobileNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
+  const wrapper = useRef<HTMLDivElement>(null);
   const close = () => setOpen(false);
 
   // Escape closes the menu and returns focus to the toggle.
@@ -23,11 +24,24 @@ export function MobileNav() {
       }
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    // The menu covers the page: keep the page behind it from scrolling.
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+    };
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div
+      ref={wrapper}
+      className="lg:hidden"
+      // Tabbing past the last link closes the menu instead of moving behind it.
+      onBlur={(e) => {
+        if (e.relatedTarget && !wrapper.current?.contains(e.relatedTarget as Node)) close();
+      }}
+    >
       <button
         ref={button}
         type="button"

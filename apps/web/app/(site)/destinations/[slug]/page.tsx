@@ -27,7 +27,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const destination = await getDestination((await params).slug);
-  if (!destination) return {};
+  if (!destination) return { title: "Page not found", robots: { index: false } };
   return pageMetadata({
     title: destination.seo.title ?? destination.name,
     description: destination.seo.description ?? destination.intro,

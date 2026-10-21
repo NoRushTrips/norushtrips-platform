@@ -7,6 +7,8 @@ export type JourneyCardProps = {
   journey: JourneyCardData;
   /** Responsive `sizes` hint for the image; match the grid the card sits in. */
   imageSizes?: string;
+  /** Heading level for the title: h2 when the cards sit directly under the page's h1. */
+  headingAs?: "h2" | "h3";
   className?: string;
 };
 
@@ -17,6 +19,7 @@ export type JourneyCardProps = {
 export function JourneyCard({
   journey,
   imageSizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
+  headingAs = "h3",
   className,
 }: JourneyCardProps) {
   const { geography, heroImage } = journey;
@@ -60,13 +63,18 @@ export function JourneyCard({
           </span>
         </div>
 
-        <Heading size="h3" as="h3" className="font-light">
+        <Heading size="h3" as={headingAs} className="font-light">
           {/* The title link stretches over the whole card. */}
           <Link
-            href={`/journeys/${journey.slug}`}
+            href={
+              journey.hasPage
+                ? `/journeys/${journey.slug}`
+                : { pathname: "/plan-your-trip", query: { journey: journey.slug } }
+            }
             className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-card focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-terracotta-deep"
           >
             {journey.title}
+            {!journey.hasPage && <span className="sr-only">: plan this journey</span>}
           </Link>
         </Heading>
 

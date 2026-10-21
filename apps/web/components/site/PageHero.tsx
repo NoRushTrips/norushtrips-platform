@@ -67,7 +67,10 @@ export function PageHero({
             src={image.src}
             alt={image.alt}
             fill
-            priority
+            // The hero image is the page's largest paint: load it first (Next.js 16 replaces
+            // the deprecated `priority` with these).
+            loading="eager"
+            fetchPriority="high"
             sizes="(min-width: 1024px) 50vw, 100vw"
             unoptimized={image.src.endsWith(".svg")}
             className="object-cover"

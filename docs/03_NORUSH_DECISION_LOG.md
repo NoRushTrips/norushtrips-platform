@@ -170,6 +170,11 @@ Notes
 The privacy notice at /privacy is DRAFT and needs legal review (DPDP Act, 2023) before launch; change PRIVACY_NOTICE_VERSION with it.
 Lead stages beyond "new", assignment and the admin lead screens are Phase 12. Acknowledgement and internal notification emails are Phase 16.
 
+Phase order (owner decision, 21 October 2026)
+CRM is parked until the end. Because Quotes are created from a customer Trip (CRM) and Bookings from an accepted QuoteVersion, Phases 12–14 move together to the end.
+Next: Phase 17 (responsive, accessibility and performance QA), then Phase 18 (production deployment). The order of the remaining phases (15 suppliers and costing, 16 workflows and email, then 12–14) is decided after deployment.
+Risk accepted: until Phase 16 or Phase 12, enquiries are stored in the database but nobody is notified and there is no admin screen for them.
+
 Ways to Travel (Phase 9 note, 15 October 2026)
 Ways to Travel stays out of the database schema for now; the section may not be kept. The public site keeps its mock data for it. The tagging decision remains open.
 

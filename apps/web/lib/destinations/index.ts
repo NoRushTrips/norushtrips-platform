@@ -63,6 +63,7 @@ export async function getDestinationCards(): Promise<DestinationCardData[]> {
     slug: r.slug,
     summary: r.summary,
     image: r.heroImage ?? FALLBACK_IMAGE,
+    hasPage: r.hasDetail,
     ...(r.journeyCount > 0 ? { journeyCount: r.journeyCount } : {}),
   }));
 }

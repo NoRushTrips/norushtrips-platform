@@ -3,7 +3,6 @@
 import {
   getPublishedTourBySlug,
   listPublishedTourCards,
-  listPublishedTourSlugs,
   type TourCardRecord,
   type TourDetailRecord,
 } from "@norush/database";
@@ -28,6 +27,7 @@ function toCard(record: TourCardRecord): JourneyCardData {
     shortDescription: record.shortDescription,
     pacingSummary: record.pacingSummary,
     heroImage: record.heroImage ?? FALLBACK_IMAGE,
+    hasPage: record.hasDetail,
   };
 }
 
@@ -71,22 +71,15 @@ function toDetail(record: TourDetailRecord): JourneyDetail {
   };
 }
 
-/** A journey's detail page exists once its overview and itinerary are written. */
-function hasDetail(record: TourDetailRecord): boolean {
-  return record.summary.length > 0 && record.itineraryDays.length > 0;
-}
-
 export async function getJourney(slug: string): Promise<JourneyDetail | undefined> {
   const record = await getPublishedTourBySlug(publicDb(), slug);
-  return record && hasDetail(record) ? toDetail(record) : undefined;
+  return record?.hasDetail ? toDetail(record) : undefined;
 }
 
+/** Slugs of published journeys that have their own page. */
 export async function getJourneySlugs(): Promise<string[]> {
-  const slugs = await listPublishedTourSlugs(publicDb());
-  const withDetail = await Promise.all(
-    slugs.map(async (slug) => ((await getJourney(slug)) ? slug : undefined)),
-  );
-  return withDetail.filter((slug): slug is string => slug !== undefined);
+  const cards = await listPublishedTourCards(publicDb());
+  return cards.filter((c) => c.hasDetail).map((c) => c.slug);
 }
 
 /** Every published journey as a card, in journey-number order. */

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DestinationGrid } from "@/components/destination/DestinationGrid";
 import { ClosingCta } from "@/components/site/ClosingCta";
 import { PrimaryCta } from "@/components/site/Cta";
+import { EmptyState } from "@/components/site/EmptyState";
 import { PageIntro } from "@/components/site/PageIntro";
 import { getDestinationCards } from "@/lib/destinations";
 
@@ -20,7 +21,14 @@ export default async function DestinationsPage() {
         title="Places worth staying longer."
         intro="Not a directory of everywhere — a small number of places we know well, and how we think each one is worth experiencing."
       >
-        <DestinationGrid destinations={destinations} />
+        {destinations.length > 0 ? (
+          <DestinationGrid destinations={destinations} headingAs="h2" />
+        ) : (
+          <EmptyState
+            title="We are still choosing our destinations."
+            text="Tell us where you would like to go and we will tell you how we would do it."
+          />
+        )}
       </PageIntro>
       <ClosingCta
         title="Take your time."

@@ -92,7 +92,8 @@ export function JourneyOverview({ journey }: Props) {
         <div className="flex flex-col gap-4">
           <Eyebrow rule>Overview</Eyebrow>
           <Heading size="h2">
-            {plural(journey.duration, "day")}, {plural(journey.route.length, "base")}
+            {plural(journey.duration, "day")}
+            {journey.route.length > 0 && `, ${plural(journey.route.length, "base")}`}
           </Heading>
         </div>
         <div className="flex flex-col gap-5">
@@ -141,6 +142,7 @@ export function JourneyOverview({ journey }: Props) {
 
 /** 4 · Highlights */
 export function JourneyHighlights({ journey }: Props) {
+  if (journey.highlights.length === 0) return null;
   return (
     <Section tone="white">
       <Container className="flex flex-col gap-10">
@@ -163,6 +165,9 @@ export function JourneyHighlights({ journey }: Props) {
 
 /** 5 · Why this journey / NoRush pacing */
 export function JourneyWhy({ journey }: Props) {
+  if (!journey.whyThisJourney.body && journey.whyThisJourney.pacingPoints.length === 0) {
+    return null;
+  }
   return (
     <Section tone="ink">
       <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
@@ -195,6 +200,7 @@ export function JourneyWhy({ journey }: Props) {
 
 /** 6 · Route */
 export function JourneyRoute({ journey }: Props) {
+  if (journey.route.length === 0) return null;
   const totalNights = journey.route.reduce((sum, stop) => sum + stop.nights, 0);
   return (
     <Section>
@@ -262,6 +268,7 @@ export function JourneyItinerary({ journey }: Props) {
 
 /** 8 · Experiences */
 export function JourneyExperiences({ journey }: Props) {
+  if (journey.experiences.length === 0) return null;
   return (
     <Section>
       <Container className="flex flex-col gap-10">
@@ -293,6 +300,7 @@ export function JourneyExperiences({ journey }: Props) {
 
 /** 9 · Stays */
 export function JourneyStays({ journey }: Props) {
+  if (journey.stays.length === 0) return null;
   return (
     <Section tone="white">
       <Container className="flex flex-col gap-10">
@@ -318,6 +326,7 @@ export function JourneyStays({ journey }: Props) {
 
 /** 10 · Ways to make it yours */
 export function JourneyWaysToTailor({ journey }: Props) {
+  if (journey.waysToTailor.length === 0) return null;
   return (
     <Section>
       <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
@@ -347,7 +356,8 @@ export function JourneyWaysToTailor({ journey }: Props) {
 
 /** 11 · Indicative price and 12 · Good to know */
 export function JourneyPriceAndGoodToKnow({ journey }: Props) {
-  const { indicativePrice } = journey;
+  const { indicativePrice, goodToKnow, lastReviewedAt } = journey;
+  if (!indicativePrice && goodToKnow.length === 0 && !lastReviewedAt) return null;
   return (
     <Section tone="white">
       <Container className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
@@ -371,24 +381,30 @@ export function JourneyPriceAndGoodToKnow({ journey }: Props) {
             )}
           </section>
         )}
-        <section aria-labelledby="good-to-know" className="flex flex-col gap-6">
-          <Heading size="h2" id="good-to-know">
-            Good to know
-          </Heading>
-          <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
-            {journey.goodToKnow.map((g) => (
-              <div key={g.label} className="flex flex-col gap-1 border-t border-cloud pt-4">
-                <dt className="text-small font-medium tracking-[0.16em] text-dusk uppercase">
-                  {g.label}
-                </dt>
-                <dd className="text-body">{g.text}</dd>
-              </div>
-            ))}
-          </dl>
-          {journey.lastReviewedAt && (
+        <section
+          aria-labelledby={goodToKnow.length > 0 ? "good-to-know" : undefined}
+          className="flex flex-col gap-6"
+        >
+          {goodToKnow.length > 0 && (
+            <>
+              <Heading size="h2" id="good-to-know">
+                Good to know
+              </Heading>
+              <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+                {goodToKnow.map((g) => (
+                  <div key={g.label} className="flex flex-col gap-1 border-t border-cloud pt-4">
+                    <dt className="text-small font-medium tracking-[0.16em] text-dusk uppercase">
+                      {g.label}
+                    </dt>
+                    <dd className="text-body">{g.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )}
+          {lastReviewedAt && (
             <Text size="meta">
-              Last reviewed{" "}
-              <time dateTime={journey.lastReviewedAt}>{formatDate(journey.lastReviewedAt)}</time>
+              Last reviewed <time dateTime={lastReviewedAt}>{formatDate(lastReviewedAt)}</time>
             </Text>
           )}
         </section>

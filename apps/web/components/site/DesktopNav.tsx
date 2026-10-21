@@ -64,7 +64,14 @@ function Dropdown({ item, pathname }: { item: NavItem; pathname: string }) {
   const active = isActive(pathname, item.href);
 
   return (
-    <div ref={wrapper} className="relative">
+    <div
+      ref={wrapper}
+      className="relative"
+      // Close when keyboard focus moves on past the menu.
+      onBlur={(e) => {
+        if (!wrapper.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
       <button
         ref={button}
         type="button"

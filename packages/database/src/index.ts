@@ -6,11 +6,7 @@ export { decimalToMoney, minorDigits } from "./money";
 export type { Money } from "./money";
 export { MEDIA_BUCKET, toImage } from "./media";
 export type { Image } from "./media";
-export {
-  getPublishedTourBySlug,
-  listPublishedTourCards,
-  listPublishedTourSlugs,
-} from "./repositories/tours";
+export { getPublishedTourBySlug, listPublishedTourCards } from "./repositories/tours";
 export type { TourCardRecord, TourDetailRecord } from "./repositories/tours";
 export {
   getPublishedDestinationBySlug,

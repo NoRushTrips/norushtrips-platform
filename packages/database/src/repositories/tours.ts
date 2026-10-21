@@ -24,6 +24,8 @@ export type TourCardRecord = {
   pacingSummary: string;
   regions: string[];
   featured: boolean;
+  /** A journey page exists once its overview and itinerary are written. */
+  hasDetail: boolean;
   /** Primary destination, when set. */
   destination?: { name: string; slug: string };
   heroImage?: Image;
@@ -64,7 +66,11 @@ type CardRow = {
   tour_destinations: { is_primary: boolean; destination: { name: string; slug: string } | null }[];
 };
 
-function toCard(client: NoRushClient, row: CardRow): TourCardRecord {
+/** A journey page exists once its overview and itinerary are written. */
+const hasJourneyPage = (summary: string[], itineraryDays: number) =>
+  summary.length > 0 && itineraryDays > 0;
+
+function toCard(client: NoRushClient, row: CardRow, hasDetail: boolean): TourCardRecord {
   const primary = row.tour_destinations.find((td) => td.is_primary)?.destination ?? undefined;
   return {
     slug: row.slug,
@@ -77,6 +83,7 @@ function toCard(client: NoRushClient, row: CardRow): TourCardRecord {
     pacingSummary: row.pacing_summary,
     regions: row.regions,
     featured: row.featured,
+    hasDetail,
     destination: primary,
     heroImage: toImage(client, row.hero),
   };
@@ -90,20 +97,17 @@ function fail(action: string, error: { message: string }): never {
 export async function listPublishedTourCards(client: NoRushClient): Promise<TourCardRecord[]> {
   const { data, error } = await client
     .from("tours")
-    .select(CARD_FIELDS)
+    .select(`${CARD_FIELDS}, summary, itinerary_days(count)`)
     .eq("publish_status", "published")
     .order("journey_number");
   if (error) fail("listing tours", error);
-  return (data as unknown as CardRow[]).map((row) => toCard(client, row));
-}
-
-export async function listPublishedTourSlugs(client: NoRushClient): Promise<string[]> {
-  const { data, error } = await client
-    .from("tours")
-    .select("slug")
-    .eq("publish_status", "published");
-  if (error) fail("listing tour slugs", error);
-  return data.map((row) => row.slug);
+  const rows = data as unknown as (CardRow & {
+    summary: string[];
+    itinerary_days: { count: number }[];
+  })[];
+  return rows.map((row) =>
+    toCard(client, row, hasJourneyPage(row.summary, row.itinerary_days[0]?.count ?? 0)),
+  );
 }
 
 /** One published tour with all public detail, or undefined. */
@@ -169,7 +173,7 @@ export async function getPublishedTourBySlug(
     [...items].sort((a, b) => a.position - b.position);
 
   return {
-    ...toCard(client, row),
+    ...toCard(client, row, hasJourneyPage(row.summary, row.itinerary_days.length)),
     summary: row.summary,
     whyThisJourney: row.why_this_journey,
     pacingPoints: row.pacing_points,

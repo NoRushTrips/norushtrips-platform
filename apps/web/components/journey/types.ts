@@ -31,6 +31,8 @@ export type JourneyCardData = {
   /** How the route is paced, e.g. "Tokyo 4N • Hakone 2N • Kyoto 4N". A Rush Score may join this later. */
   pacingSummary: string;
   heroImage: JourneyImage;
+  /** Whether the journey has its own page yet; without one, the card leads to Plan Your Trip. */
+  hasPage: boolean;
 };
 
 // ── Journey Detail (blueprint §10; playbook Phase 6) ──────────────────────────────

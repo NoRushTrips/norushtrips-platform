@@ -65,6 +65,7 @@ export function HomeBrandIdea() {
 
 /** 3 · Featured Journeys — reuses the canonical JourneyCard. */
 export function HomeFeaturedJourneys({ journeys }: { journeys: JourneyCardData[] }) {
+  if (journeys.length === 0) return null;
   return (
     <Section>
       <Container className="flex flex-col gap-12">
@@ -93,6 +94,7 @@ export function HomeNoRushWay() {
 
 /** 5 · Destinations */
 export function HomeDestinations({ destinations }: { destinations: DestinationCardData[] }) {
+  if (destinations.length === 0) return null;
   return (
     <Section>
       <Container className="flex flex-col gap-12">
