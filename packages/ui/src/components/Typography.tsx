@@ -1,4 +1,4 @@
-import type { ElementType, HTMLAttributes } from "react";
+import type { ElementType, HTMLAttributes, Ref } from "react";
 import { cn } from "../cn";
 
 export type HeadingSize = "display" | "h1" | "h2" | "h3";
@@ -22,6 +22,8 @@ export type HeadingProps = HTMLAttributes<HTMLHeadingElement> & {
   size?: HeadingSize;
   /** Semantic element, when it differs from the visual size. */
   as?: ElementType;
+  /** e.g. to move focus to the heading (React 19 passes ref as a prop). */
+  ref?: Ref<HTMLHeadingElement>;
 };
 
 export function Heading({ size = "h2", as, className, ...props }: HeadingProps) {

@@ -155,6 +155,21 @@ A failed refresh never undoes the change; the editor is told the website will up
 Notes
 The whole site is refreshed rather than individual pages, because content appears in many places (cards, listings, JSON-LD). Redirects are still loaded at build time.
 
+ADR-016 — Lead capture (Plan Your Trip)
+Status: Approved (Phase 11, 16 October 2026)
+Decision
+The public site records an enquiry only through the database function submit_enquiry (SECURITY DEFINER, granted to anon), keeping the publishable key as the site's only credential (ADR-008). Anonymous visitors cannot read or write contacts, leads or trip_requests.
+One submission creates or matches a Contact, then creates a Lead (source "website", status "new") and a TripRequest. Contacts are matched by email, then mobile; existing contact details are never overwritten, and the details as typed are kept on the Lead.
+Journey context: a TripRequest stores the Tour id plus its slug and title at the time; only published Tours can be attached. The master Tour is never modified.
+Source attribution: entry point (Plan Your Trip or Plan This Journey), first landing page of the session, external referrer and UTM tags.
+Spam: a hidden field and a minimum fill time (owner decision); bots are shown the normal confirmation. The database also limits a contact to five enquiries an hour. Cloudflare Turnstile can be added later if needed.
+Privacy (owner decision): a short notice beside the submit button links to /privacy. Sending the form is the consent; the time and notice version are stored on the Lead. Mobile numbers are stored as +<country><number>, with India (+91) assumed for 10-digit numbers.
+Option lists (owner decisions): INR budget bands per person excluding flights; eight travel priorities; pace from blueprint §11.
+Vitest is introduced in packages/domain for the enquiry rules (ADR-003).
+Notes
+The privacy notice at /privacy is DRAFT and needs legal review (DPDP Act, 2023) before launch; change PRIVACY_NOTICE_VERSION with it.
+Lead stages beyond "new", assignment and the admin lead screens are Phase 12. Acknowledgement and internal notification emails are Phase 16.
+
 Ways to Travel (Phase 9 note, 15 October 2026)
 Ways to Travel stays out of the database schema for now; the section may not be kept. The public site keeps its mock data for it. The tagging decision remains open.
 

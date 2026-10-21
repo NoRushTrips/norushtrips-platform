@@ -12,7 +12,7 @@
     "typecheck": "turbo run typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "echo \"No unit tests yet: Vitest is introduced with the first testable logic (ADR-003).\"",
+    "test": "turbo run test",
     "test:e2e": "echo \"No E2E tests yet: Playwright is introduced with the first meaningful flows (ADR-003).\""
   },
   "devDependencies": {

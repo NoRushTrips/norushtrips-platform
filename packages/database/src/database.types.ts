@@ -51,6 +51,33 @@ export type Database = {
           },
         ];
       };
+      contacts: {
+        Row: {
+          created_at: string;
+          email: string | null;
+          full_name: string;
+          id: string;
+          phone: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          email?: string | null;
+          full_name: string;
+          id?: string;
+          phone?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          email?: string | null;
+          full_name?: string;
+          id?: string;
+          phone?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       departures: {
         Row: {
           capacity: number | null;
@@ -438,6 +465,90 @@ export type Database = {
             columns: ["tour_id"];
             isOneToOne: false;
             referencedRelation: "tours";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      leads: {
+        Row: {
+          assigned_to: string | null;
+          consent_at: string | null;
+          consent_notice_version: string | null;
+          contact_id: string;
+          created_at: string;
+          entry_point: string | null;
+          id: string;
+          landing_path: string | null;
+          referrer: string | null;
+          source: Database["public"]["Enums"]["lead_source"];
+          status: Database["public"]["Enums"]["lead_status"];
+          submitted_email: string | null;
+          submitted_name: string;
+          submitted_phone: string | null;
+          updated_at: string;
+          utm_campaign: string | null;
+          utm_content: string | null;
+          utm_medium: string | null;
+          utm_source: string | null;
+          utm_term: string | null;
+        };
+        Insert: {
+          assigned_to?: string | null;
+          consent_at?: string | null;
+          consent_notice_version?: string | null;
+          contact_id: string;
+          created_at?: string;
+          entry_point?: string | null;
+          id?: string;
+          landing_path?: string | null;
+          referrer?: string | null;
+          source: Database["public"]["Enums"]["lead_source"];
+          status?: Database["public"]["Enums"]["lead_status"];
+          submitted_email?: string | null;
+          submitted_name: string;
+          submitted_phone?: string | null;
+          updated_at?: string;
+          utm_campaign?: string | null;
+          utm_content?: string | null;
+          utm_medium?: string | null;
+          utm_source?: string | null;
+          utm_term?: string | null;
+        };
+        Update: {
+          assigned_to?: string | null;
+          consent_at?: string | null;
+          consent_notice_version?: string | null;
+          contact_id?: string;
+          created_at?: string;
+          entry_point?: string | null;
+          id?: string;
+          landing_path?: string | null;
+          referrer?: string | null;
+          source?: Database["public"]["Enums"]["lead_source"];
+          status?: Database["public"]["Enums"]["lead_status"];
+          submitted_email?: string | null;
+          submitted_name?: string;
+          submitted_phone?: string | null;
+          updated_at?: string;
+          utm_campaign?: string | null;
+          utm_content?: string | null;
+          utm_medium?: string | null;
+          utm_source?: string | null;
+          utm_term?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "leads_assigned_to_fkey";
+            columns: ["assigned_to"];
+            isOneToOne: false;
+            referencedRelation: "staff_profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "leads_contact_id_fkey";
+            columns: ["contact_id"];
+            isOneToOne: false;
+            referencedRelation: "contacts";
             referencedColumns: ["id"];
           },
         ];
@@ -877,6 +988,87 @@ export type Database = {
           },
         ];
       };
+      trip_requests: {
+        Row: {
+          adults: number;
+          budget: string | null;
+          children: number;
+          created_at: string;
+          dates_flexible: boolean;
+          departure_city: string | null;
+          destination_idea: string | null;
+          duration: string | null;
+          id: string;
+          lead_id: string;
+          notes: string | null;
+          pace: string | null;
+          priorities: string[];
+          tour_id: string | null;
+          tour_slug: string | null;
+          tour_title: string | null;
+          travel_month: string | null;
+          travelling_with: string;
+          updated_at: string;
+        };
+        Insert: {
+          adults: number;
+          budget?: string | null;
+          children?: number;
+          created_at?: string;
+          dates_flexible?: boolean;
+          departure_city?: string | null;
+          destination_idea?: string | null;
+          duration?: string | null;
+          id?: string;
+          lead_id: string;
+          notes?: string | null;
+          pace?: string | null;
+          priorities?: string[];
+          tour_id?: string | null;
+          tour_slug?: string | null;
+          tour_title?: string | null;
+          travel_month?: string | null;
+          travelling_with: string;
+          updated_at?: string;
+        };
+        Update: {
+          adults?: number;
+          budget?: string | null;
+          children?: number;
+          created_at?: string;
+          dates_flexible?: boolean;
+          departure_city?: string | null;
+          destination_idea?: string | null;
+          duration?: string | null;
+          id?: string;
+          lead_id?: string;
+          notes?: string | null;
+          pace?: string | null;
+          priorities?: string[];
+          tour_id?: string | null;
+          tour_slug?: string | null;
+          tour_title?: string | null;
+          travel_month?: string | null;
+          travelling_with?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "trip_requests_lead_id_fkey";
+            columns: ["lead_id"];
+            isOneToOne: false;
+            referencedRelation: "leads";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "trip_requests_tour_id_fkey";
+            columns: ["tour_id"];
+            isOneToOne: false;
+            referencedRelation: "tours";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -912,9 +1104,12 @@ export type Database = {
         };
         Returns: undefined;
       };
+      submit_enquiry: { Args: { p_attribution?: Json; p_enquiry: Json }; Returns: string };
     };
     Enums: {
       departure_status: "scheduled" | "closed" | "cancelled";
+      lead_source: "website" | "email" | "whatsapp" | "phone" | "referral" | "manual";
+      lead_status: "new";
       publish_status: "draft" | "review" | "published" | "archived";
       selling_mode: "FIT" | "FIXED_DEPARTURE";
       staff_role: "ADMIN" | "CONTENT" | "SALES" | "TRIP_DESIGNER" | "OPERATIONS" | "FINANCE";
@@ -1030,6 +1225,8 @@ export const Constants = {
   public: {
     Enums: {
       departure_status: ["scheduled", "closed", "cancelled"],
+      lead_source: ["website", "email", "whatsapp", "phone", "referral", "manual"],
+      lead_status: ["new"],
       publish_status: ["draft", "review", "published", "archived"],
       selling_mode: ["FIT", "FIXED_DEPARTURE"],
       staff_role: ["ADMIN", "CONTENT", "SALES", "TRIP_DESIGNER", "OPERATIONS", "FINANCE"],

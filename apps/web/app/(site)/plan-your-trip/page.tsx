@@ -1,7 +1,8 @@
-// Plan Your Trip (Phase 8 page). The enquiry flow itself — form, Trip Request, CRM — is Phase 11.
-// Entry route B (blueprint §11): ?journey=<slug> carries the preselected journey into the flow.
+// Plan Your Trip (blueprint §11). Entry route A: a blank enquiry. Entry route B: ?journey=<slug>
+// from Plan This Journey carries the preselected journey into the enquiry (Phase 11).
 import type { Metadata } from "next";
 import { Container, Eyebrow, Section, SectionHeading, Text } from "@norush/ui";
+import { EnquiryForm, type MonthOption } from "@/components/enquiry/EnquiryForm";
 import { JourneyCard } from "@/components/journey/JourneyCard";
 import { NumberedPoints } from "@/components/site/NumberedPoints";
 import { PageIntro } from "@/components/site/PageIntro";
@@ -35,10 +36,30 @@ const steps = [
 
 type PageProps = { searchParams: Promise<{ journey?: string | string[] }> };
 
+/** Request-time values for the form: the render time (spam check) and the selectable months. */
+function formContext(now = new Date()) {
+  return { renderedAt: now.getTime(), months: travelMonths(now) };
+}
+
+/** This month and the next 23, for "When would you like to go?". */
+function travelMonths(now: Date): MonthOption[] {
+  const label = new Intl.DateTimeFormat("en-GB", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  return Array.from({ length: 24 }, (_, i) => {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + i, 1));
+    return { value: d.toISOString().slice(0, 7), label: label.format(d) };
+  });
+}
+
 export default async function PlanYourTripPage({ searchParams }: PageProps) {
   const { journey: journeyParam } = await searchParams;
   const slug = Array.isArray(journeyParam) ? journeyParam[0] : journeyParam;
-  const selectedJourney = slug ? (await getJourneyCards()).find((j) => j.slug === slug) : undefined;
+  const journeys = await getJourneyCards();
+  const selectedJourney = slug ? journeys.find((j) => j.slug === slug) : undefined;
+  const { renderedAt, months } = formContext();
 
   return (
     <>
@@ -71,18 +92,17 @@ export default async function PlanYourTripPage({ searchParams }: PageProps) {
         </Container>
       </Section>
 
-      <Section>
+      <Section id="enquiry">
         <Container>
-          {/* Placeholder until the enquiry flow is built in Phase 11. */}
-          <div
-            role="note"
-            className="flex flex-col gap-3 rounded-card border border-dashed border-dusk bg-white p-8"
-          >
-            <Eyebrow className="text-dusk">Enquiry form · Phase 11</Eyebrow>
-            <Text size="body-lg">The enquiry form will appear here.</Text>
-            {selectedJourney && (
-              <Text muted>Selected journey carried into the form: {selectedJourney.slug}</Text>
-            )}
+          <div className="mx-auto max-w-4xl">
+            <EnquiryForm
+              journeys={journeys.map(({ slug, title }) => ({ slug, title }))}
+              months={months}
+              renderedAt={renderedAt}
+              selectedJourney={
+                selectedJourney && { slug: selectedJourney.slug, title: selectedJourney.title }
+              }
+            />
           </div>
         </Container>
       </Section>

@@ -60,3 +60,28 @@ export type {
   DepartureTour,
   ValidDeparture,
 } from "./content/departure";
+export {
+  BUDGET_BANDS,
+  ENQUIRY_FIELD_STEP,
+  MAX_ADULTS,
+  MAX_CHILDREN,
+  MAX_NOTES,
+  PACE_PREFERENCES,
+  PRIVACY_NOTICE_VERSION,
+  TRAVELLING_WITH,
+  TRAVEL_DURATIONS,
+  TRAVEL_PRIORITIES,
+  normalisePhone,
+  validateEnquiry,
+} from "./crm/enquiry";
+export type {
+  Attribution,
+  BudgetBand,
+  EnquiryInput,
+  EntryPoint,
+  PacePreference,
+  TravelDuration,
+  TravelPriority,
+  TravellingWith,
+  ValidEnquiry,
+} from "./crm/enquiry";

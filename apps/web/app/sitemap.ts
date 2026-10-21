@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getWaysToTravel(),
   ]);
 
-  const staticPaths = ["/", "/journeys", "/destinations", "/about", "/plan-your-trip"];
+  const staticPaths = ["/", "/journeys", "/destinations", "/about", "/plan-your-trip", "/privacy"];
 
   return [
     ...staticPaths.map((path) => ({

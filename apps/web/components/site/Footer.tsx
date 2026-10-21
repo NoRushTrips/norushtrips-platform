@@ -10,6 +10,7 @@ const explore: NavLink[] = mainNav
 const company: NavLink[] = [
   { label: "About", href: "/about" },
   { label: "Plan Your Trip", href: PLAN_YOUR_TRIP_HREF },
+  { label: "Privacy", href: "/privacy" },
 ];
 
 export function Footer() {

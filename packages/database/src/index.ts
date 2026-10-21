@@ -86,3 +86,5 @@ export {
   updateDeparture,
 } from "./repositories/admin-departures";
 export type { AdminDeparture, DepartureTourOption } from "./repositories/admin-departures";
+export { EnquiryError, submitEnquiry } from "./repositories/enquiries";
+export type { EnquiryFailure } from "./repositories/enquiries";

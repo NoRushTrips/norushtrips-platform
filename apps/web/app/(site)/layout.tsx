@@ -1,3 +1,4 @@
+import { AttributionCapture } from "@/components/enquiry/AttributionCapture";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 
@@ -16,6 +17,7 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
         {children}
       </main>
       <Footer />
+      <AttributionCapture />
     </>
   );
 }
