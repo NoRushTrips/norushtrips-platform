@@ -30,7 +30,7 @@ export function SectionHeading({
       )}
     >
       <div className="flex max-w-3xl flex-col gap-4">
-        {eyebrow && <Eyebrow rule>{eyebrow}</Eyebrow>}
+        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
         <Heading size="h2" as={as}>
           {title}
         </Heading>

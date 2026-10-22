@@ -9,6 +9,7 @@ export type NavItem = { label: string; href: string; ready: boolean };
 /** Admin modules (blueprint §18). Content modules arrive in Phase 10; the rest in later phases. */
 export const ADMIN_NAV: NavItem[] = [
   { label: "Dashboard", href: "/", ready: true },
+  { label: "Homepage", href: "/homepage", ready: true },
   { label: "Tours", href: "/tours", ready: true },
   { label: "Destinations", href: "/destinations", ready: true },
   { label: "Experiences", href: "/experiences", ready: true },

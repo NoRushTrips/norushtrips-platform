@@ -125,17 +125,23 @@ Notes
 Permissions are enforced in Row Level Security; the admin UI mirrors them but is not the security boundary.
 
 ADR-013 — Media uploads
-Status: Approved (Phase 10.5, 16 October 2026)
+Status: Approved (Phase 10.5, 16 October 2026); amended in Phase 10.8 (owner decisions, 21 October 2026)
 Decision
-Content editors (ADMIN, CONTENT) upload images through the admin to the public Supabase Storage bucket "media"; Storage policies enforce this. Every image has a media_assets row with required alt text.
-Uploads are JPEG, PNG, WebP or AVIF, up to 10 MB. SVG uploads are not allowed because SVG files can carry scripts; the bundled SVG placeholders stay as external URLs.
+Content editors (ADMIN, CONTENT) upload images and videos through the admin to the public Supabase Storage bucket "media"; Storage policies enforce this. Every file has a media_assets row with its kind (image or video) and required alt text (called "description" for videos).
+Several files can be uploaded at once (up to 20). Each file gets its own row in the form with a preview, alt text and optional credit; all are checked before any is uploaded.
+Images: JPEG, PNG, WebP or AVIF, up to 10 MB. Every uploaded image is converted to WebP on the server with sharp (quality 80, longest side at most 2560 px, turned upright, metadata including location removed); only the WebP is kept. SVG uploads are not allowed because SVG files can carry scripts; the bundled SVG placeholders stay as external URLs.
+Videos: MP4 or WebM, up to 50 MB (Supabase's per-file limit on the free plan). Editors compress videos before upload; they are stored as uploaded, without conversion.
+Files never pass through the admin's server functions (Vercel caps a request body at 4.5 MB). The browser uploads each file to Storage under incoming/ with a one-time signed URL; the admin then converts an image (or moves a video) to its final path and records it. The incoming file is removed on success and on failure.
 Stored file names are generated (year/uuid.ext), never taken from the upload.
-An image that is still used by a tour, destination, experience or place to stay cannot be deleted from the admin.
+Tours, destinations and the homepage may have a hero video, in the same layout (owner decision: the C4 image panel, not a full-width background). The homepage hero image and video are chosen in the admin's Homepage screen and stored in site_settings, a single-row table that is public to read and editable by ADMIN and CONTENT; like other content saves, a change goes live at once (ADR-015). The homepage copy stays in the website code, and the bundled image is used when no image is chosen.
+A hero video plays over the hero image, which stays as its poster, the largest paint and the fallback. The video is not loaded for visitors who prefer reduced motion or have data saving on, and has a pause button. Image slots accept only images and video slots only videos; a database trigger enforces this.
+A file that is still used by a tour, destination, experience or place to stay cannot be deleted from the admin.
 The public site optimises Storage images with next/image (remote pattern limited to the media bucket path).
 Notes
-One image per upload; video is not supported.
-The browser's native file picker is visually hidden and replaced by a "Choose image" button that shows the chosen file's name, because its built-in "No file chosen" text confused editors (owner decision, 21 October 2026). The hidden input stays focusable and required.
-Image dimensions are measured in the browser at upload time. Locally, Storage runs on 127.0.0.1, so the web app allows local-IP image optimisation only when the Supabase URL is local.
+The browser's native file picker is visually hidden and replaced by a "Choose files" button, because its built-in "No file chosen" text confused editors. The hidden input stays focusable.
+Image dimensions are measured by sharp; video dimensions in the browser. Locally, Storage runs on 127.0.0.1, so the web app allows local-IP image optimisation only when the Supabase URL is local.
+Images uploaded before Phase 10.8 keep their original format.
+An upload abandoned between the browser upload and the final step (e.g. the tab is closed) can leave a file under incoming/; these are safe to delete.
 
 ADR-014 — Departures management
 Status: Approved (Phase 10.6, 16 October 2026)
@@ -176,6 +182,9 @@ Phase order (owner decision, 21 October 2026)
 CRM is parked until the end. Because Quotes are created from a customer Trip (CRM) and Bookings from an accepted QuoteVersion, Phases 12–14 move together to the end.
 Next: Phase 17 (responsive, accessibility and performance QA), then Phase 18 (production deployment). The order of the remaining phases (15 suppliers and costing, 16 workflows and email, then 12–14) is decided after deployment.
 Risk accepted: until Phase 16 or Phase 12, enquiries are stored in the database but nobody is notified and there is no admin screen for them.
+
+Eyebrow style (owner decision, 22 October 2026)
+Amends ADR-007 and brand system §07. Eyebrows drop the short Terracotta rule and the dot, and the uppercase wide-tracked style, which read as generic template styling. They are now Title Case labels in Medium weight, coloured Terracotta Deep on light sections (Cloud on Ink, white over photography for contrast). The shared Eyebrow component takes a tone instead of colour overrides.
 
 Ways to Travel (Phase 9 note, 15 October 2026)
 Ways to Travel stays out of the database schema for now; the section may not be kept. The public site keeps its mock data for it. The tagging decision remains open.

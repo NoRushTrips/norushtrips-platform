@@ -23,7 +23,7 @@ export default async function ToursPage() {
     <div className="flex max-w-6xl flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <Eyebrow rule>Content</Eyebrow>
+          <Eyebrow>Content</Eyebrow>
           <Heading size="h2" as="h1">
             Tours
           </Heading>

@@ -17,7 +17,7 @@ export default async function NewTourPage() {
         <Link href="/tours" className="text-small text-dusk hover:text-ink">
           ← Tours
         </Link>
-        <Eyebrow rule>New</Eyebrow>
+        <Eyebrow>New</Eyebrow>
         <Heading size="h2" as="h1">
           New tour
         </Heading>

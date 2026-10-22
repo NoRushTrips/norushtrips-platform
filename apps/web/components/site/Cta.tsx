@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
-import { PauseBadge, buttonClasses, planTripClasses } from "@norush/ui";
+import { PauseBadge, buttonClasses, planTripClasses, textLinkClasses } from "@norush/ui";
 import { PLAN_YOUR_TRIP_HREF } from "./navigation";
 
 type LinkProps = Omit<ComponentProps<typeof Link>, "href">;
@@ -40,4 +40,22 @@ export function PlanThisJourneyCta({
 /** Secondary CTA: outlined button linking within the site. */
 export function SecondaryCta({ className, ...props }: ComponentProps<typeof Link>) {
   return <Link className={buttonClasses("secondary", className)} {...props} />;
+}
+
+/**
+ * The hero's second action: a quiet text link beside the pause button, so the two never compete
+ * (pills are reserved for Plan Your Trip). White when placed on a dark, full-screen hero.
+ */
+export function HeroTextCta({ className, children, ...props }: ComponentProps<typeof Link>) {
+  return (
+    <Link
+      className={textLinkClasses(
+        `inline-flex items-center gap-2 text-body font-medium in-data-[tone=dark]:text-white in-data-[tone=dark]:hover:border-white ${className ?? ""}`,
+      )}
+      {...props}
+    >
+      {children}
+      <span aria-hidden="true">→</span>
+    </Link>
+  );
 }

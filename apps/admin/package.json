@@ -17,7 +17,8 @@
     "@norush/ui": "workspace:*",
     "next": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "sharp": "catalog:"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "catalog:",

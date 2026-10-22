@@ -7,6 +7,13 @@ export type JourneyImage = {
   alt: string;
 };
 
+/** A hero video; it plays over the hero image, which stays as its poster. */
+export type HeroVideo = {
+  src: string;
+  /** Describes the video for screen readers. */
+  alt: string;
+};
+
 export type JourneyGeography = {
   /** Country or destination, e.g. "Japan". */
   destination: string;
@@ -84,6 +91,7 @@ export type GoodToKnowItem = {
 };
 
 export type JourneyDetail = JourneyCardData & {
+  heroVideo?: HeroVideo;
   /** Overview paragraphs. */
   summary: string[];
   highlights: string[];

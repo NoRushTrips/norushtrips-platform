@@ -44,7 +44,7 @@ export function Footer() {
 function FooterColumn({ title, links }: { title: string; links: NavLink[] }) {
   return (
     <nav aria-label={title} className="flex flex-col gap-4">
-      <Eyebrow as="h2" className="text-cloud">
+      <Eyebrow as="h2" tone="inverse">
         {title}
       </Eyebrow>
       <ul className="flex flex-col gap-2.5">

@@ -21,7 +21,7 @@ export default async function DeparturesPage({ searchParams }: PageProps) {
     <div className="flex max-w-6xl flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <Eyebrow rule>Operations</Eyebrow>
+          <Eyebrow>Operations</Eyebrow>
           <Heading size="h2" as="h1">
             Departures
           </Heading>

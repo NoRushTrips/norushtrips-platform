@@ -19,6 +19,7 @@ export async function getDestination(slug: string): Promise<DestinationDetail | 
     slug: record.slug,
     summary: record.summary,
     heroImage: record.heroImage ?? FALLBACK_IMAGE,
+    heroVideo: record.heroVideo,
     intro: record.intro,
     overview: record.overview,
     pointOfView: {

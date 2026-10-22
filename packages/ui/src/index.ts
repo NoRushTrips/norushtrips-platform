@@ -14,6 +14,7 @@ export type { TextLinkProps } from "./components/TextLink";
 export { Eyebrow, Heading, Text } from "./components/Typography";
 export type {
   EyebrowProps,
+  EyebrowTone,
   HeadingProps,
   HeadingSize,
   TextProps,

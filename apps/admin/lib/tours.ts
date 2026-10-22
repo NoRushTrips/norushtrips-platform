@@ -38,6 +38,7 @@ export function tourInputFromForm(fd: FormData): TourInput {
     sellingModes: fd.getAll("sellingModes").map(String),
     featured: fd.get("featured") === "on",
     heroMediaId: text(fd, "heroMediaId"),
+    heroVideoId: text(fd, "heroVideoId"),
     primaryDestinationId: text(fd, "primaryDestinationId"),
     seoTitle: text(fd, "seoTitle"),
     seoDescription: text(fd, "seoDescription"),

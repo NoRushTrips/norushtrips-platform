@@ -3,3 +3,9 @@
 
 /* Scan shared UI components for class names. */
 @source "../../../packages/ui/src";
+
+/* Styles for the navigation bar while it floats over a full-screen hero video (PageHero "full"),
+   until the hero scrolls away (HeaderScrollState). Without JavaScript it stays in this state. */
+@custom-variant over-hero (html:not([data-nav-past-hero]) body:has([data-hero="full"]) &);
+/* The page has scrolled (HeaderScrollState). */
+@custom-variant scrolled (html[data-scrolled] &);

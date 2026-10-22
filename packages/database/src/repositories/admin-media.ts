@@ -1,7 +1,9 @@
 // Media library for the admin (staff sessions). Files go to the public "media" bucket; each file
 // has a media_assets row with its alt text. Storage and table policies limit writes to content
-// editors (ADR-013).
-import type { ValidMediaDetails, ValidMediaUpload } from "@norush/domain";
+// editors (ADR-013). Browsers upload straight to Storage under incoming/ with a signed URL (a
+// file never passes through the admin's server functions, which cap request size); the admin then
+// stores the final file and records it.
+import type { MediaKind, ValidMediaDetails, ValidMediaUpload } from "@norush/domain";
 import type { NoRushClient } from "../client";
 import { MEDIA_BUCKET, toImage } from "../media";
 import { toRepositoryError } from "./errors";
@@ -11,13 +13,14 @@ import { toRepositoryError } from "./errors";
 declare const crypto: { randomUUID(): string };
 
 const fail = (action: string, error: Parameters<typeof toRepositoryError>[1]) =>
-  toRepositoryError(action, error, "image");
+  toRepositoryError(action, error, "file");
 
 /** Where an image is used, e.g. { kind: "Tour", title: "Japan, Unhurried", href: "/tours/…" }. */
 export type MediaUse = { kind: string; title: string; href: string };
 
 export type AdminMediaItem = {
   id: string;
+  kind: MediaKind;
   src: string | null;
   altText: string;
   credit: string | null;
@@ -29,16 +32,21 @@ export type AdminMediaItem = {
   uses: MediaUse[];
 };
 
-const SELECT = `id, storage_path, external_url, alt_text, credit, width, height, created_at,
+const SELECT = `id, kind, storage_path, external_url, alt_text, credit, width, height, created_at,
   tour_hero:tours!tours_hero_media_id_fkey(id, title),
+  tour_hero_video:tours!tours_hero_video_id_fkey(id, title),
   tour_share:tours!tours_share_media_id_fkey(id, title),
   destination_hero:destinations!destinations_hero_media_id_fkey(id, name),
   destination_share:destinations!destinations_share_media_id_fkey(id, name),
+  destination_hero_video:destinations!destinations_hero_video_id_fkey(id, name),
   experiences(id, title),
-  accommodations(id, name)`;
+  accommodations(id, name),
+  home_hero:site_settings!site_settings_home_hero_media_id_fkey(id),
+  home_hero_video:site_settings!site_settings_home_hero_video_id_fkey(id)`;
 
 type Row = {
   id: string;
+  kind: MediaKind;
   storage_path: string | null;
   external_url: string | null;
   alt_text: string;
@@ -47,18 +55,33 @@ type Row = {
   height: number | null;
   created_at: string;
   tour_hero: { id: string; title: string }[];
+  tour_hero_video: { id: string; title: string }[];
   tour_share: { id: string; title: string }[];
   destination_hero: { id: string; name: string }[];
   destination_share: { id: string; name: string }[];
+  destination_hero_video: { id: string; name: string }[];
   experiences: { id: string; title: string }[];
   accommodations: { id: string; name: string }[];
+  home_hero: unknown[];
+  home_hero_video: unknown[];
 };
 
 function toItem(client: NoRushClient, row: Row): AdminMediaItem {
   const uses: MediaUse[] = [
+    ...row.home_hero.map(() => ({ kind: "Homepage", title: "Hero image", href: "/homepage" })),
+    ...row.home_hero_video.map(() => ({
+      kind: "Homepage",
+      title: "Hero video",
+      href: "/homepage",
+    })),
     ...row.tour_hero.map((t) => ({ kind: "Tour", title: t.title, href: `/tours/${t.id}` })),
     ...row.tour_share.map((t) => ({
       kind: "Tour (share)",
+      title: t.title,
+      href: `/tours/${t.id}`,
+    })),
+    ...row.tour_hero_video.map((t) => ({
+      kind: "Tour (hero video)",
       title: t.title,
       href: `/tours/${t.id}`,
     })),
@@ -69,6 +92,11 @@ function toItem(client: NoRushClient, row: Row): AdminMediaItem {
     })),
     ...row.destination_share.map((d) => ({
       kind: "Destination (share)",
+      title: d.name,
+      href: `/destinations/${d.id}`,
+    })),
+    ...row.destination_hero_video.map((d) => ({
+      kind: "Destination (hero video)",
       title: d.name,
       href: `/destinations/${d.id}`,
     })),
@@ -85,6 +113,7 @@ function toItem(client: NoRushClient, row: Row): AdminMediaItem {
   ];
   return {
     id: row.id,
+    kind: row.kind,
     src: toImage(client, row)?.src ?? null,
     altText: row.alt_text,
     credit: row.credit,
@@ -101,7 +130,7 @@ export async function listMediaForAdmin(client: NoRushClient): Promise<AdminMedi
     .from("media_assets")
     .select(SELECT)
     .order("created_at", { ascending: false });
-  if (error) throw fail("load images", error);
+  if (error) throw fail("load media", error);
   return (data as unknown as Row[]).map((row) => toItem(client, row));
 }
 
@@ -114,27 +143,73 @@ export async function getMediaForEdit(
     .select(SELECT)
     .eq("id", id)
     .maybeSingle();
-  if (error) throw fail("load the image", error);
+  if (error) throw fail("load the file", error);
   return data ? toItem(client, data as unknown as Row) : undefined;
 }
 
-/**
- * Uploads a file and records it. The file name is generated (year/uuid.ext), never taken from the
- * upload. If recording fails, the uploaded file is removed again.
- */
-export async function uploadMedia(
+const INCOMING = "incoming/";
+const INCOMING_PATH = /^incoming\/[0-9a-f-]{36}\.[a-z0-9]+$/;
+
+/** A one-time URL the browser uploads one file to, under incoming/ with a generated name. */
+export async function createIncomingUpload(
   client: NoRushClient,
-  file: ArrayBuffer,
+  extension: string,
+): Promise<{ path: string; signedUrl: string }> {
+  const path = `${INCOMING}${crypto.randomUUID()}.${extension}`;
+  const { data, error } = await client.storage.from(MEDIA_BUCKET).createSignedUploadUrl(path);
+  if (error) throw fail("prepare the upload", { message: error.message });
+  return { path, signedUrl: data.signedUrl };
+}
+
+/** True for paths created by createIncomingUpload; anything else is never read or moved. */
+export function isIncomingPath(path: string): boolean {
+  return INCOMING_PATH.test(path);
+}
+
+export async function readIncoming(client: NoRushClient, path: string): Promise<ArrayBuffer> {
+  if (!isIncomingPath(path)) throw fail("read the upload", { message: "Unexpected path" });
+  const { data, error } = await client.storage.from(MEDIA_BUCKET).download(path);
+  if (error) throw fail("read the upload", { message: error.message });
+  return data.arrayBuffer();
+}
+
+export async function discardIncoming(client: NoRushClient, path: string): Promise<void> {
+  if (isIncomingPath(path)) await client.storage.from(MEDIA_BUCKET).remove([path]);
+}
+
+/** The final file: new content to upload, or an incoming file to move into place as it is. */
+export type MediaFile =
+  | { content: ArrayBuffer | Uint8Array; contentType: string; extension: string }
+  | { incomingPath: string; extension: string };
+
+/**
+ * Stores a file (year/uuid.ext, never the uploaded name) and records it. If recording fails, the
+ * stored file is removed again.
+ */
+export async function storeMedia(
+  client: NoRushClient,
+  file: MediaFile,
   media: ValidMediaUpload,
 ): Promise<string> {
-  const path = `${new Date().getUTCFullYear()}/${crypto.randomUUID()}.${media.extension}`;
+  const path = `${new Date().getUTCFullYear()}/${crypto.randomUUID()}.${file.extension}`;
   const bucket = client.storage.from(MEDIA_BUCKET);
-  const upload = await bucket.upload(path, file, { contentType: media.type, upsert: false });
-  if (upload.error) throw fail("upload the image", { message: upload.error.message });
+  if ("incomingPath" in file) {
+    if (!isIncomingPath(file.incomingPath))
+      throw fail("store the file", { message: "Unexpected path" });
+    const moved = await bucket.move(file.incomingPath, path);
+    if (moved.error) throw fail("store the file", { message: moved.error.message });
+  } else {
+    const upload = await bucket.upload(path, file.content, {
+      contentType: file.contentType,
+      upsert: false,
+    });
+    if (upload.error) throw fail("store the file", { message: upload.error.message });
+  }
 
   const { data, error } = await client
     .from("media_assets")
     .insert({
+      kind: media.kind,
       storage_path: path,
       alt_text: media.altText,
       credit: media.credit,
@@ -145,7 +220,7 @@ export async function uploadMedia(
     .single();
   if (error) {
     await bucket.remove([path]);
-    throw fail("record the image", error);
+    throw fail("record the file", error);
   }
   return data.id;
 }
@@ -159,10 +234,10 @@ export async function updateMediaDetails(
     .from("media_assets")
     .update({ alt_text: details.altText, credit: details.credit })
     .eq("id", id);
-  if (error) throw fail("save the image details", error);
+  if (error) throw fail("save the details", error);
 }
 
-/** Deletes the record, then its file. Callers check the image is unused first. */
+/** Deletes the record, then its file. Callers check it is unused first. */
 export async function deleteMedia(client: NoRushClient, id: string): Promise<void> {
   const { data, error } = await client
     .from("media_assets")
@@ -170,9 +245,9 @@ export async function deleteMedia(client: NoRushClient, id: string): Promise<voi
     .eq("id", id)
     .select("storage_path")
     .maybeSingle();
-  if (error) throw fail("delete the image", error);
+  if (error) throw fail("delete the file", error);
   if (data?.storage_path) {
     const removed = await client.storage.from(MEDIA_BUCKET).remove([data.storage_path]);
-    if (removed.error) throw fail("delete the image file", { message: removed.error.message });
+    if (removed.error) throw fail("delete the stored file", { message: removed.error.message });
   }
 }

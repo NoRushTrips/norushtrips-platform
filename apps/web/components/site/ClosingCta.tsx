@@ -13,12 +13,7 @@ export function ClosingCta({ eyebrow, title, text, action }: ClosingCtaProps) {
   return (
     <Section tone="white" className="border-t border-cloud">
       <Container className="flex flex-col items-center gap-6 text-center">
-        {eyebrow && (
-          <Eyebrow className="text-dusk">
-            <span aria-hidden="true" className="size-2 rounded-full bg-terracotta" />
-            {eyebrow}
-          </Eyebrow>
-        )}
+        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
         <Heading size="h1" as="h2">
           {title}
         </Heading>

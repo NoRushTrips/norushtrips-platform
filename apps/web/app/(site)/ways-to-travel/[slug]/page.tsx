@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Container, Section, SectionHeading } from "@norush/ui";
 import { JourneyGrid } from "@/components/journey/JourneyGrid";
 import { ClosingCta } from "@/components/site/ClosingCta";
-import { PrimaryCta, SecondaryCta } from "@/components/site/Cta";
+import { HeroTextCta, PrimaryCta } from "@/components/site/Cta";
 import { NumberedPoints } from "@/components/site/NumberedPoints";
 import { PageHero } from "@/components/site/PageHero";
 import { getWayToTravel, getWayToTravelJourneys, getWaysToTravel } from "@/lib/ways-to-travel";
@@ -43,14 +43,14 @@ export default async function WayToTravelPage({ params }: PageProps) {
         actions={
           <>
             <PrimaryCta />
-            <SecondaryCta href="#journeys">See journeys</SecondaryCta>
+            <HeroTextCta href="#journeys">See journeys</HeroTextCta>
           </>
         }
       />
 
       <Section tone="white">
         <Container className="flex flex-col gap-12">
-          <SectionHeading eyebrow="How we pace it" title="Planned around how you travel" />
+          <SectionHeading eyebrow="How We Pace It" title="Planned around how you travel" />
           <NumberedPoints points={way.approach} />
         </Container>
       </Section>
@@ -58,7 +58,7 @@ export default async function WayToTravelPage({ params }: PageProps) {
       <Section id="journeys" className="scroll-mt-4">
         <Container className="flex flex-col gap-10">
           <SectionHeading
-            eyebrow="Recommended journeys"
+            eyebrow="Recommended Journeys"
             title="Good places to start"
             intro="Each one can be shaped around your group, your pace and your priorities."
           />

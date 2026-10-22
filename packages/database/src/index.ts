@@ -65,13 +65,17 @@ export type {
   UsedBy,
 } from "./repositories/admin-library";
 export {
+  createIncomingUpload,
   deleteMedia,
+  discardIncoming,
   getMediaForEdit,
+  isIncomingPath,
   listMediaForAdmin,
+  readIncoming,
+  storeMedia,
   updateMediaDetails,
-  uploadMedia,
 } from "./repositories/admin-media";
-export type { AdminMediaItem, MediaUse } from "./repositories/admin-media";
+export type { AdminMediaItem, MediaFile, MediaUse } from "./repositories/admin-media";
 export {
   createDeparture,
   deleteDeparture,
@@ -84,3 +88,9 @@ export {
 export type { AdminDeparture, DepartureTourOption } from "./repositories/admin-departures";
 export { EnquiryError, submitEnquiry } from "./repositories/enquiries";
 export type { EnquiryFailure } from "./repositories/enquiries";
+export {
+  getHomeHero,
+  getHomeSettingsForEdit,
+  updateHomeSettings,
+} from "./repositories/site-settings";
+export type { HomeHeroRecord } from "./repositories/site-settings";

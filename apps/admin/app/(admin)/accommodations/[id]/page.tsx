@@ -42,7 +42,7 @@ export default async function EditAccommodationPage({ params, searchParams }: Pa
         <Link href="/accommodations" className="text-small text-dusk hover:text-ink">
           ← Accommodations
         </Link>
-        <Eyebrow rule>{accommodation.location}</Eyebrow>
+        <Eyebrow>{accommodation.location}</Eyebrow>
         <Heading size="h2" as="h1">
           {accommodation.name}
         </Heading>

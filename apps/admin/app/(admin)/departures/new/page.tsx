@@ -20,7 +20,7 @@ export default async function NewDeparturePage({ searchParams }: PageProps) {
         <Link href="/departures" className="text-small text-dusk hover:text-ink">
           ← Departures
         </Link>
-        <Eyebrow rule>New</Eyebrow>
+        <Eyebrow>New</Eyebrow>
         <Heading size="h2" as="h1">
           New departure
         </Heading>

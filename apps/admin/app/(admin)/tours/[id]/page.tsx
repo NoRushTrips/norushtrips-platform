@@ -33,10 +33,11 @@ export default async function EditTourPage({ params, searchParams }: PageProps) 
   const { id } = await params;
   const { created } = await searchParams;
   const db = await staffDb();
-  const [tour, destinations, media, experiences, accommodations] = await Promise.all([
+  const [tour, destinations, media, videos, experiences, accommodations] = await Promise.all([
     getTourForEdit(db, id),
     listDestinationOptions(db),
     listMediaOptions(db),
+    listMediaOptions(db, "video"),
     listExperienceOptions(db),
     listAccommodationOptions(db),
   ]);
@@ -57,7 +58,7 @@ export default async function EditTourPage({ params, searchParams }: PageProps) 
         </Link>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-2">
-            <Eyebrow rule>Journey {String(tour.journeyNumber).padStart(2, "0")}</Eyebrow>
+            <Eyebrow>Journey {String(tour.journeyNumber).padStart(2, "0")}</Eyebrow>
             <Heading size="h2" as="h1">
               {tour.title}
             </Heading>
@@ -96,7 +97,10 @@ export default async function EditTourPage({ params, searchParams }: PageProps) 
         </section>
       )}
       {canEdit ? (
-        <TourForm tour={tour} options={{ destinations, media, experiences, accommodations }} />
+        <TourForm
+          tour={tour}
+          options={{ destinations, media, videos, experiences, accommodations }}
+        />
       ) : (
         <Text muted>You can view tours but not edit them.</Text>
       )}

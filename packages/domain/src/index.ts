@@ -40,17 +40,25 @@ export type {
   ValidExperience,
 } from "./content/library";
 export {
+  ACCEPTED_MEDIA_TYPES,
+  IMAGE_TYPES,
   MAX_ALT_TEXT,
-  MAX_MEDIA_BYTES,
-  MEDIA_TYPES,
+  MAX_IMAGE_BYTES,
+  MAX_UPLOAD_FILES,
+  MAX_VIDEO_BYTES,
+  STORED_IMAGE,
+  VIDEO_TYPES,
   validateMediaDetails,
+  validateMediaFile,
   validateMediaUpload,
 } from "./content/media";
 export type {
   MediaDetailsInput,
-  MediaType,
+  MediaFileInput,
+  MediaKind,
   MediaUploadInput,
   ValidMediaDetails,
+  ValidMediaFile,
   ValidMediaUpload,
 } from "./content/media";
 export { DEPARTURE_STATUSES, MAX_DEPARTURE_CAPACITY, validateDeparture } from "./content/departure";
@@ -85,3 +93,5 @@ export type {
   TravellingWith,
   ValidEnquiry,
 } from "./crm/enquiry";
+export { validateHomeSettings } from "./content/site-settings";
+export type { HomeSettingsInput, ValidHomeSettings } from "./content/site-settings";

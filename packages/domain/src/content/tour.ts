@@ -55,6 +55,7 @@ export type TourInput = {
   sellingModes: string[];
   featured: boolean;
   heroMediaId: string;
+  heroVideoId: string;
   primaryDestinationId: string;
   seoTitle: string;
   seoDescription: string;
@@ -90,6 +91,7 @@ export type ValidTour = {
   sellingModes: SellingMode[];
   featured: boolean;
   heroMediaId: string | null;
+  heroVideoId: string | null;
   primaryDestinationId: string | null;
   seoTitle: string | null;
   seoDescription: string | null;
@@ -249,6 +251,7 @@ export function validateTour(input: TourInput): Result<ValidTour> {
       sellingModes,
       featured: input.featured,
       heroMediaId: optional(input.heroMediaId),
+      heroVideoId: optional(input.heroVideoId),
       primaryDestinationId: optional(input.primaryDestinationId),
       seoTitle: optional(input.seoTitle),
       seoDescription: optional(input.seoDescription),

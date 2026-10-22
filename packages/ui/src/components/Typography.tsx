@@ -53,21 +53,26 @@ export function Text({ size = "body", muted, as: Tag = "p", className, ...props 
   return <Tag className={cn(textSizes[size], muted && "text-dusk", className)} {...props} />;
 }
 
+export type EyebrowTone = "accent" | "muted" | "inverse" | "on-image";
+
+// Accent is Terracotta Deep, the shade that passes WCAG AA as small text on Mist and White.
+// On Ink, Terracotta does not reach AA at this size, so inverse labels use Cloud.
+const eyebrowTones: Record<EyebrowTone, string> = {
+  accent: "text-terracotta-deep",
+  muted: "text-dusk",
+  inverse: "text-cloud",
+  "on-image": "text-white/90",
+};
+
 export type EyebrowProps = HTMLAttributes<HTMLElement> & {
-  /** Short Terracotta rule before the label. */
-  rule?: boolean;
+  /** Colour by surface: accent on Mist/White (default), inverse on Ink, on-image over photos. */
+  tone?: EyebrowTone;
   as?: ElementType;
 };
 
-/** Small uppercase label above a heading. */
-export function Eyebrow({ rule, as: Tag = "p", className, children, ...props }: EyebrowProps) {
+/** Short Title Case label above a heading (brand system §07): no rule or shape before it. */
+export function Eyebrow({ tone = "accent", as: Tag = "p", className, ...props }: EyebrowProps) {
   return (
-    <Tag
-      className={cn("flex items-center gap-3 text-eyebrow font-medium uppercase", className)}
-      {...props}
-    >
-      {rule && <span aria-hidden="true" className="h-[1.5px] w-7 bg-terracotta" />}
-      {children}
-    </Tag>
+    <Tag className={cn("text-eyebrow font-medium", eyebrowTones[tone], className)} {...props} />
   );
 }

@@ -29,6 +29,7 @@ export type DestinationInput = {
   pointOfViewPrinciples: string;
   whenToGoSummary: string;
   heroMediaId: string;
+  heroVideoId: string;
   shareMediaId: string;
   displayOrder: string;
   seoTitle: string;
@@ -52,6 +53,7 @@ export type ValidDestination = {
   pointOfViewPrinciples: string[];
   whenToGoSummary: string | null;
   heroMediaId: string | null;
+  heroVideoId: string | null;
   shareMediaId: string | null;
   displayOrder: number;
   seoTitle: string | null;
@@ -135,6 +137,7 @@ export function validateDestination(input: DestinationInput): Result<ValidDestin
       pointOfViewPrinciples: lines(input.pointOfViewPrinciples),
       whenToGoSummary: optional(input.whenToGoSummary),
       heroMediaId: optional(input.heroMediaId),
+      heroVideoId: optional(input.heroVideoId),
       shareMediaId: optional(input.shareMediaId),
       displayOrder: displayOrder ?? 0,
       seoTitle: optional(input.seoTitle),

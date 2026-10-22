@@ -3,7 +3,6 @@
 import type { JourneyImage } from "../journey/types";
 
 export const hero = {
-  eyebrow: "Thoughtfully paced holidays",
   headline: "Time well travelled.",
   supporting:
     "Thoughtfully paced journeys that give you more time to experience a place — and less reason to rush through it.",

@@ -56,6 +56,7 @@ export type AdminDestinationRecord = {
   pointOfViewPrinciples: string[];
   whenToGoSummary: string | null;
   heroMediaId: string | null;
+  heroVideoId: string | null;
   shareMediaId: string | null;
   displayOrder: number;
   seoTitle: string | null;
@@ -78,7 +79,7 @@ export async function getDestinationForEdit(
     .from("destinations")
     .select(
       `id, publish_status, published_at, updated_at, name, slug, summary, intro, overview,
-      point_of_view, point_of_view_principles, when_to_go_summary, hero_media_id, share_media_id,
+      point_of_view, point_of_view_principles, when_to_go_summary, hero_media_id, hero_video_id, share_media_id,
       display_order, seo_title, seo_description, last_reviewed_at, reviewed_by,
       destination_qualities(position, title, body),
       destination_seasons(position, name, months, note, recommended),
@@ -105,6 +106,7 @@ export async function getDestinationForEdit(
     point_of_view_principles: string[];
     when_to_go_summary: string | null;
     hero_media_id: string | null;
+    hero_video_id: string | null;
     share_media_id: string | null;
     display_order: number;
     seo_title: string | null;
@@ -148,6 +150,7 @@ export async function getDestinationForEdit(
     pointOfViewPrinciples: d.point_of_view_principles,
     whenToGoSummary: d.when_to_go_summary,
     heroMediaId: d.hero_media_id,
+    heroVideoId: d.hero_video_id,
     shareMediaId: d.share_media_id,
     displayOrder: d.display_order,
     seoTitle: d.seo_title,
@@ -209,6 +212,7 @@ export async function saveDestination(
       point_of_view_principles: d.pointOfViewPrinciples,
       when_to_go_summary: d.whenToGoSummary ?? "",
       hero_media_id: d.heroMediaId ?? "",
+      hero_video_id: d.heroVideoId ?? "",
       share_media_id: d.shareMediaId ?? "",
       display_order: d.displayOrder,
       seo_title: d.seoTitle ?? "",

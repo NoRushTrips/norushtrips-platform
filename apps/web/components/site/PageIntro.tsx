@@ -15,10 +15,7 @@ export function PageIntro({ eyebrow, title, intro, children }: PageIntroProps) {
     <Section className="md:pt-20">
       <Container className="flex flex-col gap-14">
         <div className="flex flex-col gap-6">
-          <Eyebrow className="text-dusk">
-            <span aria-hidden="true" className="size-2 rounded-full bg-terracotta" />
-            {eyebrow}
-          </Eyebrow>
+          <Eyebrow>{eyebrow}</Eyebrow>
           <Heading size="display" as="h1" className="max-w-4xl">
             {title}
           </Heading>

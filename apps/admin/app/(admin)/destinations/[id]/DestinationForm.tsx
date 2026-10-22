@@ -13,9 +13,11 @@ import { saveDestinationAction } from "../actions";
 export function DestinationForm({
   destination: d,
   media,
+  videos,
 }: {
   destination: AdminDestinationRecord;
   media: Option[];
+  videos: Option[];
 }) {
   const [state, action, pending] = useActionState<FormState, FormData>(
     saveDestinationAction.bind(null, d.id),
@@ -67,6 +69,14 @@ export function DestinationForm({
             error={e.displayOrder}
           />
         </div>
+        <SelectField
+          label="Hero video"
+          name="heroVideoId"
+          options={videos}
+          emptyLabel="— None —"
+          defaultValue={d.heroVideoId ?? ""}
+          hint="Optional. Plays over the hero image, which stays as its poster."
+        />
       </FormSection>
 
       <FormSection

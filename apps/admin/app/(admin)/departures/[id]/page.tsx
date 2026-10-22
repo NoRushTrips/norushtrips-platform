@@ -40,7 +40,7 @@ export default async function EditDeparturePage({ params, searchParams }: PagePr
         <Link href="/departures" className="text-small text-dusk hover:text-ink">
           ← Departures
         </Link>
-        <Eyebrow rule>{departure.tour.title}</Eyebrow>
+        <Eyebrow>{departure.tour.title}</Eyebrow>
         <Heading size="h2" as="h1">
           {formatDay(departure.startDate)} – {formatDay(departure.endDate)}
         </Heading>

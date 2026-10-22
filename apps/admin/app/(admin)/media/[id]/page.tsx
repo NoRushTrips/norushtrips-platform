@@ -10,12 +10,12 @@ import { FormSection } from "@/components/form/fields";
 import { previewSrc } from "@/lib/media";
 import { requireStaff } from "@/lib/staff";
 import { staffDb } from "@/lib/supabase";
-import { deleteImageAction } from "../actions";
+import { deleteMediaAction } from "../actions";
 import { DetailsForm } from "./DetailsForm";
 
 type PageProps = { params: Promise<{ id: string }>; searchParams: Promise<{ uploaded?: string }> };
 
-export const metadata: Metadata = { title: "Image" };
+export const metadata: Metadata = { title: "Media" };
 
 export default async function MediaDetailPage({ params, searchParams }: PageProps) {
   const staff = await requireStaff();
@@ -24,6 +24,7 @@ export default async function MediaDetailPage({ params, searchParams }: PageProp
   const media = await getMediaForEdit(await staffDb(), id);
   if (!media) notFound();
   const canEdit = can(staff.roles, "content.edit");
+  const noun = media.kind === "video" ? "video" : "image";
 
   return (
     <div className="flex max-w-3xl flex-col gap-8">
@@ -31,16 +32,18 @@ export default async function MediaDetailPage({ params, searchParams }: PageProp
         <Link href="/media" className="text-small text-dusk hover:text-ink">
           ← Media
         </Link>
-        <Eyebrow rule>Image</Eyebrow>
+        <Eyebrow>{media.kind === "video" ? "Video" : "Image"}</Eyebrow>
         <Heading size="h2" as="h1">
-          Image details
+          {media.kind === "video" ? "Video details" : "Image details"}
         </Heading>
         {uploaded && (
           <p
             role="status"
             className="rounded-input border border-cloud bg-white px-4 py-3 text-small"
           >
-            Uploaded. Choose it as an image on a tour, destination, experience or place to stay.
+            {media.kind === "video"
+              ? "Uploaded. Choose it as the hero video on a tour or destination."
+              : "Uploaded. Choose it as an image on a tour, destination, experience or place to stay."}
           </p>
         )}
       </div>
@@ -48,14 +51,26 @@ export default async function MediaDetailPage({ params, searchParams }: PageProp
       {media.src && (
         <div className="flex flex-col gap-2">
           <div className="relative aspect-[3/2] overflow-hidden rounded-card border border-cloud bg-mist">
-            <Image
-              src={previewSrc(media.src)}
-              alt={media.altText}
-              fill
-              unoptimized
-              sizes="768px"
-              className="object-contain"
-            />
+            {media.kind === "video" ? (
+              <video
+                src={media.src}
+                controls
+                muted
+                playsInline
+                preload="metadata"
+                aria-label={media.altText}
+                className="size-full object-contain"
+              />
+            ) : (
+              <Image
+                src={previewSrc(media.src)}
+                alt={media.altText}
+                fill
+                unoptimized
+                sizes="768px"
+                className="object-contain"
+              />
+            )}
           </div>
           <Text size="meta">
             {media.width && media.height ? `${media.width} × ${media.height} px · ` : ""}
@@ -85,9 +100,9 @@ export default async function MediaDetailPage({ params, searchParams }: PageProp
 
       {canEdit && media.uses.length === 0 && (
         <DeleteButton
-          run={deleteImageAction.bind(null, media.id)}
-          label="Delete image"
-          confirmText="Delete this image? This cannot be undone."
+          run={deleteMediaAction.bind(null, media.id)}
+          label={`Delete ${noun}`}
+          confirmText={`Delete this ${noun}? This cannot be undone.`}
         />
       )}
     </div>

@@ -14,7 +14,7 @@ export default async function NewDestinationPage() {
         <Link href="/destinations" className="text-small text-dusk hover:text-ink">
           ← Destinations
         </Link>
-        <Eyebrow rule>New</Eyebrow>
+        <Eyebrow>New</Eyebrow>
         <Heading size="h2" as="h1">
           New destination
         </Heading>

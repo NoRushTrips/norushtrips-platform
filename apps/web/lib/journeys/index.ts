@@ -34,6 +34,7 @@ function toCard(record: TourCardRecord): JourneyCardData {
 function toDetail(record: TourDetailRecord): JourneyDetail {
   return {
     ...toCard(record),
+    heroVideo: record.heroVideo,
     summary: record.summary,
     highlights: record.highlights,
     whyThisJourney: {

@@ -250,6 +250,412 @@ from public.destinations d,
   ) as f(position, question, answer)
 where d.slug = 'japan';
 
+-- ── Vietnam (added 21 October 2026): a full destination and journey, left in DRAFT so they go
+-- through review and publishing in the admin. MOCK prices; copy to be reviewed. ─────────────
+insert into public.destinations (
+  slug, name, summary, intro, overview, point_of_view, point_of_view_principles,
+  when_to_go_summary, hero_media_id, display_order, last_reviewed_at
+) values (
+  'vietnam', 'Vietnam',
+  'Old quarters, limestone valleys and a lantern-lit town worth staying in.',
+  'A long, narrow country that is easy to rush from end to end, and far better when you choose a few places and give them time.',
+  array[
+    'Vietnam is usually sold as a single sweep from Hanoi to Ho Chi Minh City: six or seven stops, an overnight boat and a flight every few days.',
+    'We plan it in pieces instead. Pick one region, or two linked by a single short flight, and stay long enough to fall into the rhythm of markets, cafés and evening walks.'
+  ],
+  'Vietnam is best experienced one region at a time. Base yourself in a few places, travel early in the day, and leave afternoons open for the long lunches and slow walks that make the country memorable.',
+  array[
+    'One or two regions, not the whole country',
+    'At least two nights everywhere you stay',
+    'One internal flight at most',
+    'Mornings out, afternoons unhurried'
+  ],
+  'February to April is our favourite time for the north and centre together: mild, mostly dry days in both Hanoi and Hoi An. Each region has its own weather, so the best time depends on where you go.',
+  (select id from public.media_assets where external_url = '/mock/journeys/coast.svg'),
+  5, current_date
+);
+
+insert into public.destination_qualities (destination_id, position, title, body)
+select d.id, q.position, q.title, q.body
+from public.destinations d,
+  (values
+    (1, 'Food on every corner', 'Street kitchens, morning markets and family restaurants make every meal part of the journey.'),
+    (2, 'Landscapes that ask you to slow down', 'Limestone valleys, rice fields and rivers are best seen by bicycle or boat, at walking pace.'),
+    (3, 'Old towns made for evenings', 'Hanoi''s Old Quarter and Hoi An''s lanes come alive after dark, when the heat drops and the lanterns go on.'),
+    (4, 'Warm, easy hospitality', 'Small family-run stays and guides who are glad to share their own favourite places.')
+  ) as q(position, title, body)
+where d.slug = 'vietnam';
+
+insert into public.destination_seasons (destination_id, position, name, months, note, recommended)
+select d.id, s.position, s.name, s.months, s.note, s.recommended
+from public.destinations d,
+  (values
+    (1, 'Spring', 'February – April', 'Mild and mostly dry in both Hanoi and Hoi An. Our favourite time for this route.', true),
+    (2, 'Summer', 'May – August', 'Hot and humid. Showers in the north; the central coast is dry and good for beaches.', false),
+    (3, 'Autumn', 'September – November', 'Lovely in the north, but the central coast has its rainy season, with flooding possible in Hoi An.', false),
+    (4, 'Winter', 'December – January', 'Cool, often grey days in Hanoi; the central coast dries out towards late January.', false)
+  ) as s(position, name, months, note, recommended)
+where d.slug = 'vietnam';
+
+insert into public.destination_places (destination_id, position, name, suggested_stay, description)
+select d.id, p.position, p.name, p.suggested_stay, p.description
+from public.destinations d,
+  (values
+    (1, 'Hanoi', '3 nights', 'Lakes, old streets and some of the best food in the country, best explored on foot in the early morning.'),
+    (2, 'Ninh Binh', '2–3 nights', 'Limestone peaks rising out of rice fields, quietest at dawn from a small rowing boat.'),
+    (3, 'Hoi An', '4–5 nights', 'A lantern-lit old town with tailors, cafés and countryside a short bicycle ride away.'),
+    (4, 'Hue', '2 nights', 'The old imperial city, with its tombs and pagodas along the Perfume River.')
+  ) as p(position, name, suggested_stay, description)
+where d.slug = 'vietnam';
+
+insert into public.faqs (destination_id, position, question, answer)
+select d.id, f.position, f.question, f.answer
+from public.destinations d,
+  (values
+    (1, 'When is the best time to visit Vietnam?', 'It depends on the region. For Hanoi and Hoi An together, February to April is usually the most comfortable.'),
+    (2, 'How much of Vietnam can I see in two weeks?', 'One or two regions, comfortably. Trying to cover the whole country in two weeks means a new hotel every other night.')
+  ) as f(position, question, answer)
+where d.slug = 'vietnam';
+
+insert into public.tours (
+  slug, title, journey_number, short_description, summary, duration_days, pace_label, best_season,
+  pacing_summary, regions, why_this_journey, pacing_points, highlights, ways_to_tailor,
+  who_its_for, whats_included,
+  indicative_price_amount, indicative_price_currency, indicative_price_basis, indicative_price_note,
+  selling_modes, featured, hero_media_id, last_reviewed_at
+) values (
+  'vietnam-north-to-centre', 'Vietnam, North to Centre', 4,
+  'Three stays and one short flight: Hanoi''s early-morning streets, rowing through the limestone valleys of Ninh Binh and five unhurried nights in Hoi An.',
+  array[
+    'A first journey through Vietnam that leaves the far south for another trip. Instead of a stop every night or two, you settle into three places and see them properly.',
+    'Hanoi is for street food and lakeside mornings. Ninh Binh slows everything down among rice fields and karst peaks. Hoi An gets five nights, so there is time for the old town, the countryside and the beach.'
+  ],
+  11, 'Easygoing', 'February – April', 'Hanoi 3N • Ninh Binh 2N • Hoi An 5N',
+  array['Hanoi', 'Ninh Binh', 'Hoi An'],
+  'Many itineraries cover Hanoi, Halong Bay, Hue, Hoi An, Saigon and the Mekong Delta in under two weeks, with an internal flight every few days. We keep to the north and centre, with one short flight, so more of the holiday is spent being somewhere rather than getting there.',
+  array['3 bases', 'No one-night stops', 'One short internal flight'],
+  array[
+    'An early-morning street food walk in Hanoi''s Old Quarter',
+    'Rowing through Tam Coc''s rice fields and caves at dawn',
+    'Cycling the countryside around Hoi An to a family farm',
+    'A cooking class with produce from the morning market',
+    'A completely unplanned day in Hoi An'
+  ],
+  array[
+    'Add two nights in Hue on the way to Hoi An',
+    'Spend a night on a small boat in Lan Ha Bay',
+    'Finish with three nights on a quiet beach near Hoi An',
+    'Travel with children: family rooms and shorter days'
+  ],
+  'First-time visitors to Vietnam who would rather know three places well than tick off the whole country.',
+  array['Private airport and road transfers', 'Domestic flight from Hanoi to Da Nang', 'Guided food walk, boat trip and countryside cycle', 'Ten nights in three stays'],
+  185000.00, 'INR', 'per person, twin sharing',
+  'Excludes international flights and visa fees. The final price depends on dates, hotels and group size.',
+  '{FIT}', false,
+  (select id from public.media_assets where external_url = '/mock/journeys/forest.svg'),
+  current_date
+);
+
+insert into public.tour_destinations (tour_id, destination_id, is_primary)
+select t.id, d.id, true
+from public.tours t, public.destinations d
+where t.slug = 'vietnam-north-to-centre' and d.slug = 'vietnam';
+
+insert into public.tour_route_stops (tour_id, position, place, nights, note)
+select t.id, r.position, r.place, r.nights, r.note
+from public.tours t,
+  (values
+    (1, 'Hanoi', 3, 'Street food, lakes and early mornings'),
+    (2, 'Ninh Binh', 2, 'Rice fields, karst peaks and quiet rivers'),
+    (3, 'Hoi An', 5, 'Old town, countryside and the coast')
+  ) as r(position, place, nights, note)
+where t.slug = 'vietnam-north-to-centre';
+
+insert into public.itinerary_days (tour_id, day_number, title, location, description)
+select t.id, d.day_number, d.title, d.location, d.description
+from public.tours t,
+  (values
+    (1, 'Arrive in Hanoi', 'Hanoi', 'Private transfer to your hotel near the Old Quarter. The rest of the day is yours to settle in.'),
+    (2, 'Hanoi before breakfast', 'Hanoi', 'An early walk around Hoan Kiem Lake and a guided street food breakfast. The afternoon is free.'),
+    (3, 'Your day in Hanoi', 'Hanoi', 'An unplanned day. We share suggestions for museums, cafés and quieter neighbourhoods; you decide.'),
+    (4, 'Into the limestone country', 'Ninh Binh', 'A two-hour drive south to a small lodge among the rice fields, with the afternoon to rest.'),
+    (5, 'Tam Coc at dawn', 'Ninh Binh', 'A rowing boat through rice fields and caves before the day boats arrive, then cycling back for a long lunch.'),
+    (6, 'Fly to the centre', 'Hoi An', 'Back to Hanoi for the short flight to Da Nang, then a private transfer to Hoi An in time for the evening lanterns.'),
+    (7, 'Hoi An, early', 'Hoi An', 'The old town with a guide before the day visitors, then a free afternoon.'),
+    (8, 'Countryside by bicycle', 'Hoi An', 'Flat lanes through vegetable gardens and rice fields to a family farm, with lunch there.'),
+    (9, 'Market and kitchen', 'Hoi An', 'The morning market, then a cooking class with what you bought.'),
+    (10, 'Your day in Hoi An', 'Hoi An', 'An unplanned day: the beach, a tailor, or nothing at all.'),
+    (11, 'Depart', 'Hoi An', 'A slow breakfast, then a private transfer to Da Nang airport.')
+  ) as d(day_number, title, location, description)
+where t.slug = 'vietnam-north-to-centre';
+
+insert into public.tour_notes (tour_id, position, label, body)
+select t.id, n.position, n.label, n.body
+from public.tours t,
+  (values
+    (1, 'Best time to go', 'February to April, when Hanoi and Hoi An are both mild and mostly dry.'),
+    (2, 'Getting around', 'Private road transfers and one domestic flight from Hanoi to Da Nang.'),
+    (3, 'Visas', 'Check current e-visa requirements before booking.'),
+    (4, 'Walking', 'Easy walking and gentle, flat cycling; no strenuous activities.')
+  ) as n(position, label, body)
+where t.slug = 'vietnam-north-to-centre';
+
+insert into public.faqs (tour_id, position, question, answer)
+select t.id, f.position, f.question, f.answer
+from public.tours t,
+  (values
+    (1, 'Why not include Halong Bay and the south?', 'Fitting them in would mean more flights and one-night stops. They make a good second journey, or can be added if you have more time.'),
+    (2, 'Can the journey be tailored?', 'Yes. Start with this route, then adjust the stays, pace and experiences to suit you.')
+  ) as f(position, question, answer)
+where t.slug = 'vietnam-north-to-centre';
+
+-- ── Ladakh and Spiti (added 21 October 2026): two high-altitude destinations with one journey
+-- each, left in DRAFT for review and publishing in the admin. MOCK prices; copy, altitudes and
+-- permit notes to be checked before publishing. ─────────────────────────────────────────────
+insert into public.destinations (
+  slug, name, summary, intro, overview, point_of_view, point_of_view_principles,
+  when_to_go_summary, hero_media_id, display_order, last_reviewed_at
+) values (
+  'ladakh', 'Ladakh',
+  'High desert valleys, quiet monasteries and the time your body needs at altitude.',
+  'A high, dry land between the Himalaya and the Karakoram, where the best thing you can do on arrival is nothing at all.',
+  array[
+    'Ladakh is often planned as a road trip against the clock: land in Leh, cross Khardung La the next day and race between Nubra and Pangong with a few hours at each.',
+    'At 3,500 metres and higher, that pace is not only tiring but risky. We give the first days to rest and short walks, keep road days to one at a time and stay at least two nights everywhere.'
+  ],
+  'Ladakh is best experienced by letting the altitude set the pace. Arrive, rest, and only then go higher; the valleys, monasteries and villages are still there on day three.',
+  array[
+    'Two full days in Leh before going higher',
+    'At least two nights everywhere you stay',
+    'One high pass at a time',
+    'Short walks, long views'
+  ],
+  'June to September is the season: the high passes are open, days are warm and the monsoon that soaks most of India rarely reaches here. May and early October are quieter, with cold nights.',
+  (select id from public.media_assets where external_url = '/mock/journeys/mountains.svg'),
+  6, current_date
+), (
+  'spiti', 'Spiti',
+  'A remote high valley of mud-brick villages and old monasteries, reached slowly.',
+  'A cold desert valley on the edge of Tibet, best reached the long way round, climbing a little each day.',
+  array[
+    'Spiti is usually done as a rushed loop: long drives every day, one night in each place and the highest villages squeezed into a single afternoon.',
+    'We take the gentler route in through Kinnaur, gaining height over several days, and stay two or three nights in each place so there is time to walk to the villages rather than just drive through them.'
+  ],
+  'Spiti is best experienced by arriving gradually. Climb through Kinnaur, settle into Kaza for a few days, and leave the high villages for mornings when you feel ready for them.',
+  array[
+    'Climb gradually through Kinnaur',
+    'At least two nights everywhere you stay',
+    'Three nights in Kaza, the heart of the valley',
+    'Village walks over viewpoint stops'
+  ],
+  'June to September is the time to go, when both roads into the valley are open and the villages are busy with the short summer. The road over Kunzum La usually closes by mid-October.',
+  (select id from public.media_assets where external_url = '/mock/journeys/mountains.svg'),
+  7, current_date
+);
+
+insert into public.destination_qualities (destination_id, position, title, body)
+select d.id, q.position, q.title, q.body
+from public.destinations d,
+  (values
+    ('ladakh', 1, 'Monasteries in the landscape', 'Thiksey, Hemis and Alchi sit in the valleys as they have for centuries, quietest in the early morning.'),
+    ('ladakh', 2, 'Space and light', 'Wide, dry valleys under very clear skies, with some of the best stargazing in India.'),
+    ('ladakh', 3, 'Village homestays', 'Ladakhi families open their homes, kitchens and apricot orchards to guests.'),
+    ('ladakh', 4, 'Dry when India is wet', 'The high mountains keep the monsoon out, so July and August are good months here.'),
+    ('spiti', 1, 'Villages above the clouds', 'Langza, Komic and Kibber sit above 4,000 metres, with fossils, farms and wide views.'),
+    ('spiti', 2, 'A thousand years of monasteries', 'Tabo, founded in 996, and the hilltop monasteries of Key and Dhankar are still lived in.'),
+    ('spiti', 3, 'The journey itself', 'The road through Kinnaur follows the Sutlej and Spiti rivers through apple orchards and gorges.'),
+    ('spiti', 4, 'Few visitors, simple stays', 'Small guesthouses and homestays, run by families who know the valley well.')
+  ) as q(slug, position, title, body)
+where d.slug = q.slug;
+
+insert into public.destination_seasons (destination_id, position, name, months, note, recommended)
+select d.id, s.position, s.name, s.months, s.note, s.recommended
+from public.destinations d,
+  (values
+    ('ladakh', 1, 'Spring', 'April – May', 'Quiet and cold at night; some high passes may still be closed.', false),
+    ('ladakh', 2, 'Summer', 'June – September', 'Warm, dry days and every road open. Our favourite time.', true),
+    ('ladakh', 3, 'Autumn', 'October', 'Clear skies, golden poplars and far fewer visitors; nights below freezing.', false),
+    ('ladakh', 4, 'Winter', 'November – March', 'Very cold, with flights the only way in. For experienced winter travellers.', false),
+    ('spiti', 1, 'Spring', 'April – May', 'Reached only through Kinnaur; cool days and snow on the high villages.', false),
+    ('spiti', 2, 'Summer', 'June – September', 'Both roads open and the valley at its greenest. Our favourite time.', true),
+    ('spiti', 3, 'Autumn', 'October', 'Crisp and clear, but Kunzum La usually closes by mid-October.', false),
+    ('spiti', 4, 'Winter', 'November – March', 'Deep cold and snow; only the Kinnaur road stays open, and not always.', false)
+  ) as s(slug, position, name, months, note, recommended)
+where d.slug = s.slug;
+
+insert into public.destination_places (destination_id, position, name, suggested_stay, description)
+select d.id, p.position, p.name, p.suggested_stay, p.description
+from public.destinations d,
+  (values
+    ('ladakh', 1, 'Leh', '3–4 nights', 'The old town, palace and nearby monasteries, and the place to acclimatise before going higher.'),
+    ('ladakh', 2, 'Nubra Valley', '2 nights', 'Sand dunes, orchards and the Diskit monastery, over the Khardung La pass.'),
+    ('ladakh', 3, 'Sham Valley', '2 nights', 'Lower, gentler villages around Alchi, with old temples and apricot orchards.'),
+    ('ladakh', 4, 'Pangong Tso', '2 nights', 'A long, high lake that changes colour through the day; best once you are well acclimatised.'),
+    ('spiti', 1, 'Kalpa', '2 nights', 'An apple-growing village in Kinnaur facing the Kinner Kailash range.'),
+    ('spiti', 2, 'Tabo', '2 nights', 'A quiet village around one of the oldest working monasteries in the Himalaya.'),
+    ('spiti', 3, 'Kaza', '3 nights', 'The valley''s small capital and the base for Key, Kibber, Langza and Komic.'),
+    ('spiti', 4, 'Pin Valley', '2 nights', 'A side valley of green fields and snow peaks, home to the Spiti horse and the snow leopard.')
+  ) as p(slug, position, name, suggested_stay, description)
+where d.slug = p.slug;
+
+insert into public.faqs (destination_id, position, question, answer)
+select d.id, f.position, f.question, f.answer
+from public.destinations d,
+  (values
+    ('ladakh', 1, 'Will the altitude affect me?', 'Most people feel it a little on arrival in Leh. Resting for the first two days and climbing gradually make the biggest difference; check with your doctor before travelling.'),
+    ('ladakh', 2, 'Do I need permits for Ladakh?', 'Yes, for Nubra, Pangong and some other areas. We arrange them for you before you travel.'),
+    ('spiti', 1, 'How do you reach Spiti?', 'By road, either through Kinnaur from Shimla or over Kunzum La from Manali. We go in through Kinnaur, which climbs gradually, and leave by Manali.'),
+    ('spiti', 2, 'Is Spiti suitable for older travellers or children?', 'Often, yes, if they are comfortable with long road days and simple stays. Talk to us about the altitude first.')
+  ) as f(slug, position, question, answer)
+where d.slug = f.slug;
+
+insert into public.tours (
+  slug, title, journey_number, short_description, summary, duration_days, pace_label, best_season,
+  pacing_summary, regions, why_this_journey, pacing_points, highlights, ways_to_tailor,
+  who_its_for, whats_included,
+  indicative_price_amount, indicative_price_currency, indicative_price_basis, indicative_price_note,
+  selling_modes, featured, hero_media_id, last_reviewed_at
+) values (
+  'ladakh-at-altitude', 'Ladakh, at the Pace of Altitude', 5,
+  'Four nights in Leh to settle in, two in the dunes and orchards of Nubra and two in the gentle Sham Valley, with one high pass at a time.',
+  array[
+    'A first journey through Ladakh that puts acclimatisation first. The first two days in Leh are deliberately quiet, so the rest of the trip can be enjoyed rather than endured.',
+    'From Leh, you cross Khardung La to the Nubra Valley for two nights, then finish lower down among the villages and old temples of the Sham Valley, close to the airport.'
+  ],
+  9, 'Gentle', 'June – September', 'Leh 4N • Nubra 2N • Sham Valley 2N',
+  array['Leh', 'Nubra Valley', 'Sham Valley'],
+  'Many Ladakh itineraries cross a high pass on the second day and visit Nubra and Pangong in quick succession. That is how most altitude sickness happens. We give you two full days to acclimatise, cross one pass at a time and end lower, so you leave rested.',
+  array['2 rest days on arrival', 'No one-night stops', 'One high pass at a time'],
+  array[
+    'Morning prayers at Thiksey monastery',
+    'An unhurried walk through Leh''s old town',
+    'Over Khardung La to the dunes and orchards of Nubra',
+    'The thousand-year-old temples of Alchi',
+    'An evening with a family in a Sham Valley village'
+  ],
+  array[
+    'Add two nights at Pangong Tso once acclimatised',
+    'Stay in village homestays instead of hotels',
+    'Add a gentle day hike between villages',
+    'Travel with children: shorter road days'
+  ],
+  'Travellers who want to see Ladakh properly and are happy to let the altitude set the pace.',
+  array['Airport transfers and a private car with driver', 'Inner line permits', 'Guided monastery visits', 'Eight nights in three stays'],
+  145000.00, 'INR', 'per person, twin sharing',
+  'Excludes flights to Leh. The final price depends on dates, hotels and group size.',
+  '{FIT}', false,
+  (select id from public.media_assets where external_url = '/mock/journeys/mountains.svg'),
+  current_date
+), (
+  'spiti-the-long-way-in', 'Spiti, the Long Way In', 6,
+  'Up through the orchards of Kinnaur, a little higher each stay, to three nights in Kaza among the valley''s highest villages, then out over Kunzum La to Manali.',
+  array[
+    'A journey into Spiti that climbs gradually. Instead of driving straight up, you rise through Kinnaur over several days, with two nights in each place.',
+    'Kaza gets three nights, so there is time for Key monastery, the high villages of Kibber, Langza and Komic, and a free afternoon. You leave over Kunzum La, past the Chandratal valley, to Manali.'
+  ],
+  12, 'Gentle', 'June – September', 'Shimla 2N • Kalpa 2N • Tabo 2N • Kaza 3N • Manali 2N',
+  array['Shimla', 'Kinnaur', 'Spiti', 'Manali'],
+  'Spiti loops often go in from Manali over a 4,590-metre pass on the first day, or rush through Kinnaur with a night in each place. Our route climbs slowly, never stays just one night, and leaves time to walk in the villages rather than just photograph them.',
+  array['Gradual climb through Kinnaur', 'No one-night stops', 'Three nights in Kaza'],
+  array[
+    'Apple orchards and the Kinner Kailash range from Kalpa',
+    'The thousand-year-old murals of Tabo monastery',
+    'Key monastery and the high village of Kibber',
+    'Fossils and wide views at Langza and Komic',
+    'Crossing Kunzum La on the way out to Manali'
+  ],
+  array[
+    'Add two nights in the Pin Valley',
+    'Stay a night by Chandratal lake in summer',
+    'Swap Shimla for Sarahan or Sangla',
+    'Village homestays in Spiti instead of guesthouses'
+  ],
+  'Travellers who are comfortable with long road days and simple stays, and want to see Spiti without rushing the altitude.',
+  array['Private car with an experienced mountain driver', 'Permits where needed', 'Guided monastery visits', 'Eleven nights in five stays'],
+  135000.00, 'INR', 'per person, twin sharing',
+  'Excludes travel to Chandigarh and from Manali. The final price depends on dates, stays and group size.',
+  '{FIT}', false,
+  (select id from public.media_assets where external_url = '/mock/journeys/mountains.svg'),
+  current_date
+);
+
+insert into public.tour_destinations (tour_id, destination_id, is_primary)
+select t.id, d.id, true
+from public.tours t join public.destinations d on d.slug = case t.slug
+  when 'ladakh-at-altitude' then 'ladakh'
+  when 'spiti-the-long-way-in' then 'spiti'
+end
+where t.slug in ('ladakh-at-altitude', 'spiti-the-long-way-in');
+
+insert into public.tour_route_stops (tour_id, position, place, nights, note)
+select t.id, r.position, r.place, r.nights, r.note
+from public.tours t,
+  (values
+    ('ladakh-at-altitude', 1, 'Leh', 4, 'Rest, the old town and nearby monasteries'),
+    ('ladakh-at-altitude', 2, 'Nubra Valley', 2, 'Over Khardung La to dunes and orchards'),
+    ('ladakh-at-altitude', 3, 'Sham Valley', 2, 'Lower villages and the temples of Alchi'),
+    ('spiti-the-long-way-in', 1, 'Shimla', 2, 'An easy start in the hills'),
+    ('spiti-the-long-way-in', 2, 'Kalpa', 2, 'Orchards and the Kinner Kailash range'),
+    ('spiti-the-long-way-in', 3, 'Tabo', 2, 'An ancient monastery and a quiet village'),
+    ('spiti-the-long-way-in', 4, 'Kaza', 3, 'Key, Kibber and the high villages'),
+    ('spiti-the-long-way-in', 5, 'Manali', 2, 'Back down to pine forests and rest')
+  ) as r(slug, position, place, nights, note)
+where t.slug = r.slug;
+
+insert into public.itinerary_days (tour_id, day_number, title, location, description)
+select t.id, d.day_number, d.title, d.location, d.description
+from public.tours t,
+  (values
+    ('ladakh-at-altitude', 1, 'Arrive in Leh and rest', 'Leh', 'Private transfer from the airport. The rest of the day is for resting; the altitude is 3,500 metres.'),
+    ('ladakh-at-altitude', 2, 'An easy day in Leh', 'Leh', 'A short, gentle walk in the old town in the late afternoon, if you feel ready. Otherwise, more rest.'),
+    ('ladakh-at-altitude', 3, 'Monasteries of the Indus', 'Leh', 'Early-morning prayers at Thiksey, then Shey palace on the way back. Afternoon free.'),
+    ('ladakh-at-altitude', 4, 'Your day in Leh', 'Leh', 'An unplanned day: Hemis monastery, a café in the old town, or simply rest before going higher.'),
+    ('ladakh-at-altitude', 5, 'Over Khardung La', 'Nubra Valley', 'Over the pass with only a short stop at the top, then down into the Nubra Valley.'),
+    ('ladakh-at-altitude', 6, 'Nubra at an easy pace', 'Nubra Valley', 'Diskit monastery in the morning, the dunes at Hunder in the late light.'),
+    ('ladakh-at-altitude', 7, 'To the Sham Valley', 'Sham Valley', 'Back over Khardung La, with lunch in Leh, then on to a quiet village stay near Alchi.'),
+    ('ladakh-at-altitude', 8, 'Alchi and the villages', 'Sham Valley', 'The painted temples of Alchi, then a slow afternoon in the orchards and an evening with a local family.'),
+    ('ladakh-at-altitude', 9, 'Depart', 'Leh', 'A short drive to Leh airport for your flight home.'),
+    ('spiti-the-long-way-in', 1, 'Up to Shimla', 'Shimla', 'Met at Chandigarh and driven up to Shimla. An easy evening on the Mall.'),
+    ('spiti-the-long-way-in', 2, 'A slow day in Shimla', 'Shimla', 'A walk through the old town and the ridge, or a quiet day at the hotel.'),
+    ('spiti-the-long-way-in', 3, 'Into Kinnaur', 'Kalpa', 'A long but beautiful drive along the Sutlej to Kalpa, with lunch on the way.'),
+    ('spiti-the-long-way-in', 4, 'Kalpa and Roghi', 'Kalpa', 'A walk to the village of Roghi, with views of the Kinner Kailash range. Afternoon free.'),
+    ('spiti-the-long-way-in', 5, 'Through Nako to Tabo', 'Tabo', 'Past Nako lake and into Spiti, arriving in Tabo in the afternoon.'),
+    ('spiti-the-long-way-in', 6, 'Tabo monastery', 'Tabo', 'The thousand-year-old murals of Tabo with a guide, and the old meditation caves above the village.'),
+    ('spiti-the-long-way-in', 7, 'Dhankar and on to Kaza', 'Kaza', 'A stop at the cliff-top monastery of Dhankar, then a short drive to Kaza.'),
+    ('spiti-the-long-way-in', 8, 'Key and Kibber', 'Kaza', 'Key monastery in the morning, then the village of Kibber. Afternoon free.'),
+    ('spiti-the-long-way-in', 9, 'The high villages', 'Kaza', 'Langza, Hikkim and Komic, among the highest villages in the world, at an easy pace.'),
+    ('spiti-the-long-way-in', 10, 'Over Kunzum La', 'Manali', 'An early start over Kunzum La and down the Lahaul valley to Manali. A long, memorable day.'),
+    ('spiti-the-long-way-in', 11, 'Your day in Manali', 'Manali', 'An unplanned day among the pine forests and old Manali''s cafés.'),
+    ('spiti-the-long-way-in', 12, 'Depart', 'Manali', 'A drive to Bhuntar airport or onward by road.')
+  ) as d(slug, day_number, title, location, description)
+where t.slug = d.slug;
+
+insert into public.tour_notes (tour_id, position, label, body)
+select t.id, n.position, n.label, n.body
+from public.tours t,
+  (values
+    ('ladakh-at-altitude', 1, 'Best time to go', 'June to September, when the passes are open and days are warm.'),
+    ('ladakh-at-altitude', 2, 'Altitude', 'Leh is at 3,500 metres and Khardung La at over 5,300. Check with your doctor before travelling.'),
+    ('ladakh-at-altitude', 3, 'Permits', 'Permits are needed for the Nubra Valley; we arrange them for you.'),
+    ('ladakh-at-altitude', 4, 'Getting around', 'A private car with an experienced local driver throughout.'),
+    ('spiti-the-long-way-in', 1, 'Best time to go', 'June to September, when the road over Kunzum La is open.'),
+    ('spiti-the-long-way-in', 2, 'Altitude', 'Kaza is at about 3,650 metres and the high villages above 4,000. Check with your doctor before travelling.'),
+    ('spiti-the-long-way-in', 3, 'Roads', 'Several long mountain drives on narrow roads; weather can change plans.'),
+    ('spiti-the-long-way-in', 4, 'Permits', 'Foreign nationals need a permit for part of the Kinnaur route; we arrange it for you.')
+  ) as n(slug, position, label, body)
+where t.slug = n.slug;
+
+insert into public.faqs (tour_id, position, question, answer)
+select t.id, f.position, f.question, f.answer
+from public.tours t,
+  (values
+    ('ladakh-at-altitude', 1, 'Why not include Pangong Tso?', 'It is a long, high drive from Leh. You can add two nights there once you are acclimatised, rather than rushing there and back in a day.'),
+    ('ladakh-at-altitude', 2, 'Can the journey be tailored?', 'Yes. Start with this route, then adjust the stays, pace and experiences to suit you.'),
+    ('spiti-the-long-way-in', 1, 'Why go in through Kinnaur?', 'It climbs gradually over several days, which is much easier on the body than crossing a 4,590-metre pass on the first day.'),
+    ('spiti-the-long-way-in', 2, 'Can the journey be tailored?', 'Yes. Start with this route, then adjust the stays, pace and experiences to suit you.')
+  ) as f(slug, position, question, answer)
+where t.slug = f.slug;
+
 -- ── Redirects (ADR-011): example of keeping old URLs working. ────────────────
 insert into public.redirects (from_path, to_path, status_code) values
   ('/journeys/japan', '/journeys/japan-unhurried', 308);

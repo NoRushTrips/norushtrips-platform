@@ -137,7 +137,7 @@ export function EnquiryForm({
   if (state.status === "sent") {
     return (
       <div className="flex flex-col gap-4 rounded-card border border-cloud bg-white p-8 md:p-12">
-        <Eyebrow rule>Enquiry sent</Eyebrow>
+        <Eyebrow>Enquiry Sent</Eyebrow>
         <Heading as="h2" size="h2" ref={doneHeading} tabIndex={-1} className="outline-none">
           We’ve got it.
         </Heading>

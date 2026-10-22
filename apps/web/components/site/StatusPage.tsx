@@ -24,7 +24,7 @@ export function StatusPage({
   return (
     <Section>
       <Container className="flex min-h-[50vh] flex-col justify-center gap-6">
-        <Eyebrow rule>{eyebrow}</Eyebrow>
+        <Eyebrow>{eyebrow}</Eyebrow>
         <Heading size="h1" as="h1" className="max-w-2xl">
           {title}
         </Heading>

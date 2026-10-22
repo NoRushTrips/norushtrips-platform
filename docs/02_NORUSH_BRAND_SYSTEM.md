@@ -152,7 +152,10 @@ Regular (400) — body copy, navigation, forms and UI.
 Medium (500) — buttons, labels and eyebrows.
 
 Type scale
-Display 84 · H1 56 · H2 40 · H3 26 · Body L 19 · Body 16 · Small 13 · Eyebrow 13 (uppercase, +16% tracking).
+Display 84 · H1 56 · H2 40 · H3 26 · Body L 19 · Body 16 · Small 13 · Eyebrow 13.
+
+Eyebrows
+A short label above a heading, in Title Case, Medium (500), normal tracking, with no rule, dot or other shape before it. Colour: Terracotta Deep on Mist and White; Cloud on Ink, where Terracotta does not reach AA contrast at 13 px; white over photography. Use an eyebrow only where it adds information the heading does not already give.
 
 08 — PHOTOGRAPHY & ART DIRECTION
 

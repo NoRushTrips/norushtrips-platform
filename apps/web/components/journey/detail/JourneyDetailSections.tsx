@@ -13,7 +13,7 @@ import {
 } from "@norush/ui";
 import { formatDate, formatMoney, plural } from "@/lib/format";
 import { ClosingCta } from "../../site/ClosingCta";
-import { PlanThisJourneyCta, SecondaryCta } from "../../site/Cta";
+import { HeroTextCta, PlanThisJourneyCta } from "../../site/Cta";
 import { PageHero } from "../../site/PageHero";
 import type { JourneyDetail } from "../types";
 
@@ -30,11 +30,12 @@ export function JourneyHero({ journey }: Props) {
       title={journey.title}
       intro={journey.shortDescription}
       image={journey.heroImage}
+      video={journey.heroVideo}
       badge={`${journey.duration} Days · ${journey.paceLabel}`}
       actions={
         <>
           <PlanThisJourneyCta journeySlug={journey.slug} />
-          <SecondaryCta href="#itinerary">See the itinerary</SecondaryCta>
+          <HeroTextCta href="#itinerary">See the itinerary</HeroTextCta>
         </>
       }
     />
@@ -61,8 +62,8 @@ export function JourneyAtAGlance({ journey }: Props) {
     <section aria-labelledby="at-a-glance" className="pb-4">
       <Container>
         <div className="rounded-card border border-cloud bg-white p-6 md:p-8">
-          <Eyebrow as="h2" id="at-a-glance" className="mb-6 text-dusk">
-            At a glance
+          <Eyebrow as="h2" id="at-a-glance" tone="muted" className="mb-6">
+            At a Glance
           </Eyebrow>
           <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
             {facts.map((f) => (
@@ -90,7 +91,7 @@ export function JourneyOverview({ journey }: Props) {
     <Section>
       <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div className="flex flex-col gap-4">
-          <Eyebrow rule>Overview</Eyebrow>
+          <Eyebrow>Overview</Eyebrow>
           <Heading size="h2">
             {plural(journey.duration, "day")}
             {journey.route.length > 0 && `, ${plural(journey.route.length, "base")}`}
@@ -172,9 +173,7 @@ export function JourneyWhy({ journey }: Props) {
     <Section tone="ink">
       <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div className="flex flex-col gap-4">
-          <Eyebrow rule className="text-cloud">
-            NoRush pacing
-          </Eyebrow>
+          <Eyebrow tone="inverse">NoRush Pacing</Eyebrow>
           <Heading size="h2">Why this journey</Heading>
         </div>
         <div className="flex flex-col gap-8">
@@ -331,7 +330,7 @@ export function JourneyWaysToTailor({ journey }: Props) {
     <Section>
       <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div className="flex flex-col gap-4">
-          <Eyebrow rule>Flexible where it matters</Eyebrow>
+          <Eyebrow>Flexible Where It Matters</Eyebrow>
           <Heading size="h2">Ways to make it yours</Heading>
           <Text muted>
             Start with our recommended journey, then shape it around your interests, family, pace or
@@ -366,8 +365,8 @@ export function JourneyPriceAndGoodToKnow({ journey }: Props) {
             aria-labelledby="indicative-price"
             className="flex flex-col gap-4 self-start rounded-card bg-ink p-8 text-white"
           >
-            <Eyebrow as="h2" id="indicative-price" className="text-cloud">
-              Indicative price
+            <Eyebrow as="h2" id="indicative-price" tone="inverse">
+              Indicative Price
             </Eyebrow>
             <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="text-body text-cloud">From</span>

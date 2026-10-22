@@ -36,7 +36,7 @@
   --text-small--line-height: 1.5;
   --text-eyebrow: 0.8125rem;
   --text-eyebrow--line-height: 1.4;
-  --text-eyebrow--letter-spacing: 0.16em;
+  --text-eyebrow--letter-spacing: 0.01em;
 
   /* Corners: buttons 14 · inputs 12 · cards and images 18 · pills use rounded-full. */
   --radius-input: 12px;

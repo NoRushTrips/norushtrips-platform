@@ -18,7 +18,7 @@ export default function SiteError({
   }, [error]);
   return (
     <StatusPage
-      eyebrow="Something went wrong"
+      eyebrow="Something Went Wrong"
       title="This page didn’t load properly."
       text="It’s our fault, not yours. Please try again in a moment."
       action={<Button onClick={reset}>Try again</Button>}

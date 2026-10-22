@@ -28,6 +28,7 @@ export function destinationInputFromForm(fd: FormData): DestinationInput {
     pointOfViewPrinciples: text(fd, "pointOfViewPrinciples"),
     whenToGoSummary: text(fd, "whenToGoSummary"),
     heroMediaId: text(fd, "heroMediaId"),
+    heroVideoId: text(fd, "heroVideoId"),
     shareMediaId: text(fd, "shareMediaId"),
     displayOrder: text(fd, "displayOrder"),
     seoTitle: text(fd, "seoTitle"),

@@ -256,6 +256,7 @@ export type Database = {
           created_at: string;
           display_order: number;
           hero_media_id: string | null;
+          hero_video_id: string | null;
           id: string;
           intro: string | null;
           last_reviewed_at: string | null;
@@ -278,6 +279,7 @@ export type Database = {
           created_at?: string;
           display_order?: number;
           hero_media_id?: string | null;
+          hero_video_id?: string | null;
           id?: string;
           intro?: string | null;
           last_reviewed_at?: string | null;
@@ -300,6 +302,7 @@ export type Database = {
           created_at?: string;
           display_order?: number;
           hero_media_id?: string | null;
+          hero_video_id?: string | null;
           id?: string;
           intro?: string | null;
           last_reviewed_at?: string | null;
@@ -322,6 +325,13 @@ export type Database = {
           {
             foreignKeyName: "destinations_hero_media_id_fkey";
             columns: ["hero_media_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "destinations_hero_video_id_fkey";
+            columns: ["hero_video_id"];
             isOneToOne: false;
             referencedRelation: "media_assets";
             referencedColumns: ["id"];
@@ -561,6 +571,7 @@ export type Database = {
           external_url: string | null;
           height: number | null;
           id: string;
+          kind: Database["public"]["Enums"]["media_kind"];
           storage_path: string | null;
           updated_at: string;
           width: number | null;
@@ -572,6 +583,7 @@ export type Database = {
           external_url?: string | null;
           height?: number | null;
           id?: string;
+          kind?: Database["public"]["Enums"]["media_kind"];
           storage_path?: string | null;
           updated_at?: string;
           width?: number | null;
@@ -583,6 +595,7 @@ export type Database = {
           external_url?: string | null;
           height?: number | null;
           id?: string;
+          kind?: Database["public"]["Enums"]["media_kind"];
           storage_path?: string | null;
           updated_at?: string;
           width?: number | null;
@@ -615,6 +628,42 @@ export type Database = {
           updated_at?: string;
         };
         Relationships: [];
+      };
+      site_settings: {
+        Row: {
+          home_hero_media_id: string | null;
+          home_hero_video_id: string | null;
+          id: boolean;
+          updated_at: string;
+        };
+        Insert: {
+          home_hero_media_id?: string | null;
+          home_hero_video_id?: string | null;
+          id?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          home_hero_media_id?: string | null;
+          home_hero_video_id?: string | null;
+          id?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "site_settings_home_hero_media_id_fkey";
+            columns: ["home_hero_media_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "site_settings_home_hero_video_id_fkey";
+            columns: ["home_hero_video_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       staff_profiles: {
         Row: {
@@ -872,6 +921,7 @@ export type Database = {
           duration_days: number;
           featured: boolean;
           hero_media_id: string | null;
+          hero_video_id: string | null;
           highlights: string[];
           id: string;
           indicative_price_amount: number | null;
@@ -907,6 +957,7 @@ export type Database = {
           duration_days: number;
           featured?: boolean;
           hero_media_id?: string | null;
+          hero_video_id?: string | null;
           highlights?: string[];
           id?: string;
           indicative_price_amount?: number | null;
@@ -942,6 +993,7 @@ export type Database = {
           duration_days?: number;
           featured?: boolean;
           hero_media_id?: string | null;
+          hero_video_id?: string | null;
           highlights?: string[];
           id?: string;
           indicative_price_amount?: number | null;
@@ -975,6 +1027,13 @@ export type Database = {
           {
             foreignKeyName: "tours_hero_media_id_fkey";
             columns: ["hero_media_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "tours_hero_video_id_fkey";
+            columns: ["hero_video_id"];
             isOneToOne: false;
             referencedRelation: "media_assets";
             referencedColumns: ["id"];
@@ -1110,6 +1169,7 @@ export type Database = {
       departure_status: "scheduled" | "closed" | "cancelled";
       lead_source: "website" | "email" | "whatsapp" | "phone" | "referral" | "manual";
       lead_status: "new";
+      media_kind: "image" | "video";
       publish_status: "draft" | "review" | "published" | "archived";
       selling_mode: "FIT" | "FIXED_DEPARTURE";
       staff_role: "ADMIN" | "CONTENT" | "SALES" | "TRIP_DESIGNER" | "OPERATIONS" | "FINANCE";
@@ -1227,6 +1287,7 @@ export const Constants = {
       departure_status: ["scheduled", "closed", "cancelled"],
       lead_source: ["website", "email", "whatsapp", "phone", "referral", "manual"],
       lead_status: ["new"],
+      media_kind: ["image", "video"],
       publish_status: ["draft", "review", "published", "archived"],
       selling_mode: ["FIT", "FIXED_DEPARTURE"],
       staff_role: ["ADMIN", "CONTENT", "SALES", "TRIP_DESIGNER", "OPERATIONS", "FINANCE"],

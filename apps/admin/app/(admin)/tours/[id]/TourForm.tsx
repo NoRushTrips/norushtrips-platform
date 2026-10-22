@@ -19,13 +19,14 @@ import { saveTourAction } from "../actions";
 type TourOptions = {
   destinations: Option[];
   media: Option[];
+  videos: Option[];
   experiences: Option[];
   accommodations: Option[];
 };
 
 export function TourForm({
   tour,
-  options: { destinations, media, experiences, accommodations },
+  options: { destinations, media, videos, experiences, accommodations },
 }: {
   tour: AdminTourRecord;
   options: TourOptions;
@@ -117,13 +118,23 @@ export function TourForm({
             hint="Comma-separated, in route order."
           />
         </div>
-        <SelectField
-          label="Hero image"
-          name="heroMediaId"
-          options={media}
-          emptyLabel="— None —"
-          defaultValue={tour.heroMediaId ?? ""}
-        />
+        <div className="grid gap-5 md:grid-cols-2">
+          <SelectField
+            label="Hero image"
+            name="heroMediaId"
+            options={media}
+            emptyLabel="— None —"
+            defaultValue={tour.heroMediaId ?? ""}
+          />
+          <SelectField
+            label="Hero video"
+            name="heroVideoId"
+            options={videos}
+            emptyLabel="— None —"
+            defaultValue={tour.heroVideoId ?? ""}
+            hint="Optional. Plays over the hero image, which stays as its poster."
+          />
+        </div>
         <div className="flex flex-col gap-2">
           <span className="text-small font-medium">Selling modes</span>
           <div className="flex flex-wrap gap-5">

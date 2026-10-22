@@ -71,9 +71,7 @@ export default async function PlanYourTripPage({ searchParams }: PageProps) {
         {selectedJourney && (
           <div className="grid gap-6 lg:grid-cols-[1fr_2fr] lg:items-start">
             <div className="flex flex-col gap-2">
-              <Eyebrow as="h2" rule>
-                Your starting point
-              </Eyebrow>
+              <Eyebrow as="h2">Your Starting Point</Eyebrow>
               <Text muted>
                 We will use this journey as the starting point and shape it around you.
               </Text>
@@ -87,7 +85,7 @@ export default async function PlanYourTripPage({ searchParams }: PageProps) {
 
       <Section tone="white">
         <Container className="flex flex-col gap-12">
-          <SectionHeading eyebrow="How it works" title="From first idea to time well travelled" />
+          <SectionHeading eyebrow="How It Works" title="From first idea to time well travelled" />
           <NumberedPoints points={steps} />
         </Container>
       </Section>

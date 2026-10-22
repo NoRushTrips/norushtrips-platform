@@ -21,7 +21,7 @@ export default async function NewExperiencePage() {
         <Link href="/experiences" className="text-small text-dusk hover:text-ink">
           ← Experiences
         </Link>
-        <Eyebrow rule>New</Eyebrow>
+        <Eyebrow>New</Eyebrow>
         <Heading size="h2" as="h1">
           New experience
         </Heading>

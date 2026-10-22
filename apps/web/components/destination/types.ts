@@ -1,5 +1,5 @@
 // Presentation data for Destination cards and pages (blueprint §09, §20).
-import type { Faq, JourneyImage, SeoFields } from "../journey/types";
+import type { Faq, HeroVideo, JourneyImage, SeoFields } from "../journey/types";
 
 export type DestinationCardData = {
   name: string;
@@ -40,6 +40,7 @@ export type DestinationDetail = {
   slug: string;
   summary: string;
   heroImage: JourneyImage;
+  heroVideo?: HeroVideo;
   /** Hero introduction. */
   intro: string;
   /** Overview paragraphs. */

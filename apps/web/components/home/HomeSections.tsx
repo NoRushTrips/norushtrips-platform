@@ -13,26 +13,27 @@ import {
 import { DestinationGrid } from "../destination/DestinationGrid";
 import type { DestinationCardData } from "../destination/types";
 import { JourneyGrid } from "../journey/JourneyGrid";
-import type { JourneyCardData } from "../journey/types";
+import type { HeroVideo, JourneyCardData, JourneyImage } from "../journey/types";
 import { ClosingCta } from "../site/ClosingCta";
-import { PrimaryCta, SecondaryCta } from "../site/Cta";
+import { HeroTextCta, PrimaryCta, SecondaryCta } from "../site/Cta";
 import { NoRushWaySection } from "../site/NoRushWay";
 import { PageHero } from "../site/PageHero";
 import type { WayToTravel } from "../ways-to-travel/types";
 import { hero } from "./home-content";
 
-/** 1 · Hero */
-export function HomeHero() {
+/** 1 · Hero. The image and video are chosen in the admin; the bundled image is the fallback. */
+export function HomeHero({ image, video }: { image?: JourneyImage; video?: HeroVideo }) {
   return (
     <PageHero
-      eyebrow={hero.eyebrow}
       title={hero.headline}
       intro={hero.supporting}
-      image={hero.image}
+      image={image ?? hero.image}
+      video={video}
+      statement
       actions={
         <>
           <PrimaryCta />
-          <SecondaryCta href="/journeys">Explore Journeys</SecondaryCta>
+          <HeroTextCta href="/journeys">Explore journeys</HeroTextCta>
         </>
       }
     />
@@ -45,7 +46,7 @@ export function HomeBrandIdea() {
     <Section tone="white">
       <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div className="flex flex-col gap-4">
-          <Eyebrow rule>The NoRush idea</Eyebrow>
+          <Eyebrow>The NoRush Idea</Eyebrow>
           <Heading size="h2">More time where it matters.</Heading>
         </div>
         <div className="flex flex-col gap-5">
@@ -70,7 +71,7 @@ export function HomeFeaturedJourneys({ journeys }: { journeys: JourneyCardData[]
     <Section>
       <Container className="flex flex-col gap-12">
         <SectionHeading
-          eyebrow="Featured journeys"
+          eyebrow="Featured Journeys"
           title={
             <>
               Fewer stops. More of each place<span className="text-terracotta">.</span>
@@ -187,7 +188,7 @@ export function HomeAboutTeaser() {
     <Section>
       <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div className="flex flex-col gap-4">
-          <Eyebrow rule>About NoRush</Eyebrow>
+          <Eyebrow>About NoRush</Eyebrow>
           <Heading size="h2">
             A good holiday shouldn’t feel like a race from one place to the next.
           </Heading>

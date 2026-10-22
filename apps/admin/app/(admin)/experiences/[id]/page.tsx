@@ -38,7 +38,7 @@ export default async function EditExperiencePage({ params, searchParams }: PageP
         <Link href="/experiences" className="text-small text-dusk hover:text-ink">
           ← Experiences
         </Link>
-        <Eyebrow rule>Experience</Eyebrow>
+        <Eyebrow>Experience</Eyebrow>
         <Heading size="h2" as="h1">
           {experience.title}
         </Heading>

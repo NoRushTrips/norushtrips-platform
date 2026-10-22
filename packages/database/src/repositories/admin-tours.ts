@@ -1,5 +1,5 @@
 // Tour repository for the admin (staff sessions; RLS lets content editors see and edit all tours).
-import type { PublishStatus, ValidTour } from "@norush/domain";
+import type { MediaKind, PublishStatus, ValidTour } from "@norush/domain";
 import type { NoRushClient } from "../client";
 import { toRepositoryError } from "./errors";
 
@@ -64,6 +64,7 @@ export type AdminTourRecord = {
   sellingModes: string[];
   featured: boolean;
   heroMediaId: string | null;
+  heroVideoId: string | null;
   primaryDestinationId: string | null;
   seoTitle: string | null;
   seoDescription: string | null;
@@ -89,7 +90,7 @@ export async function getTourForEdit(
       pace_label, best_season, short_description, pacing_summary, regions, summary,
       why_this_journey, pacing_points, highlights, ways_to_tailor, who_its_for, whats_included,
       indicative_price_amount::text, indicative_price_currency, indicative_price_basis,
-      indicative_price_note, selling_modes, featured, hero_media_id, seo_title, seo_description,
+      indicative_price_note, selling_modes, featured, hero_media_id, hero_video_id, seo_title, seo_description,
       last_reviewed_at, reviewed_by,
       tour_destinations(destination_id, is_primary),
       tour_route_stops(position, place, nights, note),
@@ -132,6 +133,7 @@ export async function getTourForEdit(
     selling_modes: string[];
     featured: boolean;
     hero_media_id: string | null;
+    hero_video_id: string | null;
     seo_title: string | null;
     seo_description: string | null;
     last_reviewed_at: string | null;
@@ -175,6 +177,7 @@ export async function getTourForEdit(
     sellingModes: t.selling_modes,
     featured: t.featured,
     heroMediaId: t.hero_media_id,
+    heroVideoId: t.hero_video_id,
     primaryDestinationId: t.tour_destinations.find((d) => d.is_primary)?.destination_id ?? null,
     seoTitle: t.seo_title,
     seoDescription: t.seo_description,
@@ -264,6 +267,7 @@ export async function saveTour(client: NoRushClient, id: string, tour: ValidTour
       selling_modes: tour.sellingModes,
       featured: tour.featured,
       hero_media_id: tour.heroMediaId ?? "",
+      hero_video_id: tour.heroVideoId ?? "",
       seo_title: tour.seoTitle ?? "",
       seo_description: tour.seoDescription ?? "",
       last_reviewed_at: tour.lastReviewedAt ?? "",
@@ -312,10 +316,15 @@ export async function listDestinationOptions(client: NoRushClient): Promise<Opti
   return data.map((d) => ({ id: d.id, label: d.name }));
 }
 
-export async function listMediaOptions(client: NoRushClient): Promise<Option[]> {
+/** Images (the default) or videos from the library, newest first. */
+export async function listMediaOptions(
+  client: NoRushClient,
+  kind: MediaKind = "image",
+): Promise<Option[]> {
   const { data, error } = await client
     .from("media_assets")
     .select("id, alt_text, storage_path, external_url")
+    .eq("kind", kind)
     .order("created_at", { ascending: false });
   if (error) throw fail("load media", error);
   return data.map((m) => ({

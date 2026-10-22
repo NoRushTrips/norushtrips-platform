@@ -21,6 +21,8 @@ export type DestinationDetailRecord = {
   summary: string;
   intro: string;
   heroImage?: Image;
+  /** Optional video played over the hero image. */
+  heroVideo?: Image;
   overview: string[];
   pointOfView: string | null;
   pointOfViewPrinciples: string[];
@@ -92,6 +94,7 @@ export async function getPublishedDestinationBySlug(
       `slug, name, summary, intro, overview, point_of_view, point_of_view_principles,
       when_to_go_summary, seo_title, seo_description, last_reviewed_at,
       hero:media_assets!destinations_hero_media_id_fkey(${MEDIA}),
+      hero_video:media_assets!destinations_hero_video_id_fkey(${MEDIA}),
       destination_qualities(position, title, body),
       destination_seasons(position, name, months, note, recommended),
       destination_places(position, name, suggested_stay, description),
@@ -117,6 +120,7 @@ export async function getPublishedDestinationBySlug(
     seo_description: string | null;
     last_reviewed_at: string | null;
     hero: MediaRow;
+    hero_video: MediaRow;
     destination_qualities: { position: number; title: string; body: string }[];
     destination_seasons: {
       position: number;
@@ -145,6 +149,7 @@ export async function getPublishedDestinationBySlug(
     summary: row.summary,
     intro: row.intro,
     heroImage: toImage(client, row.hero),
+    heroVideo: toImage(client, row.hero_video),
     overview: row.overview,
     pointOfView: row.point_of_view,
     pointOfViewPrinciples: row.point_of_view_principles,

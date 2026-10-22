@@ -6,7 +6,7 @@ import type { JourneyCardData } from "../../journey/types";
 import { ClosingCta } from "../../site/ClosingCta";
 import { EmptyState } from "../../site/EmptyState";
 import { NumberedPoints } from "../../site/NumberedPoints";
-import { PrimaryCta, SecondaryCta } from "../../site/Cta";
+import { HeroTextCta, PrimaryCta } from "../../site/Cta";
 import { PageHero } from "../../site/PageHero";
 import type { DestinationDetail } from "../types";
 
@@ -21,10 +21,11 @@ export function DestinationHero({ destination }: Props) {
       title={destination.name}
       intro={destination.intro}
       image={destination.heroImage}
+      video={destination.heroVideo}
       actions={
         <>
           <PrimaryCta />
-          <SecondaryCta href="#journeys">See journeys</SecondaryCta>
+          <HeroTextCta href="#journeys">See journeys</HeroTextCta>
         </>
       }
     />
@@ -37,7 +38,7 @@ export function DestinationOverview({ destination }: Props) {
     <Section tone="white">
       <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div className="flex flex-col gap-4">
-          <Eyebrow rule>Overview</Eyebrow>
+          <Eyebrow>Overview</Eyebrow>
           <Heading size="h2">{destination.summary}</Heading>
         </div>
         <div className="flex flex-col gap-5">
@@ -60,9 +61,7 @@ export function DestinationPointOfView({ destination }: Props) {
     <Section tone="ink">
       <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div className="flex flex-col gap-4">
-          <Eyebrow rule className="text-cloud">
-            The NoRush view
-          </Eyebrow>
+          <Eyebrow tone="inverse">The NoRush View</Eyebrow>
           <Heading size="h2">How we think {destination.name} is worth experiencing</Heading>
         </div>
         <div className="flex flex-col gap-8">
@@ -149,7 +148,7 @@ export function DestinationJourneys({
     <Section id="journeys" className="scroll-mt-4">
       <Container className="flex flex-col gap-10">
         <SectionHeading
-          eyebrow="Recommended journeys"
+          eyebrow="Recommended Journeys"
           title={`Our ${destination.name} journeys`}
           intro="Start with a recommended journey, then shape it around how you like to travel."
         />

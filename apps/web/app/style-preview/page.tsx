@@ -80,7 +80,7 @@ const typeScale = [
   { label: "Body · 16", el: <Text>Not every hour needs an itinerary.</Text> },
   { label: "Small · 13", el: <Text size="small">Travel with room to breathe.</Text> },
   { label: "Meta · 13 / Dusk", el: <Text size="meta">[Destination] · [n] nights · [Season]</Text> },
-  { label: "Eyebrow · 13 caps", el: <Eyebrow rule>Take your time</Eyebrow> },
+  { label: "Eyebrow · 13 Title Case", el: <Eyebrow>Take Your Time</Eyebrow> },
 ];
 
 const spacing = [8, 16, 24, 32, 48, 64, 96];
@@ -101,7 +101,7 @@ export default async function StylePreviewPage() {
       <Section>
         <Container className="flex flex-col gap-16">
           <div className="flex flex-col gap-4">
-            <Eyebrow rule>Internal · Phase 2</Eyebrow>
+            <Eyebrow>Internal · Phase 2</Eyebrow>
             <Heading size="h1">Design system preview</Heading>
             <Text muted className="max-w-prose">
               Every token and primitive from packages/ui, on one page. Temporary — not part of the
@@ -208,9 +208,7 @@ export default async function StylePreviewPage() {
 
       <Section tone="ink">
         <Container className="flex flex-col gap-4">
-          <Eyebrow rule className="text-white">
-            Dark section
-          </Eyebrow>
+          <Eyebrow tone="inverse">Dark Section</Eyebrow>
           <Heading size="h2" className="text-white">
             Time well travelled.
           </Heading>

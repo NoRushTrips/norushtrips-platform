@@ -12,6 +12,7 @@ import {
   HomeWaysToTravel,
 } from "@/components/home/HomeSections";
 import { getDestinationCards } from "@/lib/destinations";
+import { getHomeHero } from "@/lib/home";
 import { getFeaturedJourneyCards } from "@/lib/journeys";
 import { getWaysToTravel } from "@/lib/ways-to-travel";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -22,7 +23,8 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [featuredJourneys, destinations, waysToTravel] = await Promise.all([
+  const [heroMedia, featuredJourneys, destinations, waysToTravel] = await Promise.all([
+    getHomeHero(),
     getFeaturedJourneyCards(),
     getDestinationCards(),
     getWaysToTravel(),
@@ -31,7 +33,7 @@ export default async function HomePage() {
     <>
       <JsonLd data={organizationJsonLd()} />
       <JsonLd data={websiteJsonLd()} />
-      <HomeHero />
+      <HomeHero image={heroMedia.image} video={heroMedia.video} />
       <HomeBrandIdea />
       <HomeFeaturedJourneys journeys={featuredJourneys} />
       <HomeNoRushWay />

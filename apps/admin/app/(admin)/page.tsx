@@ -27,7 +27,7 @@ export default async function DashboardPage() {
   return (
     <div className="flex max-w-5xl flex-col gap-10">
       <div className="flex flex-col gap-2">
-        <Eyebrow rule>Dashboard</Eyebrow>
+        <Eyebrow>Dashboard</Eyebrow>
         <Heading size="h2" as="h1">
           Welcome, {staff.fullName.split(" ")[0]}
         </Heading>

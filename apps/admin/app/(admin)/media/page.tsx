@@ -18,13 +18,13 @@ export default async function MediaPage() {
   return (
     <div className="flex max-w-6xl flex-col gap-10">
       <div className="flex flex-col gap-2">
-        <Eyebrow rule>Content</Eyebrow>
+        <Eyebrow>Content</Eyebrow>
         <Heading size="h2" as="h1">
           Media
         </Heading>
         <Text muted>
-          Images for tours, destinations, experiences and places to stay. Every image needs alt
-          text.
+          Images for tours, destinations, experiences and places to stay, and hero videos for tours
+          and destinations. Every file needs alt text or a description.
         </Text>
       </div>
 
@@ -44,7 +44,22 @@ export default async function MediaPage() {
                 className="group flex h-full flex-col overflow-hidden rounded-card border border-cloud bg-white hover:border-ink"
               >
                 <div className="relative aspect-[4/3] bg-mist">
-                  {m.src && (
+                  {m.src && m.kind === "video" && (
+                    <>
+                      <video
+                        src={m.src}
+                        muted
+                        playsInline
+                        preload="metadata"
+                        aria-label={m.altText}
+                        className="size-full object-cover"
+                      />
+                      <span className="absolute top-2 left-2 rounded-full bg-ink px-2.5 py-1 text-small text-white">
+                        Video
+                      </span>
+                    </>
+                  )}
+                  {m.src && m.kind === "image" && (
                     <Image
                       src={previewSrc(m.src)}
                       alt={m.altText}
@@ -68,7 +83,7 @@ export default async function MediaPage() {
             </li>
           ))}
         </ul>
-        {media.length === 0 && <Text muted>No images yet.</Text>}
+        {media.length === 0 && <Text muted>Nothing uploaded yet.</Text>}
       </section>
     </div>
   );

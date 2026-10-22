@@ -24,9 +24,10 @@ export default async function EditDestinationPage({ params, searchParams }: Page
   const { id } = await params;
   const { created } = await searchParams;
   const db = await staffDb();
-  const [destination, media] = await Promise.all([
+  const [destination, media, videos] = await Promise.all([
     getDestinationForEdit(db, id),
     listMediaOptions(db),
+    listMediaOptions(db, "video"),
   ]);
   if (!destination) notFound();
 
@@ -43,7 +44,7 @@ export default async function EditDestinationPage({ params, searchParams }: Page
         </Link>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-2">
-            <Eyebrow rule>Destination</Eyebrow>
+            <Eyebrow>Destination</Eyebrow>
             <Heading size="h2" as="h1">
               {destination.name}
             </Heading>
@@ -70,7 +71,7 @@ export default async function EditDestinationPage({ params, searchParams }: Page
         )}
       </div>
       {canEdit ? (
-        <DestinationForm destination={destination} media={media} />
+        <DestinationForm destination={destination} media={media} videos={videos} />
       ) : (
         <Text muted>You can view destinations but not edit them.</Text>
       )}

@@ -32,6 +32,8 @@ export type TourCardRecord = {
 };
 
 export type TourDetailRecord = TourCardRecord & {
+  /** Optional video played over the hero image. */
+  heroVideo?: Image;
   summary: string[];
   whyThisJourney: string | null;
   pacingPoints: string[];
@@ -119,6 +121,7 @@ export async function getPublishedTourBySlug(
     .from("tours")
     .select(
       `${CARD_FIELDS},
+      hero_video:media_assets!tours_hero_video_id_fkey(${MEDIA}),
       summary, why_this_journey, pacing_points, highlights, ways_to_tailor, who_its_for,
       whats_included, indicative_price_amount::text, indicative_price_currency,
       indicative_price_basis, indicative_price_note, seo_title, seo_description, last_reviewed_at,
@@ -136,6 +139,7 @@ export async function getPublishedTourBySlug(
   if (!data) return undefined;
 
   const row = data as unknown as CardRow & {
+    hero_video: CardRow["hero"];
     summary: string[];
     why_this_journey: string | null;
     pacing_points: string[];
@@ -174,6 +178,7 @@ export async function getPublishedTourBySlug(
 
   return {
     ...toCard(client, row, hasJourneyPage(row.summary, row.itinerary_days.length)),
+    heroVideo: toImage(client, row.hero_video),
     summary: row.summary,
     whyThisJourney: row.why_this_journey,
     pacingPoints: row.pacing_points,

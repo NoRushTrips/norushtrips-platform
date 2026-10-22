@@ -7,11 +7,11 @@ import { Button } from "@norush/ui";
 import { FormSection, TextAreaField, TextField } from "@/components/form/fields";
 import { useSubmitWithoutReset } from "@/components/form/useSubmitWithoutReset";
 import type { FormState } from "@/lib/forms";
-import { saveImageDetailsAction } from "../actions";
+import { saveMediaDetailsAction } from "../actions";
 
 export function DetailsForm({ media }: { media: AdminMediaItem }) {
   const [state, action, pending] = useActionState<FormState, FormData>(
-    saveImageDetailsAction.bind(null, media.id),
+    saveMediaDetailsAction.bind(null, media.id),
     {},
   );
   const onSubmit = useSubmitWithoutReset(action);
@@ -21,12 +21,12 @@ export function DetailsForm({ media }: { media: AdminMediaItem }) {
     <form onSubmit={onSubmit} className="flex flex-col gap-6">
       <FormSection title="Details">
         <TextAreaField
-          label="Alt text"
+          label={media.kind === "video" ? "Description" : "Alt text"}
           name="altText"
           rows={2}
           maxLength={MAX_ALT_TEXT}
           defaultValue={media.altText}
-          hint="Describe what the image shows."
+          hint={`Describe what the ${media.kind} shows.`}
           error={e.altText}
           required
         />
