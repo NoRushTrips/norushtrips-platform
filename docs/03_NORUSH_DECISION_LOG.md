@@ -186,6 +186,9 @@ Risk accepted: until Phase 16 or Phase 12, enquiries are stored in the database 
 Eyebrow style (owner decision, 22 October 2026)
 Amends ADR-007 and brand system §07. Eyebrows drop the short Terracotta rule and the dot, and the uppercase wide-tracked style, which read as generic template styling. They are now Title Case labels in Medium weight, coloured Terracotta Deep on light sections (Cloud on Ink, white over photography for contrast). The shared Eyebrow component takes a tone instead of colour overrides.
 
+Plan Your Trip hover (owner decision, 22 October 2026)
+On hover or keyboard focus, the pause symbol in the Plan Your Trip button eases into a play symbol: pausing is how a NoRush journey starts. Reduced-motion visitors see an instant swap. Applies to every Plan Your Trip button through the shared PauseBadge.
+
 Ways to Travel (Phase 9 note, 15 October 2026)
 Ways to Travel stays out of the database schema for now; the section may not be kept. The public site keeps its mock data for it. The tagging decision remains open.
 

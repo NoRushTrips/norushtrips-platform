@@ -30,24 +30,23 @@ export function DestinationCard({
           unoptimized={image.src.endsWith(".svg")}
           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
+        {journeyCount !== undefined && (
+          // Frosted label on the photo; fills with Terracotta Deep on hover or keyboard focus.
+          <span className="count-reveal absolute top-4 left-4 rounded-full bg-white/85 px-3.5 py-1.5 text-small font-medium text-terracotta-deep backdrop-blur-md transition-colors duration-300 group-focus-within:bg-terracotta-deep group-focus-within:text-white group-hover:bg-terracotta-deep group-hover:text-white">
+            {journeyCount} {journeyCount === 1 ? "journey" : "journeys"}
+          </span>
+        )}
       </div>
       <div className="flex flex-col gap-1.5">
-        <div className="flex items-baseline justify-between gap-3">
-          <HeadingTag className="text-h3 font-light">
-            <Link
-              href={destination.hasPage ? `/destinations/${destination.slug}` : "/plan-your-trip"}
-              className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-card focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-terracotta-deep"
-            >
-              {destination.name}
-              {!destination.hasPage && <span className="sr-only">: plan a trip here</span>}
-            </Link>
-          </HeadingTag>
-          {journeyCount !== undefined && (
-            <Text size="meta" as="span" className="shrink-0">
-              {journeyCount} {journeyCount === 1 ? "journey" : "journeys"}
-            </Text>
-          )}
-        </div>
+        <HeadingTag className="text-h3 font-light">
+          <Link
+            href={destination.hasPage ? `/destinations/${destination.slug}` : "/plan-your-trip"}
+            className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-card focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-terracotta-deep"
+          >
+            {destination.name}
+            {!destination.hasPage && <span className="sr-only">: plan a trip here</span>}
+          </Link>
+        </HeadingTag>
         <Text muted>{destination.summary}</Text>
       </div>
     </article>

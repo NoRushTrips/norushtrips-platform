@@ -75,7 +75,7 @@ Show moments, not checklists.
 Photography: lived-in, not checked-off.
 
 Primary CTA
-Plan Your Trip — presented as the pause button (‖), see 09.
+Plan Your Trip — presented as the pause button (‖), see 09. On hover or focus the pause eases into play (▶).
 
 05 — ABOUT NORUSH
 

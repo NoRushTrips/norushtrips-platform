@@ -1,7 +1,7 @@
 import { JourneyCard } from "./JourneyCard";
 import type { JourneyCardData } from "./types";
 
-/** Responsive grid of canonical Journey Cards: 1 / 2 / 3 columns. */
+/** Responsive grid of canonical Journey Cards: 1 / 2 / 3 columns, numbered 01, 02… in order. */
 export function JourneyGrid({
   journeys,
   headingAs,
@@ -11,9 +11,14 @@ export function JourneyGrid({
 }) {
   return (
     <ul className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-      {journeys.map((journey) => (
+      {journeys.map((journey, i) => (
         <li key={journey.slug} className="flex">
-          <JourneyCard journey={journey} headingAs={headingAs} className="w-full" />
+          <JourneyCard
+            journey={journey}
+            headingAs={headingAs}
+            position={i + 1}
+            className="w-full"
+          />
         </li>
       ))}
     </ul>

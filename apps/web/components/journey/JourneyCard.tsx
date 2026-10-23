@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Heading, PauseIcon, Text, cn } from "@norush/ui";
+import { Heading, Text, cn } from "@norush/ui";
 import type { JourneyCardData } from "./types";
 
 export type JourneyCardProps = {
@@ -9,6 +9,8 @@ export type JourneyCardProps = {
   imageSizes?: string;
   /** Heading level for the title: h2 when the cards sit directly under the page's h1. */
   headingAs?: "h2" | "h3";
+  /** Position in the list being shown (1, 2, 3…); the card's number. Defaults to the journey number. */
+  position?: number;
   className?: string;
 };
 
@@ -20,6 +22,7 @@ export function JourneyCard({
   journey,
   imageSizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
   headingAs = "h3",
+  position,
   className,
 }: JourneyCardProps) {
   const { geography, heroImage } = journey;
@@ -32,24 +35,25 @@ export function JourneyCard({
         className,
       )}
     >
-      <div className="relative aspect-[4/3] bg-cloud">
+      <div className="relative aspect-[4/3] overflow-hidden bg-cloud">
         <Image
           src={heroImage.src}
           alt={heroImage.alt}
           fill
           sizes={imageSizes}
           unoptimized={heroImage.src.endsWith(".svg")}
-          className="object-cover"
+          // A slow, slight zoom on hover or keyboard focus; none for reduced motion.
+          className="object-cover transition-transform duration-700 ease-out group-focus-within:scale-[1.04] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-focus-within:scale-100 motion-reduce:group-hover:scale-100"
         />
-        <span className="absolute top-4 left-4 flex items-center gap-2 rounded-full bg-ink py-2 pr-3.5 pl-3 text-small font-medium tracking-[0.12em] text-white uppercase">
-          <PauseIcon className="h-2.5 w-2 text-terracotta" />
-          {journey.duration} Days · {journey.paceLabel}
+        {/* A light frosted label: regular weight, normal case, no icon, so it sits quietly on the photograph. */}
+        <span className="absolute top-4 left-4 rounded-full bg-white/75 px-3.5 py-1.5 text-small text-ink backdrop-blur-md">
+          {journey.duration} days · {journey.paceLabel}
         </span>
         <span
           aria-hidden="true"
           className="absolute right-5 bottom-3 text-[2rem] font-light tracking-[-0.02em] text-white"
         >
-          {String(journey.journeyNumber).padStart(2, "0")}
+          {String(position ?? journey.journeyNumber).padStart(2, "0")}
         </span>
       </div>
 
@@ -92,9 +96,13 @@ export function JourneyCard({
           </div>
           <span
             aria-hidden="true"
-            className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-terracotta transition-transform group-hover:translate-x-0.5"
+            className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-terracotta transition-transform group-focus-within:translate-x-0.5 group-hover:translate-x-0.5"
           >
-            <svg viewBox="0 0 12 12" className="size-3">
+            {/* ↗ turns to → on hover or focus (a 45° turn). */}
+            <svg
+              viewBox="0 0 12 12"
+              className="size-3 transition-transform duration-300 ease-out group-focus-within:rotate-45 group-hover:rotate-45 motion-reduce:transition-none"
+            >
               <path
                 d="M2.5 9.5l7-7M4 2.5h5.5V8"
                 fill="none"

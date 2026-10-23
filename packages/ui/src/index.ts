@@ -6,6 +6,7 @@ export {
   PlanTripButton,
   PauseBadge,
   PauseIcon,
+  PlayIcon,
   planTripClasses,
 } from "./components/PlanTripButton";
 export type { PlanTripButtonProps } from "./components/PlanTripButton";
