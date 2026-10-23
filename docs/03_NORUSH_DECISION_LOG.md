@@ -198,6 +198,9 @@ Every card image (journeys, destinations, Ways to Travel, experiences) gets one 
 Journey page hero (owner decision, 23 October 2026)
 Nothing above the headline: no breadcrumb trail, label or days pill. Breadcrumb structured data stays.
 
+Journey page layout (owner decisions, 23–24 October 2026)
+Below the hero: a breadcrumb and share strip (Facebook, X, WhatsApp, Email as plain links, no third-party scripts), then two columns on a white background, where borders rather than colour bands mark sections. The content column holds the About This Journey card (key facts with outline icons), a Journey Details introduction, section tabs and the sections; the itinerary days collapse and expand. The tabs pin directly below the main navigation, which stays visible; the current section's tab is marked. A sidebar with the price, Plan This Journey and reassurances starts level with the About card and pins level with the tabs; on small screens it sits in the content. The reassurance points and introduction are draft copy.
+
 Ways to Travel (Phase 9 note, 15 October 2026)
 Ways to Travel stays out of the database schema for now; the section may not be kept. The public site keeps its mock data for it. The tagging decision remains open.
 

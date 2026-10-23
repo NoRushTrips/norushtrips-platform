@@ -2,22 +2,26 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { minorDigits } from "@norush/database";
+import { Container } from "@norush/ui";
 import {
-  JourneyAtAGlance,
+  JourneyAbout,
+  JourneyDetailsIntro,
   JourneyExperiences,
+  JourneyGoodToKnow,
   JourneyHero,
-  JourneyHighlights,
   JourneyItinerary,
   JourneyOverview,
   JourneyPlanCta,
-  JourneyPriceAndGoodToKnow,
+  JourneyQuestions,
   JourneyRoute,
+  JourneySidebar,
   JourneyStays,
   JourneyWaysToTailor,
-  JourneyWhy,
+  journeySections,
 } from "@/components/journey/detail/JourneyDetailSections";
+import { JourneySubnav } from "@/components/journey/detail/JourneySubnav";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { FaqSection } from "@/components/site/FaqSection";
+import { PageTrail } from "@/components/site/PageTrail";
 import { getJourney, getJourneySlugs } from "@/lib/journeys";
 import { breadcrumbJsonLd, faqJsonLd, journeyJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -60,18 +64,41 @@ export default async function JourneyPage({ params }: PageProps) {
       <JsonLd data={faqJsonLd(journey.faqs)} />
 
       <JourneyHero journey={journey} />
-      <JourneyAtAGlance journey={journey} />
-      <JourneyOverview journey={journey} />
-      <JourneyHighlights journey={journey} />
-      <JourneyWhy journey={journey} />
-      <JourneyRoute journey={journey} />
-      <JourneyItinerary journey={journey} />
-      <JourneyExperiences journey={journey} />
-      <JourneyStays journey={journey} />
-      <JourneyWaysToTailor journey={journey} />
-      <JourneyPriceAndGoodToKnow journey={journey} />
-      <FaqSection faqs={journey.faqs} />
-      <JourneyPlanCta journey={journey} />
+      {/* White below the hero (owner decision, 23 October 2026): borders, not colour bands, mark
+          the sections. */}
+      <div className="bg-white">
+        <PageTrail
+          crumbs={[{ label: "Journeys", href: "/journeys" }, { label: journey.title }]}
+          path={`/journeys/${journey.slug}`}
+          title={journey.title}
+        />
+        <Container className="grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-x-16">
+          <div className="min-w-0 pt-10">
+            <JourneyAbout journey={journey} />
+            {/* On small screens the price card follows the About card. */}
+            <div className="pt-5 lg:hidden">
+              <JourneySidebar journey={journey} />
+            </div>
+            <JourneyDetailsIntro journey={journey} />
+            <JourneySubnav sections={journeySections(journey)} />
+            <JourneyOverview journey={journey} />
+            <JourneyRoute journey={journey} />
+            <JourneyItinerary journey={journey} />
+            <JourneyExperiences journey={journey} />
+            <JourneyStays journey={journey} />
+            <JourneyWaysToTailor journey={journey} />
+            <JourneyGoodToKnow journey={journey} />
+            <JourneyQuestions journey={journey} />
+          </div>
+          {/* Starts level with the About card; pins below the navigation bar, level with the tabs. */}
+          <aside aria-label="Plan this journey" className="hidden pt-10 pb-12 lg:block">
+            <div className="sticky top-(--nav-bottom)">
+              <JourneySidebar journey={journey} />
+            </div>
+          </aside>
+        </Container>
+        <JourneyPlanCta journey={journey} />
+      </div>
     </>
   );
 }

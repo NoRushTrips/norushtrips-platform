@@ -9,6 +9,27 @@
 @custom-variant over-hero (html:not([data-nav-past-hero]) body:has([data-hero="full"]) &);
 /* The page has scrolled (HeaderScrollState). */
 @custom-variant scrolled (html[data-scrolled] &);
+/* A page's section tabs are pinned below the navigation bar (JourneySubnav). */
+@custom-variant subnav-stuck (html[data-subnav-stuck] &);
+
+:root {
+  /* Bottom edge of the floating navigation bar (Header.tsx): section tabs pin here. */
+  --nav-bottom: 4.75rem;
+  /* Height of the journey section tabs; anchors and the sidebar keep clear of both bars. */
+  --subnav-h: 3.75rem;
+}
+@media (width >= 64rem) {
+  :root {
+    --nav-bottom: 5.25rem;
+  }
+}
+
+/* In-page links (section tabs, "See the itinerary") glide rather than jump. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 
 /* Destination card journey count: rises gently into view as the card scrolls in. Scroll-driven,
    so it needs no JavaScript; browsers without support, and visitors who prefer reduced motion,
