@@ -33,3 +33,17 @@
     }
   }
 }
+
+/* Card photographs (owner decision, 23 October 2026): one gentle treatment for every card image so
+   photos of different brightness and contrast read as a set, without tinting them (brand system §08:
+   realistic, destination-led colour). Tune here; every card follows. */
+:root {
+  --card-photo-filter: contrast(0.94) saturate(0.92) brightness(0.99);
+  --card-shade-top: rgb(29 36 48 / 0.18);
+  --card-shade-bottom: rgb(29 36 48 / 0.26);
+  --card-edge: rgb(29 36 48 / 0.08);
+}
+
+@utility card-photo {
+  filter: var(--card-photo-filter);
+}

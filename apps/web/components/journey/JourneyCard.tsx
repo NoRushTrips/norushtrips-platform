@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Heading, Text, cn } from "@norush/ui";
+import { CardPhotoShade } from "../site/CardPhotoShade";
 import type { JourneyCardData } from "./types";
 
 export type JourneyCardProps = {
@@ -43,8 +44,9 @@ export function JourneyCard({
           sizes={imageSizes}
           unoptimized={heroImage.src.endsWith(".svg")}
           // A slow, slight zoom on hover or keyboard focus; none for reduced motion.
-          className="object-cover transition-transform duration-700 ease-out group-focus-within:scale-[1.04] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-focus-within:scale-100 motion-reduce:group-hover:scale-100"
+          className="card-photo object-cover transition-transform duration-700 ease-out group-focus-within:scale-[1.04] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-focus-within:scale-100 motion-reduce:group-hover:scale-100"
         />
+        <CardPhotoShade edge={false} />
         {/* A light frosted label: regular weight, normal case, no icon, so it sits quietly on the photograph. */}
         <span className="absolute top-4 left-4 rounded-full bg-white/75 px-3.5 py-1.5 text-small text-ink backdrop-blur-md">
           {journey.duration} days · {journey.paceLabel}

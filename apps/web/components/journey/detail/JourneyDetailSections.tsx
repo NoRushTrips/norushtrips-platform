@@ -14,6 +14,7 @@ import {
 import { formatDate, formatMoney, plural } from "@/lib/format";
 import { ClosingCta } from "../../site/ClosingCta";
 import { HeroTextCta, PlanThisJourneyCta } from "../../site/Cta";
+import { CardPhotoShade } from "../../site/CardPhotoShade";
 import { PageHero } from "../../site/PageHero";
 import type { JourneyDetail } from "../types";
 
@@ -24,14 +25,13 @@ const journeyNo = (n: number) => String(n).padStart(2, "0");
 /** 1 · Hero */
 export function JourneyHero({ journey }: Props) {
   return (
+    // Nothing above the headline (owner decision, 23 October 2026): no breadcrumb trail, label or
+    // days pill. Days and pace follow in At a Glance; breadcrumb JSON-LD stays for search.
     <PageHero
-      breadcrumbs={[{ label: "Journeys", href: "/journeys" }, { label: journey.title }]}
-      eyebrow={`Journey ${journeyNo(journey.journeyNumber)} · ${journey.geography.destination}`}
       title={journey.title}
       intro={journey.shortDescription}
       image={journey.heroImage}
       video={journey.heroVideo}
-      badge={`${journey.duration} Days · ${journey.paceLabel}`}
       actions={
         <>
           <PlanThisJourneyCta journeySlug={journey.slug} />
@@ -283,9 +283,10 @@ export function JourneyExperiences({ journey }: Props) {
                     fill
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     unoptimized={e.image.src.endsWith(".svg")}
-                    className="object-cover"
+                    className="card-photo object-cover"
                   />
                 )}
+                <CardPhotoShade />
               </AspectFrame>
               <h3 className="text-h3 font-light">{e.title}</h3>
               <Text muted>{e.description}</Text>

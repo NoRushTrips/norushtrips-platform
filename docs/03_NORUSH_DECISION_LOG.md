@@ -189,6 +189,15 @@ Amends ADR-007 and brand system §07. Eyebrows drop the short Terracotta rule an
 Plan Your Trip hover (owner decision, 22 October 2026)
 On hover or keyboard focus, the pause symbol in the Plan Your Trip button eases into a play symbol: pausing is how a NoRush journey starts. Reduced-motion visitors see an instant swap. Applies to every Plan Your Trip button through the shared PauseBadge.
 
+Next.js security patch (23 October 2026)
+Next.js and eslint-config-next moved from 16.4.0 to 16.4.2 (patch release), amending the ADR-002 baseline. 16.0.0–16.4.0 carry two critical remote-code-execution advisories (GHSA-2464-fhr4-w9xw, Image Optimization with SVG; GHSA-673q-mjm6-r5xr, `use cache`) and a high denial-of-service advisory (GHSA-p3m5-59mp-jv5r, Server Actions); Next.js refused production builds until upgraded. Remaining audit item: braces (high, build tooling only, no fixed release yet).
+
+Card photographs (owner decision, 23 October 2026)
+Every card image (journeys, destinations, Ways to Travel, experiences) gets one gentle treatment: a light grade (contrast 94%, saturation 92%, brightness 99%), a soft Ink fade at top and bottom so labels stay readable, and a faint inner edge where the image sits directly on the page. No colour tint, per brand system §08. Values live in apps/web/app/globals.css.
+
+Journey page hero (owner decision, 23 October 2026)
+Nothing above the headline: no breadcrumb trail, label or days pill. Breadcrumb structured data stays.
+
 Ways to Travel (Phase 9 note, 15 October 2026)
 Ways to Travel stays out of the database schema for now; the section may not be kept. The public site keeps its mock data for it. The tagging decision remains open.
 

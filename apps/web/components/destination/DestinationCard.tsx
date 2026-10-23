@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Text, cn } from "@norush/ui";
+import { CardPhotoShade } from "../site/CardPhotoShade";
 import type { DestinationCardData } from "./types";
 
 export type DestinationCardProps = {
@@ -28,8 +29,9 @@ export function DestinationCard({
           fill
           sizes={imageSizes}
           unoptimized={image.src.endsWith(".svg")}
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className="card-photo object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
+        <CardPhotoShade />
         {journeyCount !== undefined && (
           // Frosted label on the photo; fills with Terracotta Deep on hover or keyboard focus.
           <span className="count-reveal absolute top-4 left-4 rounded-full bg-white/85 px-3.5 py-1.5 text-small font-medium text-terracotta-deep backdrop-blur-md transition-colors duration-300 group-focus-within:bg-terracotta-deep group-focus-within:text-white group-hover:bg-terracotta-deep group-hover:text-white">

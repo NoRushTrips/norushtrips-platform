@@ -17,6 +17,7 @@ import type { HeroVideo, JourneyCardData, JourneyImage } from "../journey/types"
 import { ClosingCta } from "../site/ClosingCta";
 import { HeroTextCta, PrimaryCta, SecondaryCta } from "../site/Cta";
 import { NoRushWaySection } from "../site/NoRushWay";
+import { CardPhotoShade } from "../site/CardPhotoShade";
 import { PageHero } from "../site/PageHero";
 import type { WayToTravel } from "../ways-to-travel/types";
 import { hero } from "./home-content";
@@ -136,8 +137,9 @@ export function HomeWaysToTravel({ waysToTravel }: { waysToTravel: WayToTravel[]
                   fill
                   sizes="(min-width: 768px) 20vw, 100vw"
                   unoptimized={w.image.src.endsWith(".svg")}
-                  className="object-cover"
+                  className="card-photo object-cover"
                 />
+                <CardPhotoShade edge={false} />
               </div>
               <div className="flex flex-1 flex-col gap-3 p-6 md:p-8">
                 <Heading size="h3" as="h3">
