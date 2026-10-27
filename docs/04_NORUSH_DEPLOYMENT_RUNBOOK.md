@@ -107,6 +107,7 @@ Two projects from the same repository (ADR-005).
 | Root directory | `apps/web` | `apps/admin` |
 | Framework | Next.js | Next.js |
 | Node.js | 24.x | 24.x |
+| Function region | Mumbai `bom1` (apps/web/vercel.json) | Mumbai `bom1` (apps/admin/vercel.json) |
 | Install / build | defaults (pnpm workspace detected) | defaults |
 | Include files outside root directory | On | On |
 | Domain | `norushtrips.com` (+ `www` redirecting to it) | `admin.norushtrips.com` |
