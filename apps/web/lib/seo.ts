@@ -1,6 +1,7 @@
 // Search & AI discoverability helpers (Phase 9A, ADR-011): canonical URLs, page metadata and
 // schema.org JSON-LD built from structured content.
 import type { Metadata } from "next";
+import type { BusinessProfileRecord } from "@norush/database";
 import type { DestinationDetail } from "@/components/destination/types";
 import type { JourneyDetail, JourneyImage } from "@/components/journey/types";
 
@@ -55,16 +56,67 @@ type JsonLd = Record<string, unknown>;
 
 const ORG_ID = () => `${siteUrl()}/#organization`;
 
-export function organizationJsonLd(): JsonLd {
+/**
+ * The organisation, as a TravelAgency, from Business identity in the admin (owner request,
+ * 27 October 2026): contact, address, hours, profiles (sameAs) and registrations, so search
+ * engines and AI assistants can recognise and describe NoRush. Empty details are left out.
+ */
+export function organizationJsonLd(b: BusinessProfileRecord): JsonLd {
+  const sameAs = [...Object.values(b.social), b.googleBusinessUrl].filter(Boolean);
+  const street = [b.addressStreet, b.addressLocality].filter(Boolean).join(", ");
+  const hasAddress = Boolean(street || b.addressCity || b.addressPostalCode);
+  const day = (d: string) => `https://schema.org/${d.charAt(0).toUpperCase()}${d.slice(1)}`;
   return {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
     "@id": ORG_ID(),
-    name: SITE_NAME,
+    name: b.brandName,
+    legalName: b.legalName ?? undefined,
     slogan: SITE_TAGLINE,
-    description: SITE_DESCRIPTION,
+    description: b.aboutSummary ?? b.siteDescription ?? SITE_DESCRIPTION,
     url: siteUrl(),
     logo: absoluteUrl("/icon.svg"),
+    image: b.shareImage?.src,
+    telephone: b.phone ?? undefined,
+    email: b.email ?? undefined,
+    address: hasAddress
+      ? {
+          "@type": "PostalAddress",
+          streetAddress: street || undefined,
+          addressLocality: b.addressCity ?? undefined,
+          addressRegion: b.addressRegion ?? undefined,
+          postalCode: b.addressPostalCode ?? undefined,
+          addressCountry: b.addressCountry,
+        }
+      : undefined,
+    hasMap: b.googleMapsUrl ?? undefined,
+    openingHoursSpecification:
+      b.openingHours.length > 0
+        ? b.openingHours.map((h) => ({
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: day(h.day),
+            opens: h.opens,
+            closes: h.closes,
+          }))
+        : undefined,
+    areaServed: b.serviceArea ?? undefined,
+    foundingDate: b.foundedYear ? String(b.foundedYear) : undefined,
+    taxID: b.gstin ?? undefined,
+    identifier:
+      b.registrations.length > 0
+        ? b.registrations.map((r) => ({ "@type": "PropertyValue", name: r.name, value: r.number }))
+        : undefined,
+    contactPoint:
+      b.phone || b.email
+        ? {
+            "@type": "ContactPoint",
+            contactType: "customer service",
+            telephone: b.phone ?? undefined,
+            email: b.email ?? undefined,
+            areaServed: b.addressCountry,
+          }
+        : undefined,
+    sameAs: sameAs.length > 0 ? sameAs : undefined,
   };
 }
 

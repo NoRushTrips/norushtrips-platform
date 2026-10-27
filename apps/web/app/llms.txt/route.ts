@@ -1,4 +1,6 @@
 // llms.txt (Phase 9A): a plain-text summary of NoRush for AI tools (llmstxt.org convention).
+import type { BusinessProfileRecord } from "@norush/database";
+import { getBusiness } from "@/lib/business";
 import { getDestinationCards, getDestinationSlugs } from "@/lib/destinations";
 import { getJourneyCards, getJourneySlugs } from "@/lib/journeys";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, absoluteUrl } from "@/lib/seo";
@@ -6,7 +8,8 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, absoluteUrl } from "@/lib/se
 export const dynamic = "force-static";
 
 export async function GET() {
-  const [journeys, journeyPages, destinations, destinationPages] = await Promise.all([
+  const [business, journeys, journeyPages, destinations, destinationPages] = await Promise.all([
+    getBusiness(),
     getJourneyCards(),
     getJourneySlugs(),
     getDestinationCards(),
@@ -20,7 +23,8 @@ export async function GET() {
     "",
     `> ${SITE_TAGLINE} ${SITE_DESCRIPTION}`,
     "",
-    "NoRush recommends thoughtfully paced journeys: fewer stops, longer stays and more time to experience each place. Journeys can be shaped around how each traveller likes to travel.",
+    business.aboutSummary ??
+      "NoRush recommends thoughtfully paced journeys: fewer stops, longer stays and more time to experience each place. Journeys can be shaped around how each traveller likes to travel.",
     "",
     "## Journeys",
     "",
@@ -42,9 +46,35 @@ export async function GET() {
     `- [About NoRush](${absoluteUrl("/about")}): why NoRush plans journeys with fewer stops and longer stays.`,
     `- [Plan Your Trip](${absoluteUrl("/plan-your-trip")}): start an enquiry, with or without a recommended journey.`,
     "",
+    ...contactLines(business),
   ];
 
   return new Response(lines.join("\n"), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
+}
+
+/** Contact details from Business identity (owner request, 27 October 2026); empty ones left out. */
+function contactLines(b: BusinessProfileRecord): string[] {
+  const address = [
+    b.addressStreet,
+    b.addressLocality,
+    b.addressCity,
+    b.addressRegion,
+    b.addressPostalCode,
+  ]
+    .filter(Boolean)
+    .join(", ");
+  const profiles = Object.values(b.social).filter(Boolean);
+  const lines = [
+    b.legalName && `- Company: ${b.legalName}`,
+    b.email && `- Email: ${b.email}`,
+    b.phone && `- Phone: ${b.phone}`,
+    b.whatsapp && `- WhatsApp: ${b.whatsapp}`,
+    address && `- Office: ${address}`,
+    b.hoursNote && `- Hours: ${b.hoursNote}`,
+    b.serviceArea && `- Serving: ${b.serviceArea}`,
+    profiles.length > 0 && `- Profiles: ${profiles.join(", ")}`,
+  ].filter((l): l is string => Boolean(l));
+  return lines.length > 0 ? ["## Contact", "", ...lines, ""] : [];
 }

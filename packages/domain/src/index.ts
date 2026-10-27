@@ -114,3 +114,19 @@ export type {
   VisaInput,
   VisaRequirement,
 } from "./content/travel-info";
+export {
+  MAX_ABOUT_SUMMARY,
+  MAX_SITE_DESCRIPTION,
+  SOCIAL_NETWORKS,
+  WEEKDAYS,
+  validateBusinessProfile,
+  verificationCode,
+} from "./content/business-profile";
+export type {
+  BusinessProfileInput,
+  OpeningHoursInput,
+  RegistrationInput,
+  SocialNetwork,
+  ValidBusinessProfile,
+  Weekday,
+} from "./content/business-profile";

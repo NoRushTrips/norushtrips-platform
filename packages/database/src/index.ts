@@ -14,7 +14,11 @@ export {
   listPublishedDestinationCards,
   listPublishedDestinationSlugs,
 } from "./repositories/destinations";
-export type { DestinationCardRecord, DestinationDetailRecord, TravelInfoRecord } from "./repositories/destinations";
+export type {
+  DestinationCardRecord,
+  DestinationDetailRecord,
+  TravelInfoRecord,
+} from "./repositories/destinations";
 export { RepositoryError } from "./repositories/errors";
 export {
   createTourDraft,
@@ -105,3 +109,9 @@ export {
   updateHomeSettings,
 } from "./repositories/site-settings";
 export type { HomeHeroRecord } from "./repositories/site-settings";
+export {
+  EMPTY_BUSINESS_PROFILE,
+  getBusinessProfile,
+  saveBusinessProfile,
+} from "./repositories/business-profile";
+export type { BusinessProfileRecord } from "./repositories/business-profile";

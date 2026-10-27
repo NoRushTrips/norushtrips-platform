@@ -1,10 +1,12 @@
 import { AttributionCapture } from "@/components/enquiry/AttributionCapture";
+import { getBusiness } from "@/lib/business";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { WhatsAppFloat } from "./WhatsAppFloat";
 
 /** The public site shell: skip link, header, main content, footer and the floating WhatsApp button. */
-export function SiteShell({ children }: { children: React.ReactNode }) {
+export async function SiteShell({ children }: { children: React.ReactNode }) {
+  const business = await getBusiness();
   return (
     <>
       <a
@@ -17,8 +19,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <main id="main" className="flex-1">
         {children}
       </main>
-      <Footer />
-      <WhatsAppFloat />
+      <Footer business={business} />
+      <WhatsAppFloat number={business.whatsapp} />
       <AttributionCapture />
     </>
   );

@@ -13,12 +13,18 @@ export const STAFF_ROLES: readonly StaffRole[] = [
   "FINANCE",
 ];
 
-export type Permission = "content.edit" | "content.publish" | "departures.manage";
+export type Permission =
+  | "content.edit"
+  | "content.publish"
+  | "departures.manage"
+  /** Business identity: contact, social, local SEO (owner request, 27 October 2026). */
+  | "settings.manage";
 
 const GRANTS: Record<Permission, readonly StaffRole[]> = {
   "content.edit": ["ADMIN", "CONTENT"],
   "content.publish": ["ADMIN"],
   "departures.manage": ["ADMIN", "CONTENT", "OPERATIONS"],
+  "settings.manage": ["ADMIN"],
 };
 
 export function can(roles: readonly StaffRole[], permission: Permission): boolean {

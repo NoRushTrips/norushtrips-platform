@@ -215,6 +215,14 @@ Production starts with an empty database (migrations only, never the seed); real
 Account ownership: a business role mailbox (admin@norushtrips.com) owns GitHub, Supabase and Vercel; each staff member signs in to the admin with their own address.
 Risk accepted: until the enquiry notification email exists, enquiries are stored without anyone being told.
 
+ADR-021 — Business identity
+Status: Approved (owner decisions, 27 October 2026)
+Decision
+The business’s public identity is one record (business_profile) edited only by ADMIN in the admin’s “Business identity” page (permission settings.manage; enforced by RLS): contact (brand and legal name, phone, WhatsApp, general and privacy email, working hours), social profiles (Instagram, Facebook, YouTube, LinkedIn, X, Pinterest), local SEO (office address, Google Business Profile and Maps links, opening hours, service area, year founded, GSTIN, registrations) and SEO/AI defaults (site description, default share image, an “About NoRush” summary, Google and Bing verification codes).
+The website uses it for the footer (contact and profiles; legal name, GSTIN and registrations), every WhatsApp button (the Vercel setting is only a fallback), the TravelAgency structured data (address, hours, contact point, sameAs, identifiers), the default description and share image, site verification tags, the privacy contact and llms.txt.
+Notes
+Name, address and phone must match the Google Business Profile exactly (local SEO). Analytics and tracking pixels are deliberately excluded until a consent decision (DPDP Act); the enquiry notification email belongs to Phase 16.
+
 Phase order (owner decision, 21 October 2026)
 CRM is parked until the end. Because Quotes are created from a customer Trip (CRM) and Bookings from an accepted QuoteVersion, Phases 12–14 move together to the end.
 Next: Phase 17 (responsive, accessibility and performance QA), then Phase 18 (production deployment). The order of the remaining phases (15 suppliers and costing, 16 workflows and email, then 12–14) is decided after deployment.

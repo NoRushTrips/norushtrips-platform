@@ -5,6 +5,7 @@
 import Image from "next/image";
 import { AspectFrame, Eyebrow, PauseIcon, Text } from "@norush/ui";
 import { formatDate, formatMoney, plural } from "@/lib/format";
+import { getBusiness } from "@/lib/business";
 import { whatsAppLink } from "@/lib/contact";
 import { absoluteUrl } from "@/lib/seo";
 import { ClosingCta } from "../../site/ClosingCta";
@@ -472,10 +473,12 @@ export function JourneyAbout({ journey }: Props) {
 }
 
 /** Sidebar: price and actions, then the shared reassurances. */
-export function JourneySidebar({ journey }: Props) {
+export async function JourneySidebar({ journey }: Props) {
   const { indicativePrice } = journey;
+  const business = await getBusiness();
   const question = whatsAppLink(
     `Hi NoRush, I have a question about ${journey.title}: ${absoluteUrl(`/journeys/${journey.slug}`)}`,
+    business.whatsapp,
   );
   return (
     <div className="flex flex-col gap-5">

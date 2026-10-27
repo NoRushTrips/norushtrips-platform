@@ -12,7 +12,7 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
           <Logo />
           <Text size="meta">Admin</Text>
         </div>
-        <AdminNav />
+        <AdminNav roles={staff.roles} />
         <div className="mt-auto flex flex-col gap-3 border-t border-cloud pt-5">
           <div className="flex flex-col">
             <span className="text-body font-medium">{staff.fullName}</span>

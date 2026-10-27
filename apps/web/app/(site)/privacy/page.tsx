@@ -4,6 +4,7 @@
 import type { Metadata } from "next";
 import { Container, Heading, Section, Text } from "@norush/ui";
 import { PageIntro } from "@/components/site/PageIntro";
+import { getBusiness } from "@/lib/business";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
@@ -41,12 +42,14 @@ const sections = [
   {
     title: "Your choices",
     body: [
-      "You can ask to see the details we hold about you, correct them, or have them deleted, and you can withdraw your agreement at any time. Write to privacy@norushtrips.com and we will respond within 30 days.",
+      "You can ask to see the details we hold about you, correct them, or have them deleted, and you can withdraw your agreement at any time. Write to {privacyEmail} and we will respond within 30 days.",
     ],
   },
 ];
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  // The privacy contact comes from Business identity in the admin.
+  const privacyEmail = (await getBusiness()).privacyEmail ?? "privacy@norushtrips.com";
   return (
     <>
       <PageIntro
@@ -62,11 +65,13 @@ export default function PrivacyPage() {
                 <Heading size="h3" as="h2">
                   {section.title}
                 </Heading>
-                {section.body.map((paragraph) => (
-                  <Text key={paragraph} size="body-lg">
-                    {paragraph}
-                  </Text>
-                ))}
+                {section.body
+                  .map((paragraph) => paragraph.replace("{privacyEmail}", privacyEmail))
+                  .map((paragraph) => (
+                    <Text key={paragraph} size="body-lg">
+                      {paragraph}
+                    </Text>
+                  ))}
               </section>
             ))}
             <Text size="small" muted>
