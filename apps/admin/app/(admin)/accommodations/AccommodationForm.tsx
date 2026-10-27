@@ -5,18 +5,20 @@ import type { AdminAccommodationRecord, Option } from "@norush/database";
 import { Button } from "@norush/ui";
 import { FormSection, SelectField, TextAreaField, TextField } from "@/components/form/fields";
 import { useSubmitWithoutReset } from "@/components/form/useSubmitWithoutReset";
+import { MediaPicker } from "@/components/form/MediaPicker";
 import type { FormState } from "@/lib/forms";
+import type { MediaLibrary } from "@/lib/media-library";
 import { saveAccommodationAction } from "./actions";
 
 /** Creates a place to stay when `accommodation` is omitted, otherwise edits it. */
 export function AccommodationForm({
   accommodation,
   destinations,
-  media,
+  library,
 }: {
   accommodation?: AdminAccommodationRecord;
   destinations: Option[];
-  media: Option[];
+  library: MediaLibrary;
 }) {
   const [state, action, pending] = useActionState<FormState, FormData>(
     saveAccommodationAction.bind(null, accommodation?.id),
@@ -66,11 +68,11 @@ export function AccommodationForm({
             emptyLabel="— None —"
             defaultValue={accommodation?.destinationId ?? ""}
           />
-          <SelectField
+          <MediaPicker
             label="Image"
             name="mediaId"
-            options={media}
-            emptyLabel="— None —"
+            kind="image"
+            library={library}
             defaultValue={accommodation?.mediaId ?? ""}
           />
         </div>

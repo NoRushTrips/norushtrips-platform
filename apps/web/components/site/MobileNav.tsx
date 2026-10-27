@@ -74,7 +74,7 @@ export function MobileNav() {
         id="mobile-menu"
         aria-label="Main"
         hidden={!open}
-        className="fixed inset-x-0 top-[5.5rem] bottom-0 z-40 overflow-y-auto border-t border-cloud bg-mist"
+        className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-cloud bg-mist"
       >
         <div className="flex flex-col gap-8 px-5 py-8 md:px-8">
           <ul className="flex flex-col gap-1">

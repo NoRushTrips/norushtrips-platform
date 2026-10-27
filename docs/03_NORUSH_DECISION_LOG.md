@@ -136,6 +136,8 @@ Stored file names are generated (year/uuid.ext), never taken from the upload.
 Tours, destinations and the homepage may have a hero video, in the same layout (owner decision: the C4 image panel, not a full-width background). The homepage hero image and video are chosen in the admin's Homepage screen and stored in site_settings, a single-row table that is public to read and editable by ADMIN and CONTENT; like other content saves, a change goes live at once (ADR-015). The homepage copy stays in the website code, and the bundled image is used when no image is chosen.
 A hero video plays over the hero image, which stays as its poster, the largest paint and the fallback. The video is not loaded for visitors who prefer reduced motion or have data saving on, and has a pause button. Image slots accept only images and video slots only videos; a database trigger enforces this.
 A file that is still used by a tour, destination, experience or place to stay cannot be deleted from the admin.
+Folders (owner request, 26 October 2026): content editors organise the library into nested folders (media_folders). A file sits in at most one folder or at the top level; uploads go into the folder being viewed, and a file is moved from its detail page. Folder names are unique within their parent (ignoring case) and contain no slash. A folder can be renamed but not moved, and only an empty folder can be deleted (the database refuses otherwise). Folders are visible to staff only; the public site never reads them.
+Wherever an image or video is chosen (tours, destinations, experiences, places to stay, the homepage), a media picker replaces the dropdown: it shows the current choice and opens a dialog to browse folders with thumbnails, search all files by description, or clear the choice.
 The public site optimises Storage images with next/image (remote pattern limited to the media bucket path).
 Notes
 The browser's native file picker is visually hidden and replaced by a "Choose files" button, because its built-in "No file chosen" text confused editors. The hidden input stays focusable.
@@ -177,6 +179,41 @@ Vitest is introduced in packages/domain for the enquiry rules (ADR-003).
 Notes
 The privacy notice at /privacy is DRAFT and needs legal review (DPDP Act, 2023) before launch; change PRIVACY_NOTICE_VERSION with it.
 Lead stages beyond "new", assignment and the admin lead screens are Phase 12. Acknowledgement and internal notification emails are Phase 16.
+
+ADR-017 — Journey call to action
+Status: Approved (owner decisions, 26 October 2026)
+Decision
+The journey call to action is “Get a price for your dates” (replacing “Plan This Journey”) in the hero, the sticky price panel and the closing section. It is the pause button and opens the enquiry with the journey preselected (blueprint §11, route B), unchanged.
+The sticky panel has one action, a line on what happens next (“We’ll tailor it to you and reply within 1 working day.”) and, for questions, “Have a question? Talk to a specialist” on WhatsApp, with a first message naming the journey. The second button that opened a blank enquiry (“Not sure yet? Plan your trip”) is removed.
+Notes
+The WhatsApp number is set per environment (NEXT_PUBLIC_WHATSAPP_NUMBER in apps/web); without it the link is hidden.
+The reply promise (1 working day) is an owner commitment; change the copy if it changes.
+Fixed-departure tours may later show the next departure and “Reserve your place” instead.
+
+ADR-018 — Green for ticks
+Status: Approved (owner decision, 26 October 2026)
+Decision
+A second colour joins Terracotta for one job: ticks that mean “yes” (what a journey includes, why book with NoRush) are Green (#169C46, token green), and the WhatsApp button uses WhatsApp Green (#25D366, token whatsapp).
+Notes
+WhatsApp Green itself is too pale for small ticks (about 2:1 on White); Green is a deeper shade of it that meets the 3:1 contrast for icons on White and Mist. Green stays functional and is not used for decoration, headings or buttons.
+Crosses for what is not included are Red (#D93025, token red), on the same terms (owner decision, 26 October 2026).
+
+ADR-019 — Visa rules and Must know
+Status: Approved (owner decisions, 26 October 2026)
+Decision
+Visa rules and Must know are written once per destination (admin: destination → “Visa & must know”) and shown on the destination page and on each journey whose primary destination it is, only when the destination is published.
+Visa rules are for Indian passport holders, in structured fields: whether a visa is needed (visa, e-visa, on arrival, not required), how to apply, processing time, approximate cost, the official link (https only, enforced by the database) and the date last checked. The page shows the date when set, the official link and a note to confirm on the official site and, for other passports, to check their own rules.
+Must know replaces Good to know on journey pages: the journey’s own notes come first (“On this journey”), then the destination’s points grouped by topic (culture and etiquette, money and costs, food and drink, health and safety, getting around, phones and internet, also worth knowing), then the price note and review date.
+Notes
+Seed visa text is sample copy and has no “last checked” date; it must be verified against official sources before launch.
+
+ADR-020 — Soft launch
+Status: Approved (owner decision, 27 October 2026)
+Decision
+NoRush goes to production as a soft launch: both apps are deployed and work, but the website is kept out of search engines and AI crawlers until it is ready (robots.txt disallows everything and every page carries noindex). One build-time setting, SITE_INDEXING=on, opens it up; the admin is never indexed.
+Production starts with an empty database (migrations only, never the seed); real content, photos and prices are entered through the admin. The public-launch checklist and the deployment, migration and rollback procedures are in docs/04_NORUSH_DEPLOYMENT_RUNBOOK.md.
+Account ownership: a business role mailbox (admin@norushtrips.com) owns GitHub, Supabase and Vercel; each staff member signs in to the admin with their own address.
+Risk accepted: until the enquiry notification email exists, enquiries are stored without anyone being told.
 
 Phase order (owner decision, 21 October 2026)
 CRM is parked until the end. Because Quotes are created from a customer Trip (CRM) and Bookings from an accepted QuoteVersion, Phases 12–14 move together to the end.

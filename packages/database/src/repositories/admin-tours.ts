@@ -1,5 +1,5 @@
 // Tour repository for the admin (staff sessions; RLS lets content editors see and edit all tours).
-import type { MediaKind, PublishStatus, ValidTour } from "@norush/domain";
+import type { PublishStatus, ValidTour } from "@norush/domain";
 import type { NoRushClient } from "../client";
 import { toRepositoryError } from "./errors";
 
@@ -56,6 +56,7 @@ export type AdminTourRecord = {
   waysToTailor: string[];
   whoItsFor: string | null;
   whatsIncluded: string[];
+  whatsExcluded: string[];
   /** Exact decimal text, e.g. "345000.00". */
   priceAmount: string | null;
   priceCurrency: string | null;
@@ -89,6 +90,7 @@ export async function getTourForEdit(
       `id, publish_status, published_at, updated_at, title, slug, journey_number, duration_days,
       pace_label, best_season, short_description, pacing_summary, regions, summary,
       why_this_journey, pacing_points, highlights, ways_to_tailor, who_its_for, whats_included,
+      whats_excluded,
       indicative_price_amount::text, indicative_price_currency, indicative_price_basis,
       indicative_price_note, selling_modes, featured, hero_media_id, hero_video_id, seo_title, seo_description,
       last_reviewed_at, reviewed_by,
@@ -126,6 +128,7 @@ export async function getTourForEdit(
     ways_to_tailor: string[];
     who_its_for: string | null;
     whats_included: string[];
+    whats_excluded: string[];
     indicative_price_amount: string | null;
     indicative_price_currency: string | null;
     indicative_price_basis: string | null;
@@ -170,6 +173,7 @@ export async function getTourForEdit(
     waysToTailor: t.ways_to_tailor,
     whoItsFor: t.who_its_for,
     whatsIncluded: t.whats_included,
+    whatsExcluded: t.whats_excluded,
     priceAmount: t.indicative_price_amount,
     priceCurrency: t.indicative_price_currency,
     priceBasis: t.indicative_price_basis,
@@ -259,6 +263,7 @@ export async function saveTour(client: NoRushClient, id: string, tour: ValidTour
       ways_to_tailor: tour.waysToTailor,
       who_its_for: tour.whoItsFor ?? "",
       whats_included: tour.whatsIncluded,
+      whats_excluded: tour.whatsExcluded,
       // Sent as text so the database casts it straight to numeric (ADR-010).
       indicative_price_amount: tour.price?.amount ?? "",
       indicative_price_currency: tour.price?.currency ?? "",
@@ -314,21 +319,4 @@ export async function listDestinationOptions(client: NoRushClient): Promise<Opti
   const { data, error } = await client.from("destinations").select("id, name").order("name");
   if (error) throw fail("load destinations", error);
   return data.map((d) => ({ id: d.id, label: d.name }));
-}
-
-/** Images (the default) or videos from the library, newest first. */
-export async function listMediaOptions(
-  client: NoRushClient,
-  kind: MediaKind = "image",
-): Promise<Option[]> {
-  const { data, error } = await client
-    .from("media_assets")
-    .select("id, alt_text, storage_path, external_url")
-    .eq("kind", kind)
-    .order("created_at", { ascending: false });
-  if (error) throw fail("load media", error);
-  return data.map((m) => ({
-    id: m.id,
-    label: m.storage_path ? m.alt_text : `${m.alt_text} (bundled)`,
-  }));
 }

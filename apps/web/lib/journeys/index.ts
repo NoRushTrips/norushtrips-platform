@@ -2,6 +2,7 @@
 // them into the presentation models the pages use. Pages call only these functions.
 import {
   getPublishedTourBySlug,
+  getPublishedTravelInfo,
   listPublishedTourCards,
   type TourCardRecord,
   type TourDetailRecord,
@@ -63,6 +64,7 @@ function toDetail(record: TourDetailRecord): JourneyDetail {
     goodToKnow: record.notes.map((n) => ({ label: n.label, text: n.body })),
     whoItsFor: record.whoItsFor ?? undefined,
     whatsIncluded: record.whatsIncluded,
+    whatsExcluded: record.whatsExcluded,
     faqs: record.faqs,
     seo: {
       title: record.seoTitle ?? undefined,
@@ -74,7 +76,12 @@ function toDetail(record: TourDetailRecord): JourneyDetail {
 
 export async function getJourney(slug: string): Promise<JourneyDetail | undefined> {
   const record = await getPublishedTourBySlug(publicDb(), slug);
-  return record?.hasDetail ? toDetail(record) : undefined;
+  if (!record?.hasDetail) return undefined;
+  // Visa rules and must-know points come from the primary destination (when published).
+  const travel = record.destination
+    ? await getPublishedTravelInfo(publicDb(), record.destination.slug)
+    : undefined;
+  return { ...toDetail(record), travel };
 }
 
 /** Slugs of published journeys that have their own page. */

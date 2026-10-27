@@ -2,17 +2,24 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
+  DestinationAbout,
   DestinationHero,
+  DestinationIntro,
+  DestinationMustKnow,
   DestinationJourneys,
-  DestinationKeyQualities,
   DestinationOverview,
   DestinationPlaces,
   DestinationPlanCta,
-  DestinationPointOfView,
+  DestinationQuestions,
+  DestinationVisa,
+  DestinationSidebar,
   DestinationWhenToGo,
+  destinationSections,
 } from "@/components/destination/detail/DestinationSections";
+import { Reassurances } from "@/components/detail/Reassurances";
+import { DetailBody, DetailIntro } from "@/components/detail/DetailBody";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { FaqSection } from "@/components/site/FaqSection";
+import { PageTrail } from "@/components/site/PageTrail";
 import { getDestination, getDestinationSlugs, getRecommendedJourneys } from "@/lib/destinations";
 import { breadcrumbJsonLd, destinationJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -53,14 +60,36 @@ export default async function DestinationPage({ params }: PageProps) {
       <JsonLd data={faqJsonLd(destination.faqs)} />
 
       <DestinationHero destination={destination} />
-      <DestinationOverview destination={destination} />
-      <DestinationPointOfView destination={destination} />
-      <DestinationKeyQualities destination={destination} />
-      <DestinationWhenToGo destination={destination} />
-      <DestinationJourneys destination={destination} journeys={journeys} />
-      <DestinationPlaces destination={destination} />
-      <FaqSection faqs={destination.faqs} title={`${destination.name}: questions`} />
-      <DestinationPlanCta destination={destination} />
+      {/* White below the hero, as on journey pages: borders, not colour bands, mark sections. */}
+      <div className="bg-white">
+        <PageTrail
+          crumbs={[{ label: "Destinations", href: "/destinations" }, { label: destination.name }]}
+          path={`/destinations/${destination.slug}`}
+          title={destination.name}
+        />
+        <DetailBody
+          about={<DestinationAbout destination={destination} journeys={journeys} />}
+          lead={
+            <DetailIntro title="Destination Details">
+              <DestinationIntro destination={destination} />
+            </DetailIntro>
+          }
+          tabs={destinationSections(destination)}
+          tabsLabel="Destination sections"
+          sidebar={<DestinationSidebar destination={destination} journeys={journeys} />}
+          sidebarAfter={<Reassurances />}
+          sidebarLabel={`Plan a trip to ${destination.name}`}
+        >
+          <DestinationOverview destination={destination} />
+          <DestinationWhenToGo destination={destination} />
+          <DestinationJourneys destination={destination} journeys={journeys} />
+          <DestinationPlaces destination={destination} />
+          <DestinationVisa destination={destination} />
+          <DestinationMustKnow destination={destination} />
+          <DestinationQuestions destination={destination} />
+        </DetailBody>
+        <DestinationPlanCta destination={destination} />
+      </div>
     </>
   );
 }

@@ -71,7 +71,7 @@ export function HeroVideo({
       />
       {playing &&
         (controls === "page" ? (
-          <div className="pointer-events-none absolute inset-x-0 top-[6.5rem] z-10 lg:top-auto lg:bottom-0">
+          <div className="pointer-events-none absolute inset-x-0 top-20 z-10 lg:top-auto lg:bottom-0">
             <Container className="flex justify-end lg:pb-20">
               <PlaybackButton paused={paused} onClick={toggle} />
             </Container>

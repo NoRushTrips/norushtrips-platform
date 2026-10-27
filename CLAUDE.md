@@ -10,6 +10,7 @@ Guidance for coding agents working in the NoRush repository.
 - `docs/01_NORUSH_IMPLEMENTATION_PLAYBOOK.md` — phased execution plan and stop conditions
 - `docs/02_NORUSH_BRAND_SYSTEM.md` — brand, voice and visual identity
 - `docs/03_NORUSH_DECISION_LOG.md` — approved decisions made during implementation
+- `docs/04_NORUSH_DEPLOYMENT_RUNBOOK.md` — production setup, migrations, smoke test and rollback
 
 Do not duplicate the architecture here; update `/docs` when a decision is made.
 

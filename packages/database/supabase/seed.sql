@@ -656,6 +656,76 @@ from public.tours t,
   ) as f(slug, position, question, answer)
 where t.slug = f.slug;
 
+-- ── What's not included (added 26 October 2026). MOCK copy, matched to each price note. ──────
+update public.tours set whats_excluded = array[
+  'International flights', 'Visa fees, if needed', 'Travel insurance',
+  'Meals not mentioned in the itinerary', 'Personal expenses and tips'
+] where slug = 'japan-unhurried';
+update public.tours set whats_excluded = array[
+  'International flights', 'Vietnam e-visa fees', 'Travel insurance',
+  'Meals not mentioned in the itinerary', 'Personal expenses and tips'
+] where slug = 'vietnam-north-to-centre';
+update public.tours set whats_excluded = array[
+  'Flights to and from Leh', 'Travel insurance', 'Meals not mentioned in the itinerary',
+  'Personal expenses and tips'
+] where slug = 'ladakh-at-altitude';
+update public.tours set whats_excluded = array[
+  'Travel to Chandigarh and from Manali', 'Travel insurance',
+  'Meals not mentioned in the itinerary', 'Personal expenses and tips'
+] where slug = 'spiti-the-long-way-in';
+
+-- ── Visa rules and Must know (added 26 October 2026). SAMPLE copy for Indian passport holders:
+-- check every visa detail against the official source and set "Last checked" in the admin before
+-- publishing. visa_checked_at is left empty on purpose. ──────────────────────────────────────
+update public.destinations set
+  visa_requirement = 'e_visa',
+  visa_how_to_apply = 'Indian passport holders living in India can apply online for a Japan eVISA for a short tourist stay. You will need your passport, a recent photo, your itinerary and proof of funds.',
+  visa_processing_time = 'Usually about a week; apply at least a month before you travel',
+  visa_cost = 'A small fee, paid in rupees; see the official site for the current amount',
+  visa_official_url = 'https://www.mofa.go.jp/j_info/visit/visa/index.html'
+where slug = 'japan';
+update public.destinations set
+  visa_requirement = 'e_visa',
+  visa_how_to_apply = 'Apply online for a Vietnam e-visa before you travel and print the approval to show on arrival.',
+  visa_processing_time = 'Usually a few working days',
+  visa_cost = 'See the official site for the current fee',
+  visa_official_url = 'https://evisa.gov.vn/'
+where slug = 'vietnam';
+update public.destinations set
+  visa_requirement = 'not_required',
+  visa_how_to_apply = 'No visa is needed for Indian citizens. A permit is needed for the Nubra Valley, Pangong and some other areas; we arrange it for you before you travel.'
+where slug = 'ladakh';
+update public.destinations set
+  visa_requirement = 'not_required',
+  visa_how_to_apply = 'No visa or permit is needed for Indian citizens. Travellers on other passports need a permit for part of the Kinnaur route, which we arrange.'
+where slug = 'spiti';
+
+insert into public.destination_must_know (destination_id, position, topic, body)
+select d.id, m.position, m.topic::public.must_know_topic, m.body
+from public.destinations d,
+  (values
+    ('japan', 1, 'culture', 'Shoes come off indoors in homes, ryokan and some temples and restaurants.'),
+    ('japan', 2, 'culture', 'Tipping is not expected and can cause confusion; good service is part of the price.'),
+    ('japan', 3, 'money', 'A simple lunch costs around ¥1,000–1,500; dinner at a mid-range restaurant around ¥3,000–5,000.'),
+    ('japan', 4, 'money', 'Cards work widely in cities, but carry some cash for small shops, temples and the countryside.'),
+    ('japan', 5, 'food', 'Vegetarian food is limited outside the big cities; we can plan vegetarian-friendly places to eat.'),
+    ('japan', 6, 'getting_around', 'Trains are punctual and quiet: queue on the platform and keep phone calls for later.'),
+    ('japan', 7, 'connectivity', 'An eSIM or pocket Wi-Fi is the easiest way to stay connected.'),
+    ('vietnam', 1, 'culture', 'Cover shoulders and knees when visiting temples and pagodas.'),
+    ('vietnam', 2, 'money', 'A street-food meal costs around 30,000–60,000 dong; carry cash outside the cities.'),
+    ('vietnam', 3, 'food', 'Vegetarian dishes (look for “chay”) are easy to find in Hanoi and Hoi An.'),
+    ('vietnam', 4, 'health', 'Drink bottled or filtered water.'),
+    ('ladakh', 1, 'health', 'Rest for the first two days in Leh to acclimatise, and avoid alcohol at first.'),
+    ('ladakh', 2, 'culture', 'Walk clockwise around monasteries, stupas and prayer wheels.'),
+    ('ladakh', 3, 'money', 'Carry cash: there are few ATMs outside Leh.'),
+    ('ladakh', 4, 'connectivity', 'Prepaid SIMs from other states usually do not work in Ladakh; a postpaid connection does.'),
+    ('spiti', 1, 'health', 'Kaza is around 3,650 metres: take the first days slowly and drink plenty of water.'),
+    ('spiti', 2, 'money', 'ATMs are few and often empty; carry enough cash for the trip.'),
+    ('spiti', 3, 'culture', 'Ask before photographing people, monks or monastery interiors.'),
+    ('spiti', 4, 'connectivity', 'Mobile signal is patchy outside Kaza; expect to be offline on some days.')
+  ) as m(slug, position, topic, body)
+where d.slug = m.slug;
+
 -- ── Redirects (ADR-011): example of keeping old URLs working. ────────────────
 insert into public.redirects (from_path, to_path, status_code) values
   ('/journeys/japan', '/journeys/japan-unhurried', 308);

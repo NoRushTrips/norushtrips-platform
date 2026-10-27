@@ -8,21 +8,29 @@ import {
   STORED_IMAGE,
   validateMediaDetails,
   validateMediaFile,
+  validateMediaFolder,
   validateMediaUpload,
   type MediaFileInput,
   type MediaUploadInput,
 } from "@norush/domain";
 import {
   createIncomingUpload,
+  createMediaFolder,
   deleteMedia,
+  deleteMediaFolder,
   discardIncoming,
   getMediaForEdit,
   isIncomingPath,
+  listMediaFolders,
+  listMediaPickerItems,
   readIncoming,
+  renameMediaFolder,
   storeMedia,
   updateMediaDetails,
   type MediaFile,
+  type NoRushClient,
 } from "@norush/database";
+import type { MediaLibrary } from "./media-library";
 import { invalid, repositoryFailure, text, type FormState } from "./forms";
 import { requirePermission } from "./staff";
 import { staffDb } from "./supabase";
@@ -106,6 +114,7 @@ export async function saveMediaDetails(id: string, fd: FormData): Promise<FormSt
   const result = validateMediaDetails({
     altText: text(fd, "altText"),
     credit: text(fd, "credit"),
+    folderId: text(fd, "folderId"),
   });
   if (!result.ok) return invalid(result.errors);
   try {
@@ -126,6 +135,55 @@ export async function removeMedia(id: string): Promise<FormState> {
     return { message: "Choose another file where this one is used first." };
   try {
     await deleteMedia(db, id);
+  } catch (error) {
+    return repositoryFailure(error);
+  }
+  return { ok: true };
+}
+
+/** Folders and files for the media picker; previews resolved for the admin. */
+export async function getMediaLibrary(db: NoRushClient): Promise<MediaLibrary> {
+  const [folders, items] = await Promise.all([listMediaFolders(db), listMediaPickerItems(db)]);
+  return {
+    folders,
+    items: items.map((item) => ({ ...item, src: item.src && previewSrc(item.src) })),
+  };
+}
+
+// ── Folders ──────────────────────────────────────────────────────────────────
+
+export async function createFolder(fd: FormData): Promise<FormState & { id?: string }> {
+  await requirePermission("content.edit");
+  const result = validateMediaFolder({ name: text(fd, "name"), parentId: text(fd, "parentId") });
+  if (!result.ok) return invalid(result.errors);
+  try {
+    return {
+      ok: true,
+      message: "Folder created.",
+      id: await createMediaFolder(await staffDb(), result.value),
+    };
+  } catch (error) {
+    return repositoryFailure(error);
+  }
+}
+
+export async function renameFolder(id: string, fd: FormData): Promise<FormState> {
+  await requirePermission("content.edit");
+  const result = validateMediaFolder({ name: text(fd, "name"), parentId: "" });
+  if (!result.ok) return invalid(result.errors);
+  try {
+    await renameMediaFolder(await staffDb(), id, result.value.name);
+  } catch (error) {
+    return repositoryFailure(error);
+  }
+  return { ok: true, message: "Renamed." };
+}
+
+/** Deletes a folder only when it is empty (the database refuses otherwise). */
+export async function removeFolder(id: string): Promise<FormState> {
+  await requirePermission("content.edit");
+  try {
+    await deleteMediaFolder(await staffDb(), id);
   } catch (error) {
     return repositoryFailure(error);
   }

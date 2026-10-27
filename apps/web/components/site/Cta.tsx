@@ -16,13 +16,14 @@ export function PrimaryCta({ className, children = "Plan Your Trip", ...props }:
 }
 
 /**
- * Plan This Journey: the same enquiry flow with the journey preselected (blueprint §11, route B).
+ * "Get a price for your dates" (formerly Plan This Journey; owner decision, 26 October 2026): the
+ * same enquiry flow with the journey preselected (blueprint §11, route B).
  * The slug travels in the URL so Phase 11 can prefill the Trip Request; the Tour is never modified.
  */
 export function PlanThisJourneyCta({
   journeySlug,
   className,
-  children = "Plan This Journey",
+  children = "Get a price for your dates",
   ...props
 }: LinkProps & { journeySlug: string }) {
   return (

@@ -258,7 +258,7 @@ Stays
 Ways to make it yours
 Indicative price
 Good to know
-Plan This Journey CTA
+Journey CTA: “Get a price for your dates” (formerly “Plan This Journey”; see decision log)
 
 The public CTA should create or prefill a Trip Request rather than modify the master Tour.
 
@@ -268,7 +268,7 @@ Entry route A
 Site-wide Plan Your Trip → blank enquiry.
 
 Entry route B
-Plan This Journey → journey/tour is preselected and carried into the enquiry.
+Get a price for your dates (formerly Plan This Journey) → journey/tour is preselected and carried into the enquiry.
 
 Suggested three-step flow
 
@@ -529,7 +529,7 @@ Primary CTA
 Plan Your Trip — the pause button (‖)
 
 Journey CTA
-Plan This Journey →
+Get a price for your dates →
 
 21 — BRAND & PRODUCT PRINCIPLES THAT AFFECT CODE
 

@@ -13,6 +13,13 @@
   --color-ink: #1d2430;
   --color-terracotta: #c8664a;
   --color-terracotta-deep: #a9503a;
+  /* Green (owner decision, 26 October 2026): ticks for "yes, included / promised". A deeper shade
+     of WhatsApp green that stays visible on white (3.6:1) and Mist (3.2:1). */
+  --color-green: #169c46;
+  /* Red: crosses for "not included" only (4.8:1 on White, 4.2:1 on Mist). */
+  --color-red: #d93025;
+  /* WhatsApp's own green, only for the WhatsApp button. */
+  --color-whatsapp: #25d366;
 
   /* Type scale: Display 84 · H1 56 · H2 40 · H3 26 · Body L 19 · Body 16 · Small 13 · Eyebrow 13.
      The three largest sizes scale down on small screens and reach full size on desktop. */

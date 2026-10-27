@@ -1,5 +1,6 @@
 // Presentation data for the canonical Journey Card (blueprint §06–07; playbook Phase 4).
 // A view model, not the domain entity: it is shaped from a published Journey before rendering.
+import type { TravelInfo } from "../detail/TravelInfo";
 
 export type JourneyImage = {
   src: string;
@@ -108,10 +109,14 @@ export type JourneyDetail = JourneyCardData & {
   /** Omitted until a price is set. */
   indicativePrice?: IndicativePrice;
   goodToKnow: GoodToKnowItem[];
+  /** Visa rules and must-know points of the journey's primary destination, when published. */
+  travel?: TravelInfo;
   // ── Search & AI discoverability (ADR-011) ──
   /** Who this journey suits, in one sentence. */
   whoItsFor?: string;
   whatsIncluded: string[];
+  /** What the price leaves out, e.g. international flights. */
+  whatsExcluded: string[];
   faqs: Faq[];
   seo: SeoFields;
   /** ISO date the content was last reviewed. */

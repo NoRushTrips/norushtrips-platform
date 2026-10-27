@@ -128,6 +128,44 @@ export type Database = {
           },
         ];
       };
+      destination_must_know: {
+        Row: {
+          body: string;
+          created_at: string;
+          destination_id: string;
+          id: string;
+          position: number;
+          topic: Database["public"]["Enums"]["must_know_topic"];
+          updated_at: string;
+        };
+        Insert: {
+          body: string;
+          created_at?: string;
+          destination_id: string;
+          id?: string;
+          position?: number;
+          topic: Database["public"]["Enums"]["must_know_topic"];
+          updated_at?: string;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          destination_id?: string;
+          id?: string;
+          position?: number;
+          topic?: Database["public"]["Enums"]["must_know_topic"];
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "destination_must_know_destination_id_fkey";
+            columns: ["destination_id"];
+            isOneToOne: false;
+            referencedRelation: "destinations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       destination_places: {
         Row: {
           created_at: string;
@@ -273,6 +311,12 @@ export type Database = {
           slug: string;
           summary: string;
           updated_at: string;
+          visa_checked_at: string | null;
+          visa_cost: string | null;
+          visa_how_to_apply: string | null;
+          visa_official_url: string | null;
+          visa_processing_time: string | null;
+          visa_requirement: Database["public"]["Enums"]["visa_requirement"] | null;
           when_to_go_summary: string | null;
         };
         Insert: {
@@ -296,6 +340,12 @@ export type Database = {
           slug: string;
           summary: string;
           updated_at?: string;
+          visa_checked_at?: string | null;
+          visa_cost?: string | null;
+          visa_how_to_apply?: string | null;
+          visa_official_url?: string | null;
+          visa_processing_time?: string | null;
+          visa_requirement?: Database["public"]["Enums"]["visa_requirement"] | null;
           when_to_go_summary?: string | null;
         };
         Update: {
@@ -319,6 +369,12 @@ export type Database = {
           slug?: string;
           summary?: string;
           updated_at?: string;
+          visa_checked_at?: string | null;
+          visa_cost?: string | null;
+          visa_how_to_apply?: string | null;
+          visa_official_url?: string | null;
+          visa_processing_time?: string | null;
+          visa_requirement?: Database["public"]["Enums"]["visa_requirement"] | null;
           when_to_go_summary?: string | null;
         };
         Relationships: [
@@ -569,6 +625,7 @@ export type Database = {
           created_at: string;
           credit: string | null;
           external_url: string | null;
+          folder_id: string | null;
           height: number | null;
           id: string;
           kind: Database["public"]["Enums"]["media_kind"];
@@ -581,6 +638,7 @@ export type Database = {
           created_at?: string;
           credit?: string | null;
           external_url?: string | null;
+          folder_id?: string | null;
           height?: number | null;
           id?: string;
           kind?: Database["public"]["Enums"]["media_kind"];
@@ -593,6 +651,7 @@ export type Database = {
           created_at?: string;
           credit?: string | null;
           external_url?: string | null;
+          folder_id?: string | null;
           height?: number | null;
           id?: string;
           kind?: Database["public"]["Enums"]["media_kind"];
@@ -600,7 +659,47 @@ export type Database = {
           updated_at?: string;
           width?: number | null;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "media_assets_folder_id_fkey";
+            columns: ["folder_id"];
+            isOneToOne: false;
+            referencedRelation: "media_folders";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      media_folders: {
+        Row: {
+          created_at: string;
+          id: string;
+          name: string;
+          parent_id: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          name: string;
+          parent_id?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          name?: string;
+          parent_id?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "media_folders_parent_id_fkey";
+            columns: ["parent_id"];
+            isOneToOne: false;
+            referencedRelation: "media_folders";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       redirects: {
         Row: {
@@ -947,6 +1046,7 @@ export type Database = {
           title: string;
           updated_at: string;
           ways_to_tailor: string[];
+          whats_excluded: string[];
           whats_included: string[];
           who_its_for: string | null;
           why_this_journey: string | null;
@@ -983,6 +1083,7 @@ export type Database = {
           title: string;
           updated_at?: string;
           ways_to_tailor?: string[];
+          whats_excluded?: string[];
           whats_included?: string[];
           who_its_for?: string | null;
           why_this_journey?: string | null;
@@ -1019,6 +1120,7 @@ export type Database = {
           title?: string;
           updated_at?: string;
           ways_to_tailor?: string[];
+          whats_excluded?: string[];
           whats_included?: string[];
           who_its_for?: string | null;
           why_this_journey?: string | null;
@@ -1143,6 +1245,7 @@ export type Database = {
           p_destination: Json;
           p_faqs?: Json;
           p_id: string;
+          p_must_know?: Json;
           p_places?: Json;
           p_qualities?: Json;
           p_seasons?: Json;
@@ -1170,9 +1273,12 @@ export type Database = {
       lead_source: "website" | "email" | "whatsapp" | "phone" | "referral" | "manual";
       lead_status: "new";
       media_kind: "image" | "video";
+      must_know_topic:
+        "culture" | "money" | "food" | "health" | "getting_around" | "connectivity" | "other";
       publish_status: "draft" | "review" | "published" | "archived";
       selling_mode: "FIT" | "FIXED_DEPARTURE";
       staff_role: "ADMIN" | "CONTENT" | "SALES" | "TRIP_DESIGNER" | "OPERATIONS" | "FINANCE";
+      visa_requirement: "visa" | "e_visa" | "on_arrival" | "not_required";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -1288,9 +1394,19 @@ export const Constants = {
       lead_source: ["website", "email", "whatsapp", "phone", "referral", "manual"],
       lead_status: ["new"],
       media_kind: ["image", "video"],
+      must_know_topic: [
+        "culture",
+        "money",
+        "food",
+        "health",
+        "getting_around",
+        "connectivity",
+        "other",
+      ],
       publish_status: ["draft", "review", "published", "archived"],
       selling_mode: ["FIT", "FIXED_DEPARTURE"],
       staff_role: ["ADMIN", "CONTENT", "SALES", "TRIP_DESIGNER", "OPERATIONS", "FINANCE"],
+      visa_requirement: ["visa", "e_visa", "on_arrival", "not_required"],
     },
   },
 } as const;

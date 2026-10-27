@@ -12,6 +12,14 @@ import {
   type FieldErrors,
   type Result,
 } from "./validation";
+import {
+  validateMustKnow,
+  validateVisa,
+  type MustKnowInput,
+  type ValidMustKnow,
+  type ValidVisa,
+  type VisaInput,
+} from "./travel-info";
 
 export type QualityInput = { title: string; body: string };
 /** `recommended` is "true" when ticked. */
@@ -40,6 +48,9 @@ export type DestinationInput = {
   seasons: SeasonInput[];
   places: PlaceInput[];
   faqs: FaqInput[];
+  /** Visa rules for Indian passport holders. */
+  visa: VisaInput;
+  mustKnow: MustKnowInput[];
 };
 
 export type ValidDestination = {
@@ -64,9 +75,14 @@ export type ValidDestination = {
   seasons: { name: string; months: string; note: string; recommended: boolean }[];
   places: { name: string; suggestedStay: string; description: string }[];
   faqs: { question: string; answer: string }[];
+  visa: ValidVisa;
+  mustKnow: ValidMustKnow[];
 };
 
-export function validateDestination(input: DestinationInput): Result<ValidDestination> {
+export function validateDestination(
+  input: DestinationInput,
+  today: Date = new Date(),
+): Result<ValidDestination> {
   const errors: FieldErrors = {};
   const req = (field: string, value: string, label: string, max?: number) => {
     const v = value.trim();
@@ -122,6 +138,8 @@ export function validateDestination(input: DestinationInput): Result<ValidDestin
 
   const faqs = validateFaqs(input.faqs, errors);
   const lastReviewedAt = validateReviewDate(input.lastReviewedAt, errors);
+  const visa = validateVisa(input.visa, errors, today);
+  const mustKnow = validateMustKnow(input.mustKnow, errors);
 
   if (Object.keys(errors).length > 0) return { ok: false, errors };
 
@@ -148,6 +166,8 @@ export function validateDestination(input: DestinationInput): Result<ValidDestin
       seasons,
       places,
       faqs,
+      visa,
+      mustKnow,
     },
   };
 }

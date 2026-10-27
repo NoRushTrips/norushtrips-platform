@@ -48,6 +48,7 @@ export type TourInput = {
   waysToTailor: string;
   whoItsFor: string;
   whatsIncluded: string;
+  whatsExcluded: string;
   priceAmount: string;
   priceCurrency: string;
   priceBasis: string;
@@ -86,6 +87,7 @@ export type ValidTour = {
   waysToTailor: string[];
   whoItsFor: string | null;
   whatsIncluded: string[];
+  whatsExcluded: string[];
   /** Exact decimal string, never a float (ADR-010). */
   price: { amount: string; currency: string; basis: string | null; note: string | null } | null;
   sellingModes: SellingMode[];
@@ -247,6 +249,7 @@ export function validateTour(input: TourInput): Result<ValidTour> {
       waysToTailor: lines(input.waysToTailor),
       whoItsFor: optional(input.whoItsFor),
       whatsIncluded: lines(input.whatsIncluded),
+      whatsExcluded: lines(input.whatsExcluded),
       price,
       sellingModes,
       featured: input.featured,

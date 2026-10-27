@@ -1,0 +1,137 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { cn } from "@norush/ui";
+
+/**
+ * Section tabs for a journey or destination page (owner decisions, 23–24 October 2026). The bar scrolls up with the
+ * page and pins directly below the navigation bar, which stays in place. While pinned it sets
+ * data-subnav-stuck on <html> (for its shadow). While pinned on large screens it also widens across
+ * the sidebar's column to the full page width (owner decision, 26 October 2026); the sidebar pins
+ * just below it. The tab for the section in view is marked current.
+ *
+ * With `revealAfter`, the bar takes no space in the page and stays hidden until that share of a
+ * section has scrolled past the navigation bar (journeys: 65% of Highlights, owner decision,
+ * 26 October 2026); then it slides in, already pinned. While hidden it cannot be focused.
+ */
+export function SectionTabs({
+  sections,
+  label,
+  revealAfter,
+}: {
+  sections: { id: string; label: string }[];
+  /** Accessible name for the tab bar, e.g. "Journey sections". */
+  label: string;
+  /** Show the bar only once this share (0–1) of the section has scrolled past. */
+  revealAfter?: { sectionId: string; share: number };
+}) {
+  const nav = useRef<HTMLElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const [active, setActive] = useState(sections[0]?.id);
+  // Without revealAfter the bar is always shown; with it, hidden until the reader is far enough.
+  const [revealed, setRevealed] = useState(!revealAfter);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    // Browsers deliver scroll events once per frame, and this reads only a few positions, so it
+    // runs directly on scroll.
+    const update = () => {
+      const bar = nav.current?.getBoundingClientRect();
+      if (!bar) return;
+      // The sticky element: the bar itself, or its zero-height holder when it is revealed later.
+      const sticky = revealAfter ? nav.current!.parentElement! : nav.current!;
+      const pinAt = parseFloat(getComputedStyle(sticky).top) || 0;
+      const holder = sticky.getBoundingClientRect();
+      const pinned = holder.top <= pinAt + 0.5 && (revealAfter ? true : holder.bottom > pinAt);
+
+      let shown = true;
+      if (revealAfter) {
+        const target = document.getElementById(revealAfter.sectionId)?.getBoundingClientRect();
+        shown = target ? target.top + target.height * revealAfter.share <= pinAt : pinned;
+        setRevealed(shown);
+      }
+      root.toggleAttribute("data-subnav-stuck", pinned && shown);
+
+      // The current section is the last one whose top has passed just below the bar.
+      let current = sections[0]?.id;
+      for (const s of sections) {
+        const el = document.getElementById(s.id);
+        if (el && el.getBoundingClientRect().top <= bar.bottom + 32) current = s.id;
+      }
+      setActive(current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      root.removeAttribute("data-subnav-stuck");
+    };
+  }, [sections, revealAfter]);
+
+  // On narrow screens the tabs scroll sideways: keep the current one in view.
+  useEffect(() => {
+    const ul = list.current;
+    const link = ul?.querySelector<HTMLElement>(`[data-section="${active}"]`);
+    if (ul && link && ul.scrollWidth > ul.clientWidth) {
+      ul.scrollTo({ left: link.offsetLeft - 16, behavior: "smooth" });
+    }
+  }, [active]);
+
+  const tabs = (
+    <ul
+      ref={list}
+      className="flex h-(--subnav-h) items-stretch gap-1 overflow-x-auto px-3 [scrollbar-width:none] md:px-6 lg:px-2"
+    >
+      {sections.map((s) => {
+        const current = s.id === active;
+        return (
+          <li key={s.id} className="flex shrink-0">
+            <a
+              href={`#${s.id}`}
+              data-section={s.id}
+              aria-current={current ? "location" : undefined}
+              className={cn(
+                "flex items-center border-b-2 px-3 text-body whitespace-nowrap transition-colors",
+                current
+                  ? "border-terracotta font-medium text-ink"
+                  : "border-transparent text-dusk hover:text-ink",
+              )}
+            >
+              {s.label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  if (!revealAfter)
+    return (
+      <nav
+        ref={nav}
+        aria-label={label}
+        className="sticky top-(--nav-bottom) z-30 -mx-5 border-b border-cloud bg-white/95 backdrop-blur-md transition-shadow md:-mx-8 lg:mx-0 subnav-stuck:shadow-[0_10px_20px_-14px_rgb(29_36_48/0.35)] lg:subnav-stuck:-mr-[27rem] xl:subnav-stuck:-mr-[28rem]"
+      >
+        {tabs}
+      </nav>
+    );
+
+  // Revealed later: a zero-height pinned holder, so the hidden bar leaves no gap in the page.
+  return (
+    <div className="sticky top-(--nav-bottom) z-30 h-0">
+      <nav
+        ref={nav}
+        aria-label={label}
+        inert={!revealed}
+        className={cn(
+          "absolute inset-x-0 top-0 transition-[opacity,translate,box-shadow] duration-300 motion-reduce:transition-none -mx-5 border-b border-cloud bg-white/95 backdrop-blur-md transition-shadow md:-mx-8 lg:mx-0 subnav-stuck:shadow-[0_10px_20px_-14px_rgb(29_36_48/0.35)] lg:subnav-stuck:-mr-[27rem] xl:subnav-stuck:-mr-[28rem]",
+          revealed ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0",
+        )}
+      >
+        {tabs}
+      </nav>
+    </div>
+  );
+}

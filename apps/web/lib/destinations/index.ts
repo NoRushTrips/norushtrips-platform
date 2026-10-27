@@ -1,6 +1,7 @@
 // Destination data for the public site: reads published destinations from the database (Phase 9).
 import {
   getPublishedDestinationBySlug,
+  getPublishedTravelInfo,
   listPublishedDestinationCards,
   listPublishedDestinationSlugs,
 } from "@norush/database";
@@ -12,9 +13,13 @@ import { getJourneyCards } from "@/lib/journeys";
 const FALLBACK_IMAGE: JourneyImage = { src: "/mock/journeys/lake.svg", alt: "" };
 
 export async function getDestination(slug: string): Promise<DestinationDetail | undefined> {
-  const record = await getPublishedDestinationBySlug(publicDb(), slug);
+  const [record, travel] = await Promise.all([
+    getPublishedDestinationBySlug(publicDb(), slug),
+    getPublishedTravelInfo(publicDb(), slug),
+  ]);
   if (!record) return undefined;
   return {
+    travel,
     name: record.name,
     slug: record.slug,
     summary: record.summary,

@@ -3,10 +3,15 @@
 // editors (ADR-013). Browsers upload straight to Storage under incoming/ with a signed URL (a
 // file never passes through the admin's server functions, which cap request size); the admin then
 // stores the final file and records it.
-import type { MediaKind, ValidMediaDetails, ValidMediaUpload } from "@norush/domain";
+import type {
+  MediaKind,
+  ValidMediaDetails,
+  ValidMediaFolder,
+  ValidMediaUpload,
+} from "@norush/domain";
 import type { NoRushClient } from "../client";
 import { MEDIA_BUCKET, toImage } from "../media";
-import { toRepositoryError } from "./errors";
+import { RepositoryError, toRepositoryError } from "./errors";
 
 // Web Crypto is available in every runtime we deploy to (Node 20+, edge); typed here because this
 // package compiles against plain ES2022 without DOM or Node types.
@@ -28,11 +33,13 @@ export type AdminMediaItem = {
   height: number | null;
   /** True for files in Storage; false for bundled or external images. */
   uploaded: boolean;
+  /** Folder in the library; null = top level. */
+  folderId: string | null;
   createdAt: string;
   uses: MediaUse[];
 };
 
-const SELECT = `id, kind, storage_path, external_url, alt_text, credit, width, height, created_at,
+const SELECT = `id, kind, folder_id, storage_path, external_url, alt_text, credit, width, height, created_at,
   tour_hero:tours!tours_hero_media_id_fkey(id, title),
   tour_hero_video:tours!tours_hero_video_id_fkey(id, title),
   tour_share:tours!tours_share_media_id_fkey(id, title),
@@ -47,6 +54,7 @@ const SELECT = `id, kind, storage_path, external_url, alt_text, credit, width, h
 type Row = {
   id: string;
   kind: MediaKind;
+  folder_id: string | null;
   storage_path: string | null;
   external_url: string | null;
   alt_text: string;
@@ -120,6 +128,7 @@ function toItem(client: NoRushClient, row: Row): AdminMediaItem {
     width: row.width,
     height: row.height,
     uploaded: row.storage_path !== null,
+    folderId: row.folder_id,
     createdAt: row.created_at,
     uses,
   };
@@ -210,6 +219,7 @@ export async function storeMedia(
     .from("media_assets")
     .insert({
       kind: media.kind,
+      folder_id: media.folderId,
       storage_path: path,
       alt_text: media.altText,
       credit: media.credit,
@@ -232,7 +242,7 @@ export async function updateMediaDetails(
 ): Promise<void> {
   const { error } = await client
     .from("media_assets")
-    .update({ alt_text: details.altText, credit: details.credit })
+    .update({ alt_text: details.altText, credit: details.credit, folder_id: details.folderId })
     .eq("id", id);
   if (error) throw fail("save the details", error);
 }
@@ -250,4 +260,83 @@ export async function deleteMedia(client: NoRushClient, id: string): Promise<voi
     const removed = await client.storage.from(MEDIA_BUCKET).remove([data.storage_path]);
     if (removed.error) throw fail("delete the stored file", { message: removed.error.message });
   }
+}
+
+// ── Folders ──────────────────────────────────────────────────────────────────
+
+export type MediaFolder = { id: string; name: string; parentId: string | null };
+
+const folderFail = (action: string, error: Parameters<typeof toRepositoryError>[1]) => {
+  if (error.code === "23505")
+    return new RepositoryError("There is already a folder with this name here.", "name");
+  if (error.code === "23503")
+    return new RepositoryError("Move or delete what is inside this folder first.");
+  return toRepositoryError(action, error, "folder");
+};
+
+/** Every folder, by name; the tree is built from parentId. */
+export async function listMediaFolders(client: NoRushClient): Promise<MediaFolder[]> {
+  const { data, error } = await client
+    .from("media_folders")
+    .select("id, name, parent_id")
+    .order("name");
+  if (error) throw folderFail("load folders", error);
+  return data.map((f) => ({ id: f.id, name: f.name, parentId: f.parent_id }));
+}
+
+export async function createMediaFolder(
+  client: NoRushClient,
+  folder: ValidMediaFolder,
+): Promise<string> {
+  const { data, error } = await client
+    .from("media_folders")
+    .insert({ name: folder.name, parent_id: folder.parentId })
+    .select("id")
+    .single();
+  if (error) throw folderFail("create the folder", error);
+  return data.id;
+}
+
+export async function renameMediaFolder(
+  client: NoRushClient,
+  id: string,
+  name: string,
+): Promise<void> {
+  const { error } = await client.from("media_folders").update({ name }).eq("id", id);
+  if (error) throw folderFail("rename the folder", error);
+}
+
+/** Deletes an empty folder; the database refuses one that still holds files or folders. */
+export async function deleteMediaFolder(client: NoRushClient, id: string): Promise<void> {
+  const { error } = await client.from("media_folders").delete().eq("id", id);
+  if (error) throw folderFail("delete the folder", error);
+}
+
+// ── Picker ───────────────────────────────────────────────────────────────────
+
+/** A file as the media picker shows it. */
+export type MediaPickerItem = {
+  id: string;
+  kind: MediaKind;
+  src: string | null;
+  alt: string;
+  folderId: string | null;
+  uploaded: boolean;
+};
+
+/** Every image and video, newest first, for choosing on a tour, destination or other page. */
+export async function listMediaPickerItems(client: NoRushClient): Promise<MediaPickerItem[]> {
+  const { data, error } = await client
+    .from("media_assets")
+    .select("id, kind, folder_id, storage_path, external_url, alt_text")
+    .order("created_at", { ascending: false });
+  if (error) throw fail("load media", error);
+  return data.map((m) => ({
+    id: m.id,
+    kind: m.kind,
+    src: toImage(client, m)?.src ?? null,
+    alt: m.alt_text,
+    folderId: m.folder_id,
+    uploaded: m.storage_path !== null,
+  }));
 }

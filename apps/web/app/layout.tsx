@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
-import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/seo";
+import { SITE_DESCRIPTION, SITE_NAME, indexingEnabled, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 // Brand typeface (ADR-007): Light headlines, Regular body/UI, Medium buttons and labels.
@@ -13,6 +13,8 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
+  // Soft launch: no indexing until SITE_INDEXING is on (lib/seo.ts).
+  robots: indexingEnabled() ? undefined : { index: false, follow: false },
   title: { default: "NoRush · Time well travelled.", template: "%s · NoRush" },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,

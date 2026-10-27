@@ -31,6 +31,7 @@ export function tourInputFromForm(fd: FormData): TourInput {
     waysToTailor: text(fd, "waysToTailor"),
     whoItsFor: text(fd, "whoItsFor"),
     whatsIncluded: text(fd, "whatsIncluded"),
+    whatsExcluded: text(fd, "whatsExcluded"),
     priceAmount: text(fd, "priceAmount"),
     priceCurrency: text(fd, "priceCurrency"),
     priceBasis: text(fd, "priceBasis"),

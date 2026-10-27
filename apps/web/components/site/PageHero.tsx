@@ -120,7 +120,7 @@ function FullHero({
   return (
     <section
       data-hero="full"
-      className="relative isolate -mt-[5.5rem] flex min-h-[max(34rem,90svh)] items-end overflow-hidden bg-ink text-white lg:-mt-24 lg:min-h-[max(38rem,90svh)]"
+      className="relative isolate -mt-16 flex min-h-[max(34rem,90svh)] items-end overflow-hidden bg-ink text-white lg:-mt-[4.5rem] lg:min-h-[max(38rem,90svh)]"
     >
       <div className="absolute inset-0 -z-10">
         <HeroMedia image={image} video={video} sizes="100vw" controls="page" />
@@ -192,7 +192,7 @@ function SplitHero({
           <div className="mt-2 flex flex-wrap items-center gap-4">{actions}</div>
         </div>
         {/* It comes first on small screens; on large screens it takes the larger share. */}
-        <div className="relative order-first aspect-[4/3] overflow-hidden rounded-card bg-cloud lg:order-none lg:aspect-auto lg:h-[calc(100svh-6rem)] lg:min-h-[32rem]">
+        <div className="relative order-first aspect-[4/3] overflow-hidden rounded-card bg-cloud lg:order-none lg:aspect-auto lg:h-[calc(100svh-4.5rem)] lg:min-h-[32rem]">
           <HeroMedia
             image={image}
             video={video}

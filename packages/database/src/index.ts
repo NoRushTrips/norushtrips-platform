@@ -10,16 +10,16 @@ export { getPublishedTourBySlug, listPublishedTourCards } from "./repositories/t
 export type { TourCardRecord, TourDetailRecord } from "./repositories/tours";
 export {
   getPublishedDestinationBySlug,
+  getPublishedTravelInfo,
   listPublishedDestinationCards,
   listPublishedDestinationSlugs,
 } from "./repositories/destinations";
-export type { DestinationCardRecord, DestinationDetailRecord } from "./repositories/destinations";
+export type { DestinationCardRecord, DestinationDetailRecord, TravelInfoRecord } from "./repositories/destinations";
 export { RepositoryError } from "./repositories/errors";
 export {
   createTourDraft,
   getTourForEdit,
   listDestinationOptions,
-  listMediaOptions,
   listToursForAdmin,
   nextJourneyNumber,
   saveTour,
@@ -66,16 +66,27 @@ export type {
 } from "./repositories/admin-library";
 export {
   createIncomingUpload,
+  createMediaFolder,
   deleteMedia,
+  deleteMediaFolder,
   discardIncoming,
   getMediaForEdit,
   isIncomingPath,
+  listMediaFolders,
   listMediaForAdmin,
+  listMediaPickerItems,
   readIncoming,
+  renameMediaFolder,
   storeMedia,
   updateMediaDetails,
 } from "./repositories/admin-media";
-export type { AdminMediaItem, MediaFile, MediaUse } from "./repositories/admin-media";
+export type {
+  AdminMediaItem,
+  MediaFile,
+  MediaFolder,
+  MediaPickerItem,
+  MediaUse,
+} from "./repositories/admin-media";
 export {
   createDeparture,
   deleteDeparture,

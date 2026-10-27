@@ -4,12 +4,19 @@ import { useActionState } from "react";
 import type { AdminMediaItem } from "@norush/database";
 import { MAX_ALT_TEXT } from "@norush/domain";
 import { Button } from "@norush/ui";
-import { FormSection, TextAreaField, TextField } from "@/components/form/fields";
+import { FormSection, SelectField, TextAreaField, TextField } from "@/components/form/fields";
 import { useSubmitWithoutReset } from "@/components/form/useSubmitWithoutReset";
 import type { FormState } from "@/lib/forms";
 import { saveMediaDetailsAction } from "../actions";
 
-export function DetailsForm({ media }: { media: AdminMediaItem }) {
+export function DetailsForm({
+  media,
+  folders,
+}: {
+  media: AdminMediaItem;
+  /** Every folder with its full path, e.g. "Japan / Kyoto". */
+  folders: { id: string; label: string }[];
+}) {
   const [state, action, pending] = useActionState<FormState, FormData>(
     saveMediaDetailsAction.bind(null, media.id),
     {},
@@ -31,6 +38,15 @@ export function DetailsForm({ media }: { media: AdminMediaItem }) {
           required
         />
         <TextField label="Credit" name="credit" defaultValue={media.credit ?? ""} />
+        <SelectField
+          label="Folder"
+          name="folderId"
+          options={folders}
+          emptyLabel="— Top level —"
+          defaultValue={media.folderId ?? ""}
+          hint="Move it by choosing another folder. Create folders on the Media page."
+          error={e.folderId}
+        />
       </FormSection>
       <div className="flex items-center gap-4">
         <Button type="submit" disabled={pending}>

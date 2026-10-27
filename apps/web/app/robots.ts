@@ -1,7 +1,7 @@
 // robots.txt (Phase 9A). Owner decision: search engines and AI crawlers are allowed, so NoRush
 // content can be found and cited in AI answers (decision log, ADR-011).
 import type { MetadataRoute } from "next";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, indexingEnabled } from "@/lib/seo";
 
 const INTERNAL = ["/style-preview", "/api/"];
 
@@ -21,6 +21,8 @@ const AI_AGENTS = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
+  // Soft launch: keep every crawler out until indexing is switched on (lib/seo.ts).
+  if (!indexingEnabled()) return { rules: { userAgent: "*", disallow: "/" } };
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow: INTERNAL },

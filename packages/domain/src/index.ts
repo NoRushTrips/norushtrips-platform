@@ -43,6 +43,7 @@ export {
   ACCEPTED_MEDIA_TYPES,
   IMAGE_TYPES,
   MAX_ALT_TEXT,
+  MAX_FOLDER_NAME,
   MAX_IMAGE_BYTES,
   MAX_UPLOAD_FILES,
   MAX_VIDEO_BYTES,
@@ -50,15 +51,18 @@ export {
   VIDEO_TYPES,
   validateMediaDetails,
   validateMediaFile,
+  validateMediaFolder,
   validateMediaUpload,
 } from "./content/media";
 export type {
   MediaDetailsInput,
   MediaFileInput,
+  MediaFolderInput,
   MediaKind,
   MediaUploadInput,
   ValidMediaDetails,
   ValidMediaFile,
+  ValidMediaFolder,
   ValidMediaUpload,
 } from "./content/media";
 export { DEPARTURE_STATUSES, MAX_DEPARTURE_CAPACITY, validateDeparture } from "./content/departure";
@@ -95,3 +99,18 @@ export type {
 } from "./crm/enquiry";
 export { validateHomeSettings } from "./content/site-settings";
 export type { HomeSettingsInput, ValidHomeSettings } from "./content/site-settings";
+export {
+  MAX_MUST_KNOW,
+  MUST_KNOW_TOPICS,
+  VISA_REQUIREMENTS,
+  validateMustKnow,
+  validateVisa,
+} from "./content/travel-info";
+export type {
+  MustKnowInput,
+  MustKnowTopic,
+  ValidMustKnow,
+  ValidVisa,
+  VisaInput,
+  VisaRequirement,
+} from "./content/travel-info";

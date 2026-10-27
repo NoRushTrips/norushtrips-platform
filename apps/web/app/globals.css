@@ -13,14 +13,14 @@
 @custom-variant subnav-stuck (html[data-subnav-stuck] &);
 
 :root {
-  /* Bottom edge of the floating navigation bar (Header.tsx): section tabs pin here. */
-  --nav-bottom: 4.75rem;
+  /* Bottom edge (= height) of the navigation bar (Header.tsx): section tabs pin here. */
+  --nav-bottom: 4rem;
   /* Height of the journey section tabs; anchors and the sidebar keep clear of both bars. */
   --subnav-h: 3.75rem;
 }
 @media (width >= 64rem) {
   :root {
-    --nav-bottom: 5.25rem;
+    --nav-bottom: 4.5rem;
   }
 }
 
@@ -67,4 +67,14 @@
 
 @utility card-photo {
   filter: var(--card-photo-filter);
+}
+
+/* Card surface for detail pages (owner decision, 24 October 2026): on the white journey and
+   destination pages, a faint border and a soft shadow set each card apart. Used by the About
+   card, every section and the sidebar cards; cards inside a section keep a plain border. */
+@utility surface-card {
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-cloud);
+  background-color: var(--color-white);
+  box-shadow: 0 2px 12px -4px rgb(29 36 48 / 0.12);
 }

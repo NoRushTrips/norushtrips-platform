@@ -39,6 +39,15 @@ export function destinationInputFromForm(fd: FormData): DestinationInput {
     seasons: rows(fd, "seasons"),
     places: rows(fd, "places"),
     faqs: rows(fd, "faqs"),
+    visa: {
+      requirement: text(fd, "visaRequirement"),
+      howToApply: text(fd, "visaHowToApply"),
+      processingTime: text(fd, "visaProcessingTime"),
+      cost: text(fd, "visaCost"),
+      officialUrl: text(fd, "visaOfficialUrl"),
+      checkedAt: text(fd, "visaCheckedAt"),
+    },
+    mustKnow: rows(fd, "mustKnow"),
   };
 }
 

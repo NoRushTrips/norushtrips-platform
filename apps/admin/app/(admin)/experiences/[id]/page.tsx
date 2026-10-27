@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { can } from "@norush/auth";
-import { getExperienceForEdit, listDestinationOptions, listMediaOptions } from "@norush/database";
+import { getExperienceForEdit, listDestinationOptions } from "@norush/database";
 import { Eyebrow, Heading, Text } from "@norush/ui";
 import { DeleteButton } from "@/components/DeleteButton";
 import { FormSection } from "@/components/form/fields";
 import { UsedBy } from "@/components/UsedBy";
+import { getMediaLibrary } from "@/lib/media";
 import { requireStaff } from "@/lib/staff";
 import { staffDb } from "@/lib/supabase";
 import { deleteExperienceAction } from "../actions";
@@ -24,10 +25,10 @@ export default async function EditExperiencePage({ params, searchParams }: PageP
   const { id } = await params;
   const { created } = await searchParams;
   const db = await staffDb();
-  const [experience, destinations, media] = await Promise.all([
+  const [experience, destinations, library] = await Promise.all([
     getExperienceForEdit(db, id),
     listDestinationOptions(db),
-    listMediaOptions(db),
+    getMediaLibrary(db),
   ]);
   if (!experience) notFound();
   const canEdit = can(staff.roles, "content.edit");
@@ -52,7 +53,7 @@ export default async function EditExperiencePage({ params, searchParams }: PageP
         )}
       </div>
       {canEdit ? (
-        <ExperienceForm experience={experience} destinations={destinations} media={media} />
+        <ExperienceForm experience={experience} destinations={destinations} library={library} />
       ) : (
         <Text muted>You can view experiences but not edit them.</Text>
       )}

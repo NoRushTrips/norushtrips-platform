@@ -141,9 +141,12 @@ Ink — #1D2430 — primary text, primary CTA and dark sections
 Dusk — #4E5664 — secondary text, captions and metadata
 Terracotta — #C8664A — logo dot, underlines, markers and active states (decorative; not for small text)
 Terracotta Deep — #A9503A — accent buttons and accent text (meets WCAG AA on Mist and with white text)
+Green — #169C46 — ticks for what is included or promised only (functional, not an accent; meets the 3:1 icon contrast on White and Mist). Added 26 October 2026.
+WhatsApp Green — #25D366 — the WhatsApp button only (WhatsApp's own colour, for recognition).
+Red — #D93025 — crosses for what is not included only (functional; 4.8:1 on White). Added 26 October 2026.
 
 Colour principle
-Approximately 80% Mist and White, 15% Ink and Dusk, and 5% or less Terracotta. The accent should behave like an editor’s annotation, not a dominant brand block.
+Approximately 80% Mist and White, 15% Ink and Dusk, and 5% or less Terracotta. The accent should behave like an editor’s annotation, not a dominant brand block. Green and Red are functional (ticks, crosses and WhatsApp), never decorative.
 
 Typography
 Outfit — a single family for the whole system.

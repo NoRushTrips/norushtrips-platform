@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { can } from "@norush/auth";
-import { getDestinationForEdit, listMediaOptions } from "@norush/database";
+import { getDestinationForEdit } from "@norush/database";
 import { availableActions } from "@norush/domain";
 import { Eyebrow, Heading, Text } from "@norush/ui";
 import { PublishBar } from "@/components/PublishBar";
 import { StatusBadge } from "@/components/StatusBadge";
+import { getMediaLibrary } from "@/lib/media";
 import { requireStaff } from "@/lib/staff";
 import { staffDb } from "@/lib/supabase";
 import { changeDestinationStatusAction } from "../actions";
@@ -24,10 +25,9 @@ export default async function EditDestinationPage({ params, searchParams }: Page
   const { id } = await params;
   const { created } = await searchParams;
   const db = await staffDb();
-  const [destination, media, videos] = await Promise.all([
+  const [destination, library] = await Promise.all([
     getDestinationForEdit(db, id),
-    listMediaOptions(db),
-    listMediaOptions(db, "video"),
+    getMediaLibrary(db),
   ]);
   if (!destination) notFound();
 
@@ -71,7 +71,7 @@ export default async function EditDestinationPage({ params, searchParams }: Page
         )}
       </div>
       {canEdit ? (
-        <DestinationForm destination={destination} media={media} videos={videos} />
+        <DestinationForm destination={destination} library={library} />
       ) : (
         <Text muted>You can view destinations but not edit them.</Text>
       )}

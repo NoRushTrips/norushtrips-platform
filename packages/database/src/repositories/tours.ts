@@ -41,6 +41,7 @@ export type TourDetailRecord = TourCardRecord & {
   waysToTailor: string[];
   whoItsFor: string | null;
   whatsIncluded: string[];
+  whatsExcluded: string[];
   indicativePrice?: { from: Money; basis: string | null; note: string | null };
   routeStops: { place: string; nights: number; note: string | null }[];
   itineraryDays: { dayNumber: number; title: string; location: string; description: string }[];
@@ -123,7 +124,7 @@ export async function getPublishedTourBySlug(
       `${CARD_FIELDS},
       hero_video:media_assets!tours_hero_video_id_fkey(${MEDIA}),
       summary, why_this_journey, pacing_points, highlights, ways_to_tailor, who_its_for,
-      whats_included, indicative_price_amount::text, indicative_price_currency,
+      whats_included, whats_excluded, indicative_price_amount::text, indicative_price_currency,
       indicative_price_basis, indicative_price_note, seo_title, seo_description, last_reviewed_at,
       tour_route_stops(position, place, nights, note),
       itinerary_days(day_number, title, location, description),
@@ -147,6 +148,7 @@ export async function getPublishedTourBySlug(
     ways_to_tailor: string[];
     who_its_for: string | null;
     whats_included: string[];
+    whats_excluded: string[];
     indicative_price_amount: string | null;
     indicative_price_currency: string | null;
     indicative_price_basis: string | null;
@@ -186,6 +188,7 @@ export async function getPublishedTourBySlug(
     waysToTailor: row.ways_to_tailor,
     whoItsFor: row.who_its_for,
     whatsIncluded: row.whats_included,
+    whatsExcluded: row.whats_excluded,
     indicativePrice:
       row.indicative_price_amount && row.indicative_price_currency
         ? {

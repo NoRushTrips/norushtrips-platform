@@ -5,12 +5,15 @@ import type { JourneyCardData } from "./types";
 export function JourneyGrid({
   journeys,
   headingAs,
+  columns = 3,
 }: {
   journeys: JourneyCardData[];
   headingAs?: "h2" | "h3";
+  /** At most 2 inside a page's content column, beside a sidebar. */
+  columns?: 2 | 3;
 }) {
   return (
-    <ul className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className={`grid gap-7 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""}`}>
       {journeys.map((journey, i) => (
         <li key={journey.slug} className="flex">
           <JourneyCard

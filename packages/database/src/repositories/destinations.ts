@@ -1,4 +1,5 @@
 // Destination repository. Read-only queries for public pages (RLS limits results to published rows).
+import type { MustKnowTopic, VisaRequirement } from "@norush/domain";
 import type { NoRushClient } from "../client";
 import { toImage, type Image } from "../media";
 
@@ -178,6 +179,51 @@ export async function getPublishedDestinationBySlug(
 }
 
 /** Slugs of published destinations that have a detail page. */
+/** Visa rules (for Indian passport holders) and must-know points of a destination. */
+export type TravelInfoRecord = {
+  visa: {
+    requirement: VisaRequirement | null;
+    howToApply: string | null;
+    processingTime: string | null;
+    cost: string | null;
+    officialUrl: string | null;
+    checkedAt: string | null;
+  };
+  mustKnow: { topic: MustKnowTopic; body: string }[];
+};
+
+/**
+ * A published destination's visa rules and must-know points, for its own page and its journeys.
+ * Undefined when the destination is not published.
+ */
+export async function getPublishedTravelInfo(
+  client: NoRushClient,
+  slug: string,
+): Promise<TravelInfoRecord | undefined> {
+  const { data, error } = await client
+    .from("destinations")
+    .select(
+      `visa_requirement, visa_how_to_apply, visa_processing_time, visa_cost, visa_official_url,
+      visa_checked_at, destination_must_know(position, topic, body)`,
+    )
+    .eq("publish_status", "published")
+    .eq("slug", slug)
+    .maybeSingle();
+  if (error) fail(`reading travel information for "${slug}"`, error);
+  if (!data) return undefined;
+  return {
+    visa: {
+      requirement: data.visa_requirement,
+      howToApply: data.visa_how_to_apply,
+      processingTime: data.visa_processing_time,
+      cost: data.visa_cost,
+      officialUrl: data.visa_official_url,
+      checkedAt: data.visa_checked_at,
+    },
+    mustKnow: byPosition(data.destination_must_know).map(({ topic, body }) => ({ topic, body })),
+  };
+}
+
 export async function listPublishedDestinationSlugs(client: NoRushClient): Promise<string[]> {
   const { data, error } = await client
     .from("destinations")

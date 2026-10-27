@@ -1,4 +1,5 @@
 // Presentation data for Destination cards and pages (blueprint §09, §20).
+import type { TravelInfo } from "../detail/TravelInfo";
 import type { Faq, HeroVideo, JourneyImage, SeoFields } from "../journey/types";
 
 export type DestinationCardData = {
@@ -36,6 +37,8 @@ export type PlaceWorthTime = {
 };
 
 export type DestinationDetail = {
+  /** Visa rules and must-know points (owner decisions, 26 October 2026). */
+  travel?: TravelInfo;
   name: string;
   slug: string;
   summary: string;

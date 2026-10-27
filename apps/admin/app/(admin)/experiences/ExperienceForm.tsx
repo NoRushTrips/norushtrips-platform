@@ -5,18 +5,20 @@ import type { AdminExperienceRecord, Option } from "@norush/database";
 import { Button } from "@norush/ui";
 import { FormSection, SelectField, TextAreaField, TextField } from "@/components/form/fields";
 import { useSubmitWithoutReset } from "@/components/form/useSubmitWithoutReset";
+import { MediaPicker } from "@/components/form/MediaPicker";
 import type { FormState } from "@/lib/forms";
+import type { MediaLibrary } from "@/lib/media-library";
 import { saveExperienceAction } from "./actions";
 
 /** Creates an experience when `experience` is omitted, otherwise edits it. */
 export function ExperienceForm({
   experience,
   destinations,
-  media,
+  library,
 }: {
   experience?: AdminExperienceRecord;
   destinations: Option[];
-  media: Option[];
+  library: MediaLibrary;
 }) {
   const [state, action, pending] = useActionState<FormState, FormData>(
     saveExperienceAction.bind(null, experience?.id),
@@ -55,11 +57,11 @@ export function ExperienceForm({
             emptyLabel="— None —"
             defaultValue={experience?.destinationId ?? ""}
           />
-          <SelectField
+          <MediaPicker
             label="Image"
             name="mediaId"
-            options={media}
-            emptyLabel="— None —"
+            kind="image"
+            library={library}
             defaultValue={experience?.mediaId ?? ""}
           />
         </div>

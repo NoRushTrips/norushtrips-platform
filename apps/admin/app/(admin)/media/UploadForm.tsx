@@ -36,8 +36,15 @@ const STATUS_TEXT: Partial<Record<Status, string>> = {
   processing: "Saving…",
 };
 
-/** Several images or videos at once; each needs its own alt text. */
-export function UploadForm() {
+/** Several images or videos at once, into the folder being viewed; each needs its own alt text. */
+export function UploadForm({
+  folderId,
+  folderName,
+}: {
+  folderId: string | null;
+  /** Full path, e.g. "Japan / Kyoto"; null for the top level. */
+  folderName: string | null;
+}) {
   const router = useRouter();
   const [items, setItems] = useState<Item[]>([]);
   const [busy, setBusy] = useState(false);
@@ -126,6 +133,7 @@ export function UploadForm() {
       path: started.path,
       altText: item.altText,
       credit: item.credit,
+      folderId: folderId ?? "",
       width: String(item.width ?? ""),
       height: String(item.height ?? ""),
     });
@@ -179,7 +187,7 @@ export function UploadForm() {
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-6">
       <FormSection
-        title="Upload images and videos"
+        title={folderName ? `Upload into ${folderName}` : "Upload images and videos"}
         description="Images: JPEG, PNG, WebP or AVIF up to 10 MB, saved as WebP (longest side 2560 px). Videos: MP4 or WebM up to 50 MB; compress them before uploading. Landscape works best for heroes."
       >
         <div className="flex flex-wrap items-center gap-4">

@@ -28,6 +28,7 @@ export const MAX_VIDEO_BYTES = 50 * 1024 * 1024;
 /** Files per upload batch. */
 export const MAX_UPLOAD_FILES = 20;
 export const MAX_ALT_TEXT = 200;
+export const MAX_FOLDER_NAME = 60;
 
 /** Stored images: format and limits for the WebP conversion. */
 export const STORED_IMAGE = { type: "image/webp", extension: "webp", quality: 80, maxEdge: 2560 };
@@ -35,8 +36,8 @@ export const STORED_IMAGE = { type: "image/webp", extension: "webp", quality: 80
 export type MediaFileInput = { type: string; size: number };
 export type ValidMediaFile = { kind: MediaKind; type: string; extension: string };
 
-export type MediaDetailsInput = { altText: string; credit: string };
-export type ValidMediaDetails = { altText: string; credit: string | null };
+export type MediaDetailsInput = { altText: string; credit: string; folderId?: string };
+export type ValidMediaDetails = { altText: string; credit: string | null; folderId: string | null };
 
 export type MediaUploadInput = MediaDetailsInput & {
   kind: MediaKind;
@@ -76,8 +77,29 @@ export function validateMediaFile(input: MediaFileInput): Result<ValidMediaFile>
 export function validateMediaDetails(input: MediaDetailsInput): Result<ValidMediaDetails> {
   const errors: FieldErrors = {};
   const altText = describe(input.altText, errors);
+  const folderId = optional(input.folderId ?? "");
+  if (folderId && !UUID.test(folderId)) errors.folderId = "Choose a folder from the list.";
   if (Object.keys(errors).length > 0) return { ok: false, errors };
-  return { ok: true, value: { altText, credit: optional(input.credit) } };
+  return { ok: true, value: { altText, credit: optional(input.credit), folderId } };
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export type MediaFolderInput = { name: string; parentId: string };
+export type ValidMediaFolder = { name: string; parentId: string | null };
+
+/** A folder name: 1–60 characters, no slash (paths are shown as "Japan / Kyoto"). */
+export function validateMediaFolder(input: MediaFolderInput): Result<ValidMediaFolder> {
+  const name = input.name.trim().replace(/\s+/g, " ");
+  const parentId = optional(input.parentId);
+  const errors: FieldErrors = {};
+  if (!name) errors.name = "Name the folder.";
+  else if (name.length > MAX_FOLDER_NAME)
+    errors.name = `Folder names must be at most ${MAX_FOLDER_NAME} characters.`;
+  else if (name.includes("/")) errors.name = "Folder names cannot contain a slash.";
+  if (parentId && !UUID.test(parentId)) errors.name = "The parent folder was not found.";
+  if (Object.keys(errors).length > 0) return { ok: false, errors };
+  return { ok: true, value: { name, parentId } };
 }
 
 export function validateMediaUpload(input: MediaUploadInput): Result<ValidMediaUpload> {

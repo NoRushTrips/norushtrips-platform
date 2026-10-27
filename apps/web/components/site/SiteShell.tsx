@@ -1,8 +1,9 @@
 import { AttributionCapture } from "@/components/enquiry/AttributionCapture";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { WhatsAppFloat } from "./WhatsAppFloat";
 
-/** The public site shell: skip link, header, main content and footer. */
+/** The public site shell: skip link, header, main content, footer and the floating WhatsApp button. */
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <>
@@ -17,6 +18,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
+      <WhatsAppFloat />
       <AttributionCapture />
     </>
   );

@@ -1,22 +1,21 @@
 "use client";
 
 import { useActionState } from "react";
-import type { Option } from "@norush/database";
 import type { ValidHomeSettings } from "@norush/domain";
 import { Button } from "@norush/ui";
-import { FormSection, SelectField } from "@/components/form/fields";
+import { FormSection } from "@/components/form/fields";
 import { useSubmitWithoutReset } from "@/components/form/useSubmitWithoutReset";
+import { MediaPicker } from "@/components/form/MediaPicker";
 import type { FormState } from "@/lib/forms";
+import type { MediaLibrary } from "@/lib/media-library";
 import { saveHomeSettingsAction } from "./actions";
 
 export function HomepageForm({
   settings,
-  media,
-  videos,
+  library,
 }: {
   settings: ValidHomeSettings;
-  media: Option[];
-  videos: Option[];
+  library: MediaLibrary;
 }) {
   const [state, action, pending] = useActionState<FormState, FormData>(saveHomeSettingsAction, {});
   const onSubmit = useSubmitWithoutReset(action);
@@ -28,19 +27,19 @@ export function HomepageForm({
         description="The opening of the homepage. Its headline and text are part of the website's approved copy."
       >
         <div className="grid gap-5 md:grid-cols-2">
-          <SelectField
+          <MediaPicker
             label="Hero image"
             name="heroMediaId"
-            options={media}
-            emptyLabel="— Bundled placeholder —"
+            kind="image"
+            library={library}
             defaultValue={settings.heroMediaId ?? ""}
             hint="Also the video's poster, and what visitors see when the video does not play."
           />
-          <SelectField
+          <MediaPicker
             label="Hero video"
             name="heroVideoId"
-            options={videos}
-            emptyLabel="— None —"
+            kind="video"
+            library={library}
             defaultValue={settings.heroVideoId ?? ""}
             hint="Optional. Plays over the hero image. Upload videos in Media."
           />

@@ -3,8 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/** Height of the sticky header on large screens (Header.tsx); smaller screens use 5.5rem. */
-const HEADER_PX = 96;
+/** Height of the sticky header on large screens (Header.tsx); smaller screens use 4rem. */
+const HEADER_PX = 72;
 
 /**
  * Tells the sticky navigation bar where it is, through attributes on <html> that the CSS variants

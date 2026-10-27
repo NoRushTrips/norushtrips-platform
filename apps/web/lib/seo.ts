@@ -9,6 +9,15 @@ export const SITE_TAGLINE = "Time well travelled.";
 export const SITE_DESCRIPTION =
   "NoRush creates thoughtfully paced holidays for travellers who would rather experience a place than simply cover it.";
 
+/**
+ * Whether search engines and AI crawlers may index the site (soft launch, owner decision,
+ * 27 October 2026). Off unless SITE_INDEXING is "on": robots.txt then disallows everything and
+ * every page carries noindex. Read at build time; change it and redeploy.
+ */
+export function indexingEnabled(): boolean {
+  return process.env.SITE_INDEXING === "on";
+}
+
 /** Canonical origin, without a trailing slash. */
 export function siteUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");

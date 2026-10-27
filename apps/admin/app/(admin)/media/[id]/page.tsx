@@ -3,11 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { can } from "@norush/auth";
-import { getMediaForEdit } from "@norush/database";
+import { getMediaForEdit, listMediaFolders } from "@norush/database";
 import { Eyebrow, Heading, Text } from "@norush/ui";
 import { DeleteButton } from "@/components/DeleteButton";
 import { FormSection } from "@/components/form/fields";
 import { previewSrc } from "@/lib/media";
+import { folderOptions, folderPath } from "@/lib/media-library";
 import { requireStaff } from "@/lib/staff";
 import { staffDb } from "@/lib/supabase";
 import { deleteMediaAction } from "../actions";
@@ -21,16 +22,18 @@ export default async function MediaDetailPage({ params, searchParams }: PageProp
   const staff = await requireStaff();
   const { id } = await params;
   const { uploaded } = await searchParams;
-  const media = await getMediaForEdit(await staffDb(), id);
+  const db = await staffDb();
+  const [media, folders] = await Promise.all([getMediaForEdit(db, id), listMediaFolders(db)]);
   if (!media) notFound();
+  const back = media.folderId ? `/media?folder=${media.folderId}` : "/media";
   const canEdit = can(staff.roles, "content.edit");
   const noun = media.kind === "video" ? "video" : "image";
 
   return (
     <div className="flex max-w-3xl flex-col gap-8">
       <div className="flex flex-col gap-2">
-        <Link href="/media" className="text-small text-dusk hover:text-ink">
-          ← Media
+        <Link href={back} className="text-small text-dusk hover:text-ink">
+          ← {media.folderId ? folderPath(folders, media.folderId) : "Media"}
         </Link>
         <Eyebrow>{media.kind === "video" ? "Video" : "Image"}</Eyebrow>
         <Heading size="h2" as="h1">
@@ -79,7 +82,11 @@ export default async function MediaDetailPage({ params, searchParams }: PageProp
         </div>
       )}
 
-      {canEdit ? <DetailsForm media={media} /> : <Text muted>{media.altText}</Text>}
+      {canEdit ? (
+        <DetailsForm media={media} folders={folderOptions(folders)} />
+      ) : (
+        <Text muted>{media.altText}</Text>
+      )}
 
       <FormSection title="Used on">
         {media.uses.length === 0 ? (

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { can } from "@norush/auth";
-import { getHomeSettingsForEdit, listMediaOptions } from "@norush/database";
+import { getHomeSettingsForEdit } from "@norush/database";
 import { Eyebrow, Heading, Text } from "@norush/ui";
+import { getMediaLibrary } from "@/lib/media";
 import { requireStaff } from "@/lib/staff";
 import { staffDb } from "@/lib/supabase";
 import { HomepageForm } from "./HomepageForm";
@@ -11,11 +12,7 @@ export const metadata: Metadata = { title: "Homepage" };
 export default async function HomepagePage() {
   const staff = await requireStaff();
   const db = await staffDb();
-  const [settings, media, videos] = await Promise.all([
-    getHomeSettingsForEdit(db),
-    listMediaOptions(db),
-    listMediaOptions(db, "video"),
-  ]);
+  const [settings, library] = await Promise.all([getHomeSettingsForEdit(db), getMediaLibrary(db)]);
 
   return (
     <div className="flex max-w-3xl flex-col gap-8">
@@ -27,7 +24,7 @@ export default async function HomepagePage() {
         <Text muted>Changes appear on the website as soon as you save.</Text>
       </div>
       {can(staff.roles, "content.edit") ? (
-        <HomepageForm settings={settings} media={media} videos={videos} />
+        <HomepageForm settings={settings} library={library} />
       ) : (
         <Text muted>You can view the homepage settings but not change them.</Text>
       )}

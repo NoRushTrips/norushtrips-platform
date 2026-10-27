@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { listDestinationOptions, listMediaOptions } from "@norush/database";
+import { listDestinationOptions } from "@norush/database";
 import { Eyebrow, Heading } from "@norush/ui";
+import { getMediaLibrary } from "@/lib/media";
 import { requirePermission } from "@/lib/staff";
 import { staffDb } from "@/lib/supabase";
 import { ExperienceForm } from "../ExperienceForm";
@@ -11,9 +12,9 @@ export const metadata: Metadata = { title: "New experience" };
 export default async function NewExperiencePage() {
   await requirePermission("content.edit");
   const db = await staffDb();
-  const [destinations, media] = await Promise.all([
+  const [destinations, library] = await Promise.all([
     listDestinationOptions(db),
-    listMediaOptions(db),
+    getMediaLibrary(db),
   ]);
   return (
     <div className="flex max-w-3xl flex-col gap-8">
@@ -26,7 +27,7 @@ export default async function NewExperiencePage() {
           New experience
         </Heading>
       </div>
-      <ExperienceForm destinations={destinations} media={media} />
+      <ExperienceForm destinations={destinations} library={library} />
     </div>
   );
 }

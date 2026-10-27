@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateMediaFile, validateMediaUpload } from "./media";
+import { validateMediaFile, validateMediaFolder, validateMediaUpload } from "./media";
 
 const MB = 1024 * 1024;
 
@@ -35,7 +35,32 @@ describe("validateMediaUpload", () => {
     expect(validateMediaUpload({ ...base, altText: "  " }).ok).toBe(false);
     expect(validateMediaUpload({ ...base, altText: " Tea gardens " })).toEqual({
       ok: true,
-      value: { kind: "image", altText: "Tea gardens", credit: null, width: 1600, height: null },
+      value: {
+        kind: "image",
+        altText: "Tea gardens",
+        credit: null,
+        folderId: null,
+        width: 1600,
+        height: null,
+      },
     });
+  });
+});
+
+describe("validateMediaFolder", () => {
+  it("tidies the name and keeps the parent", () => {
+    const parentId = "0f8fad5b-d9cb-469f-a165-70867728950e";
+    expect(validateMediaFolder({ name: "  Japan   Kyoto ", parentId })).toEqual({
+      ok: true,
+      value: { name: "Japan Kyoto", parentId },
+    });
+    expect(validateMediaFolder({ name: "Japan", parentId: "" })).toEqual({
+      ok: true,
+      value: { name: "Japan", parentId: null },
+    });
+  });
+
+  it.each(["", "   ", "Japan/Kyoto", "x".repeat(61)])("rejects %j", (name) => {
+    expect(validateMediaFolder({ name, parentId: "" }).ok).toBe(false);
   });
 });
