@@ -9,6 +9,15 @@ and the password manager.
 
 ---
 
+## Production at a glance (soft launch, 27 October 2026)
+
+- Website: https://norushtrips.com (www redirects to it) — Vercel project `norush-web`.
+- Admin: https://admin.norushtrips.com — Vercel project `norushtrips-platform`, previews off.
+- Database: Supabase project `tmuzxntizbfhodwrvbxx` ("NoRushTrips"), Mumbai, Postgres 17.
+- Repository: github.com/norushtrips-com/Norushtrips-Platform, production from `main`.
+- DNS: Hostinger (A `@` → 216.198.79.1, CNAME `www` and `admin` → Vercel). Email: Google
+  Workspace (MX untouched).
+
 ## 1. Accounts and owners
 
 | What | Account email | Notes |
@@ -94,7 +103,7 @@ Two projects from the same repository (ADR-005).
 
 | | Website | Admin |
 | --- | --- | --- |
-| Project name | `norush-web` | `norush-admin` |
+| Project name | `norush-web` (norushweb.vercel.app) | `norushtrips-platform` (norushtrips-platform.vercel.app) |
 | Root directory | `apps/web` | `apps/admin` |
 | Framework | Next.js | Next.js |
 | Node.js | 24.x | 24.x |
