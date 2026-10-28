@@ -1,6 +1,8 @@
 // Homepage V1 sections, in the approved order (playbook Phase 5). Layout follows direction C4.
 import Image from "next/image";
 import Link from "next/link";
+import type { HomeIdeaRecord } from "@norush/database";
+import { HOME_IDEA_COPY } from "@norush/domain";
 import {
   Container,
   Eyebrow,
@@ -20,7 +22,7 @@ import { NoRushWaySection } from "../site/NoRushWay";
 import { CardPhotoShade } from "../site/CardPhotoShade";
 import { PageHero } from "../site/PageHero";
 import type { WayToTravel } from "../ways-to-travel/types";
-import { hero } from "./home-content";
+import { hero, homeIdeaImages } from "./home-content";
 
 /** 1 · Hero. The image and video are chosen in the admin; the bundled image is the fallback. */
 export function HomeHero({ image, video }: { image?: JourneyImage; video?: HeroVideo }) {
@@ -41,25 +43,67 @@ export function HomeHero({ image, video }: { image?: JourneyImage; video?: HeroV
   );
 }
 
-/** 2 · Brand idea */
-export function HomeBrandIdea() {
+/**
+ * 2 · Brand idea, told in photographs (owner choice, 28 October 2026): one wide photo with the
+ * heading and text on it, then three moments. Photos and words come from the admin; anything
+ * left empty falls back to the approved copy and the bundled placeholders.
+ */
+export function HomeBrandIdea({ idea }: { idea: HomeIdeaRecord }) {
+  const image = idea.image ?? homeIdeaImages.main;
   return (
     <Section tone="white">
-      <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <div className="flex flex-col gap-4">
-          <Eyebrow>The NoRush Idea</Eyebrow>
-          <Heading size="h2">More time where it matters.</Heading>
+      <Container className="flex flex-col gap-6 md:gap-8">
+        <div className="relative isolate overflow-hidden rounded-card bg-cloud">
+          <div className="absolute inset-0 -z-10">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(min-width: 82rem) 82rem, 100vw"
+              unoptimized={image.src.endsWith(".svg")}
+              className="card-photo slow-zoom object-cover"
+            />
+            {/* Ink shade behind the words (WCAG 1.4.3), strongest at the bottom-left. */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 bg-[linear-gradient(to_top,rgb(29_36_48/0.82)_0%,rgb(29_36_48/0.55)_40%,transparent_75%)] lg:bg-[linear-gradient(to_right,rgb(29_36_48/0.62)_0%,rgb(29_36_48/0.35)_40%,transparent_65%),linear-gradient(to_top,rgb(29_36_48/0.4)_0%,transparent_60%)]"
+            />
+          </div>
+          <div
+            data-tone="dark"
+            className="flex min-h-[32rem] max-w-2xl flex-col justify-end gap-4 p-6 text-white sm:p-10 lg:min-h-[36rem] lg:p-14"
+          >
+            <Eyebrow tone="on-image">The NoRush Idea</Eyebrow>
+            <Heading size="h1" as="h2">
+              {idea.heading ?? HOME_IDEA_COPY.heading}
+            </Heading>
+            <Text size="body-lg" className="max-w-lg">
+              {idea.text ?? HOME_IDEA_COPY.text}
+            </Text>
+          </div>
         </div>
-        <div className="flex flex-col gap-5">
-          <Text size="body-lg">
-            NoRush creates thoughtfully paced holidays for travellers who would rather experience a
-            place than simply cover it. We recommend journeys that give each destination the time it
-            deserves, with the flexibility to shape them around how you like to travel.
-          </Text>
-          <Text muted>
-            The goal is not simply to see fewer places. The goal is to use holiday time better.
-          </Text>
-        </div>
+        <ul className="grid gap-6 sm:grid-cols-3">
+          {idea.moments.map((moment, i) => {
+            const photo = moment.image ?? homeIdeaImages.moments[i];
+            if (!photo) return null;
+            return (
+              <li key={i} className="flex flex-col gap-3">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-cloud">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(min-width: 82rem) 26rem, (min-width: 640px) 33vw, 100vw"
+                    unoptimized={photo.src.endsWith(".svg")}
+                    className="card-photo slow-zoom object-cover"
+                  />
+                  <CardPhotoShade edge={false} />
+                </div>
+                <Text size="body-lg">{moment.caption ?? HOME_IDEA_COPY.captions[i]}</Text>
+              </li>
+            );
+          })}
+        </ul>
       </Container>
     </Section>
   );

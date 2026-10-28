@@ -137,6 +137,7 @@ Tours, destinations and the homepage may have a hero video, in the same layout (
 A hero video plays over the hero image, which stays as its poster, the largest paint and the fallback. The video is not loaded for visitors who prefer reduced motion or have data saving on, and has a pause button. Image slots accept only images and video slots only videos; a database trigger enforces this.
 A file that is still used by a tour, destination, experience or place to stay cannot be deleted from the admin.
 Folders (owner request, 26 October 2026): content editors organise the library into nested folders (media_folders). A file sits in at most one folder or at the top level; uploads go into the folder being viewed, and a file is moved from its detail page. Folder names are unique within their parent (ignoring case) and contain no slash. A folder can be renamed but not moved, and only an empty folder can be deleted (the database refuses otherwise). Folders are visible to staff only; the public site never reads them.
+The NoRush Idea (owner decision, 28 October 2026): the homepage section after the hero is told in photographs (direction "C"): one wide photo with the eyebrow, heading and a short text on it, then three photographed moments with a caption each, and a slow scroll-driven zoom on the photos (still for reduced-motion visitors). Amending the rule above for this section only, editors choose its four photos and may override its heading (80 characters), text (280) and three captions (40 each) in the admin's Homepage screen; they are stored in site_settings. Any empty field falls back to the approved copy (kept once in the domain package and shown as the admin placeholder) or a bundled placeholder image. The rest of the homepage copy stays in the website code.
 Wherever an image or video is chosen (tours, destinations, experiences, places to stay, the homepage), a media picker replaces the dropdown: it shows the current choice and opens a dialog to browse folders with thumbnails, search all files by description, or clear the choice.
 The public site optimises Storage images with next/image (remote pattern limited to the media bucket path).
 Notes
@@ -248,6 +249,9 @@ Below the hero: a breadcrumb and share strip (Facebook, X, WhatsApp, Email as pl
 
 Ways to Travel (Phase 9 note, 15 October 2026)
 Ways to Travel stays out of the database schema for now; the section may not be kept. The public site keeps its mock data for it. The tagging decision remains open.
+
+Question hover (owner decision, 28 October 2026)
+On hover or keyboard focus, a question answers gently: a Terracotta line draws across its top border, the question eases slightly right and warms to Terracotta, and the + fills Terracotta. Reduced-motion visitors get the colour changes without the movement. Applies to every question list through the shared QuestionList: the NoRush Way section (Home and About) and the FAQs on destination, journey and other pages.
 
 ---
 

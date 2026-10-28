@@ -11,3 +11,16 @@ export const hero = {
     alt: "Placeholder: a calm lake below mountains",
   } satisfies JourneyImage,
 };
+
+/** Placeholder photos for The NoRush Idea, shown until photos are chosen in the admin. */
+export const homeIdeaImages = {
+  main: {
+    src: "/mock/journeys/mountains.svg",
+    alt: "Placeholder: a quiet mountain valley",
+  } satisfies JourneyImage,
+  moments: [
+    { src: "/mock/journeys/forest.svg", alt: "Placeholder: a forest path" },
+    { src: "/mock/journeys/coast.svg", alt: "Placeholder: a calm stretch of coast" },
+    { src: "/mock/journeys/lake.svg", alt: "Placeholder: a still lake" },
+  ] satisfies JourneyImage[],
+};

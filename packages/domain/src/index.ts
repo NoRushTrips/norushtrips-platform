@@ -97,8 +97,20 @@ export type {
   TravellingWith,
   ValidEnquiry,
 } from "./crm/enquiry";
-export { validateHomeSettings } from "./content/site-settings";
-export type { HomeSettingsInput, ValidHomeSettings } from "./content/site-settings";
+export {
+  HOME_IDEA_COPY,
+  HOME_IDEA_MOMENTS,
+  MAX_HOME_IDEA_CAPTION,
+  MAX_HOME_IDEA_HEADING,
+  MAX_HOME_IDEA_TEXT,
+  validateHomeSettings,
+} from "./content/site-settings";
+export type {
+  HomeIdeaMomentInput,
+  HomeSettingsInput,
+  ValidHomeIdeaMoment,
+  ValidHomeSettings,
+} from "./content/site-settings";
 export {
   MAX_MUST_KNOW,
   MUST_KNOW_TOPICS,
