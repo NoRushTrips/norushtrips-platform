@@ -4,10 +4,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@norush/ui";
+import { JourneyPostcard } from "../journey/JourneyPostcard";
 import type { JourneyCardData, JourneyImage } from "../journey/types";
 import { ClosingCta } from "../site/ClosingCta";
 import { HeroTextCta, PrimaryCta } from "../site/Cta";
-import { PLAN_YOUR_TRIP_HREF } from "../site/navigation";
 import { FillStatement } from "./FillStatement";
 import { JourneyRail } from "./JourneyRail";
 import { RoadHero } from "./RoadHero";
@@ -63,7 +63,7 @@ export function HomePhilosophy() {
             className="mt-8 max-w-[30em] text-[clamp(1.45rem,2.5vw,2.15rem)] leading-[1.3] font-semibold tracking-[-0.025em] text-pretty"
           />
           <Link
-            href="/about"
+            href="/how-norush-is-different"
             className="mt-6 inline-flex min-h-11 items-center gap-1.5 font-semibold transition-colors hover:text-mustard"
           >
             How NoRush trips are different
@@ -103,35 +103,11 @@ export function HomeJourneys({ journeys }: { journeys: JourneyCardData[] }) {
       <JourneyRail label="Signature journeys">
         {journeys.map((j) => (
           <li key={j.slug} className="flex shrink-0 snap-start">
-            <Link
-              href={j.hasPage ? `/journeys/${j.slug}` : { pathname: PLAN_YOUR_TRIP_HREF, query: { journey: j.slug } }}
-              className="group relative block aspect-[3/4.3] w-[clamp(16.875rem,29vw,24rem)] rounded-[3px] bg-white text-ink shadow-[0_10px_28px_rgb(14_30_30/0.12)] transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-14px_rgb(255_197_51/0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-            >
-              <span className="absolute inset-x-3 top-3 bottom-[5.5rem] overflow-hidden bg-mist">
-                <Image
-                  src={j.heroImage.src}
-                  alt={j.heroImage.alt}
-                  fill
-                  sizes="(min-width: 768px) 29vw, 80vw"
-                  unoptimized={j.heroImage.src.endsWith(".svg")}
-                  className="object-cover"
-                />
-              </span>
-              <span className="absolute right-[4.25rem] bottom-3.5 left-[1.125rem] grid gap-0.5">
-                <span className="font-hand text-[2rem] leading-none">{j.geography.destination}</span>
-                <span className="truncate text-[0.84375rem] text-dusk">
-                  {j.title} · {j.duration} days
-                </span>
-              </span>
-              <span
-                aria-hidden="true"
-                className="absolute right-4 bottom-[1.125rem] flex size-10 items-center justify-center rounded-full bg-yellow text-pine transition-[rotate,background-color,color] duration-300 group-hover:rotate-90 group-hover:bg-pine group-hover:text-white motion-reduce:transition-none"
-              >
-                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" className="size-[1.125rem]">
-                  <path d="M9 2v14M2 9h14" />
-                </svg>
-              </span>
-            </Link>
+            <JourneyPostcard
+              journey={j}
+              sizes="(min-width: 768px) 29vw, 80vw"
+              className="w-[clamp(16.875rem,29vw,24rem)]"
+            />
           </li>
         ))}
       </JourneyRail>
