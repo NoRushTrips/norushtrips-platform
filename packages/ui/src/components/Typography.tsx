@@ -3,12 +3,13 @@ import { cn } from "../cn";
 
 export type HeadingSize = "display" | "h1" | "h2" | "h3";
 
-// Light for display and H1, Regular for H2 and H3 (brand system §07).
+// Weights come from the heading tokens (tokens.css): Light display and H1, Regular H2 and H3 in
+// the admin; bold on the V1 website.
 const headingSizes: Record<HeadingSize, string> = {
-  display: "text-display font-light",
-  h1: "text-h1 font-light",
-  h2: "text-h2 font-normal",
-  h3: "text-h3 font-normal",
+  display: "text-display font-headline",
+  h1: "text-h1 font-headline",
+  h2: "text-h2 font-title",
+  h3: "text-h3 font-title",
 };
 
 const defaultTag: Record<HeadingSize, ElementType> = {

@@ -7,9 +7,10 @@ import { Eyebrow } from "@norush/ui";
  * 28 px, subtitle 20 px, body 17 px with 1.55 line spacing and about 62 characters to a line.
  */
 export const sectionText = {
-  title: "text-[1.75rem] leading-[1.2] font-normal tracking-[-0.01em]",
+  // V1 section heading (docs/05 §4): the H2 token, bold.
+  title: "text-h2 font-title",
   subtitle: "text-[1.25rem] leading-snug",
-  body: "text-[1.0625rem] leading-[1.55]",
+  body: "text-body leading-[1.6]",
   measure: "max-w-[62ch]",
 } as const;
 

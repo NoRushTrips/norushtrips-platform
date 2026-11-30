@@ -131,7 +131,7 @@ export default async function StylePreviewPage() {
             </ul>
           </Block>
 
-          <Block title="Type scale · Outfit">
+          <Block title="Type scale · Plus Jakarta Sans">
             <div className="flex flex-col rounded-card border border-cloud bg-white px-6">
               {typeScale.map((t) => (
                 <div
