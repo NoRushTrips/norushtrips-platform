@@ -226,11 +226,12 @@ No icons in the facts.
 - Notes in Caveat.
 - Use them sparingly: at most one per screen.
 
-**Journey cards** (owner decision, 30 November 2026)
-- The trip leads, not the country. The photo is the focus: a tall frame (4:4.4), about three quarters of the card, inset in a white postcard frame.
-- Under it the journey's name in Caveat (2rem), then one line of facts in 13px dusk: length · country · best time.
-- A small outlined "Explore this trip" pill beside the facts ("Plan this trip" when the journey has no page yet). The whole card is one link.
-- On hover the card lifts 4px, the photo zooms slightly and the pill fills pine.
+**Journey cards** (owner decisions, 30 November 2026: card S2 with button B4, chosen from preview rounds)
+- The trip leads, not the country. A white postcard frame: the photo (4:3.2) with the length on it in a small white pill ("10 days").
+- Under the photo the journey's name in Caveat (2rem), then the country and best time in 13px dusk.
+- Where you stay, between a hairline above: each place on its own line with one yellow dot per night (up to 7) and "4 nights" on the right, so the long stays show at a glance. Read from the journey's pacing summary in the admin ("Tokyo 4N • Hakone 2N • Kyoto 3N"). At most four stops; a longer route lists three and adds "+ 2 more stops". No route, no list.
+- "Explore this trip" in pine with an arrow and a full yellow underline ("Plan this trip" when the journey has no page yet). The whole card is one link.
+- On hover the card lifts 4px, the photo zooms slightly, the underline turns pine and the arrow steps forward.
 - Used everywhere a journey is listed: home "Our signature journeys", Journeys, destination pages, Ways to Travel, Plan your trip.
 
 **Destination cards**
