@@ -115,7 +115,7 @@ function RailHead({
 export function HomeDestinations({ destinations }: { destinations: DestinationCardData[] }) {
   if (destinations.length === 0) return null;
   return (
-    <section aria-labelledby="destinations-title" className="overflow-hidden border-t border-cloud bg-white py-24 lg:py-32">
+    <section aria-labelledby="destinations-title" className="overflow-hidden border-t border-cloud bg-white py-16 md:py-24 lg:py-32">
       <RailHead
         id="destinations-title"
         title="Where would you like to go?"
@@ -141,7 +141,7 @@ export function HomeDestinations({ destinations }: { destinations: DestinationCa
 export function HomeJourneys({ journeys }: { journeys: JourneyCardData[] }) {
   if (journeys.length === 0) return null;
   return (
-    <section id="journeys" aria-labelledby="journeys-title" className="scroll-mt-16 overflow-hidden bg-yellow-tint py-24 lg:py-32">
+    <section id="journeys" aria-labelledby="journeys-title" className="scroll-mt-16 overflow-hidden bg-yellow-tint py-16 md:py-24 lg:py-32">
       <RailHead
         id="journeys-title"
         title="Our signature journeys."

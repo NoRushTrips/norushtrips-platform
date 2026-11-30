@@ -46,7 +46,7 @@ export async function ClosingCta({ eyebrow, title, text, action }: ClosingCtaPro
         <p className="max-w-[30ch] text-body-lg text-on-pine">{text}</p>
         <div className="mt-2">{action}</div>
       </div>
-      <div aria-hidden="true" className="relative my-6 h-[21.25rem] overflow-hidden lg:my-0 lg:h-auto lg:self-stretch lg:overflow-visible">
+      <div aria-hidden="true" className="relative my-4 h-[15rem] overflow-hidden md:my-6 md:h-[21.25rem] lg:my-0 lg:h-auto lg:self-stretch lg:overflow-visible">
         <ClosingRoad />
       </div>
       {talkHref && (

@@ -23,7 +23,7 @@ export function PhilosophySection({
   return (
     <section id={id} aria-labelledby="philosophy-title" className={cn(
         "scroll-mt-[calc(var(--nav-bottom)+var(--subnav-h))] bg-white",
-        under === "menu" ? "pt-12 lg:pt-16" : "py-24 lg:py-36",
+        under === "menu" ? "pt-12 lg:pt-16" : "py-16 md:py-24 lg:py-36",
         className,
       )}>
       <Container

@@ -85,7 +85,7 @@ export default async function AboutPage() {
           </Container>
         </section>
 
-        <section aria-label="Our line" className="bg-yellow-tint py-20 lg:py-28">
+        <section aria-label="Our line" className="bg-yellow-tint py-14 md:py-20 lg:py-28">
           <Container className="flex flex-col items-center gap-6 text-center">
             <RoadMark className="size-10!" />
             <p className="max-w-[18ch] text-feature font-headline text-balance">NoRush. Time well travelled.</p>

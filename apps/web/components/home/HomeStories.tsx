@@ -17,7 +17,7 @@ const TAPE = ["", "rotate-3", "-rotate-2"];
 export function HomeStories({ stories }: { stories: StoryRecord[] }) {
   if (stories.length === 0) return null;
   return (
-    <section aria-labelledby="stories-title" className="bg-white py-24 lg:py-32">
+    <section aria-labelledby="stories-title" className="bg-white py-16 md:py-24 lg:py-32">
       <Container className="flex flex-col gap-12 lg:gap-16">
         <h2 id="stories-title" className="text-feature font-headline">
           From people who stayed.
