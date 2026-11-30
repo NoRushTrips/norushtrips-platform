@@ -238,7 +238,7 @@ No icons in the facts.
 - On hover the card lifts 4px and the "+" rotates.
 
 **Closing section**
-- Pine and dark-pine split, side by side on desktop and stacked on smaller screens.
+- Pine and dark-pine split, side by side on desktop and stacked on smaller screens, with the yellow road N between them. The road draws itself once (2.8s) when the section comes into view; under reduced motion it is shown drawn.
 - On one side: eyebrow, feature heading, lead and the page's main action, yellow: **Plan this trip / Plan your trip**.
 - On the other side: "Prefer to talk?", "Speak to our trip designers." and a white **Talk to us** pill. It opens WhatsApp, or email when no WhatsApp number is set in Business identity.
 
