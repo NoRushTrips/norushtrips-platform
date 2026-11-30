@@ -49,7 +49,8 @@ export default async function HowDifferentPage() {
   const stops = journey?.route.filter((s) => s.nights > 0) ?? [];
   const nights = stops.reduce((sum, s) => sum + s.nights, 0);
   const tour = typicalTour(nights);
-  const photo = journey?.heroImage ?? statementImage;
+  // A calm photograph, on purpose: the journey's own hero can be a busy city street.
+  const photo = statementImage;
 
   return (
     <>
@@ -89,7 +90,7 @@ export default async function HowDifferentPage() {
 
           <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
             <div className="flex flex-col gap-5">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[0.875rem] bg-mist">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[0.875rem] lg:aspect-[4/5] bg-mist">
                 <Image
                   src={photo.src}
                   alt={photo.alt}

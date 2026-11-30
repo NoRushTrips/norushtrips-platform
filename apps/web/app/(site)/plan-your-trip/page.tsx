@@ -3,7 +3,7 @@
 import type { Metadata } from "next";
 import { Container, Eyebrow, Section, SectionHeading, Text } from "@norush/ui";
 import { EnquiryForm, type MonthOption } from "@/components/enquiry/EnquiryForm";
-import { JourneyCard } from "@/components/journey/JourneyCard";
+import { JourneyPostcard } from "@/components/journey/JourneyPostcard";
 import { NumberedPoints } from "@/components/site/NumberedPoints";
 import { PageIntro } from "@/components/site/PageIntro";
 import { getJourneyCards } from "@/lib/journeys";
@@ -76,8 +76,8 @@ export default async function PlanYourTripPage({ searchParams }: PageProps) {
                 We will use this journey as the starting point and shape it around you.
               </Text>
             </div>
-            <div className="max-w-md">
-              <JourneyCard journey={selectedJourney} />
+            <div className="w-full max-w-[20rem]">
+              <JourneyPostcard journey={selectedJourney} sizes="20rem" />
             </div>
           </div>
         )}
