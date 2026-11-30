@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { Container, Eyebrow, Logo, Text } from "@norush/ui";
+import { Container, Text } from "@norush/ui";
 import type { BusinessProfileRecord } from "@norush/database";
 import { SOCIAL_NETWORKS, type SocialNetwork } from "@norush/domain";
 import { whatsAppLink } from "@/lib/contact";
+import { BrandLogo } from "./BrandLogo";
 import { PLAN_YOUR_TRIP_HREF, mainNav, type NavLink } from "./navigation";
 
 // Flatten the main navigation for the footer: sub-pages are listed directly.
@@ -12,7 +13,7 @@ const explore: NavLink[] = mainNav
 
 const company: NavLink[] = [
   { label: "About", href: "/about" },
-  { label: "Plan Your Trip", href: PLAN_YOUR_TRIP_HREF },
+  { label: "Plan your trip", href: PLAN_YOUR_TRIP_HREF },
   { label: "Privacy", href: "/privacy" },
 ];
 
@@ -33,14 +34,15 @@ export function Footer({ business: b }: { business: BusinessProfileRecord }) {
   const hasContact = Boolean(b.email || b.phone || whatsapp || address.length > 0 || b.hoursNote);
 
   return (
-    <footer className="bg-ink text-white">
+    // V1 footer (docs/05 §6): a soft yellow tint, grey links that darken on hover, ink headings.
+    <footer className="bg-yellow-tint text-[0.875rem] text-dusk">
       <Container className="flex flex-col gap-14 py-16">
         <div className="flex flex-col gap-12 md:flex-row md:justify-between">
           <div className="flex flex-col gap-4">
             <Link href="/" aria-label="NoRush home" className="tap-target self-start">
-              <Logo tone="white" />
+              <BrandLogo />
             </Link>
-            <Text size="body-lg" className="text-cloud">
+            <Text size="body-lg" className="text-ink">
               Time well travelled.
             </Text>
           </div>
@@ -50,10 +52,8 @@ export function Footer({ business: b }: { business: BusinessProfileRecord }) {
             {/* Contact details from Business identity in the admin; empty ones are left out. */}
             {hasContact && (
               <div className="flex max-w-64 flex-col gap-4">
-                <Eyebrow as="h2" tone="inverse">
-                  Contact
-                </Eyebrow>
-                <address className="flex flex-col gap-0.5 text-body not-italic md:gap-2.5">
+                <h2 className={headingClass}>Contact</h2>
+                <address className="flex flex-col gap-0.5 not-italic md:gap-2">
                   {b.email && (
                     <a href={`mailto:${b.email}`} className={linkClass}>
                       {b.email}
@@ -80,28 +80,28 @@ export function Footer({ business: b }: { business: BusinessProfileRecord }) {
                         href={b.googleMapsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`${linkClass} text-cloud`}
+                        className={linkClass}
                       >
                         {address.join(", ")}
                         <span className="sr-only"> (map, opens in a new tab)</span>
                       </a>
                     ) : (
-                      <span className="text-cloud">{address.join(", ")}</span>
+                      <span>{address.join(", ")}</span>
                     ))}
-                  {b.hoursNote && <span className="text-small text-cloud">{b.hoursNote}</span>}
+                  {b.hoursNote && <span className="text-small">{b.hoursNote}</span>}
                 </address>
               </div>
             )}
             {social.length > 0 && <FooterColumn title="Follow" links={social} external />}
           </div>
         </div>
-        <div className="flex flex-col gap-1.5 border-t border-white/15 pt-6">
-          <Text size="small" className="text-cloud">
+        <div className="flex flex-col gap-1.5 border-t border-cloud pt-6">
+          <Text size="small" className="text-dusk">
             © {new Date().getFullYear()} {b.legalName ?? b.brandName}
             {b.gstin && <> · GSTIN {b.gstin}</>}
           </Text>
           {b.registrations.length > 0 && (
-            <Text size="small" className="text-cloud">
+            <Text size="small" className="text-dusk">
               {b.registrations
                 .map((r) => (r.number ? `${r.name}: ${r.number}` : r.name))
                 .join(" · ")}
@@ -114,7 +114,8 @@ export function Footer({ business: b }: { business: BusinessProfileRecord }) {
 }
 
 // Taller on phones, so a thumb lands on the right link.
-const linkClass = "py-2 text-white transition-colors hover:text-cloud md:py-0";
+const linkClass = "py-2 text-dusk transition-colors hover:text-ink md:py-0";
+const headingClass = "text-[0.875rem] font-semibold tracking-[-0.01em] text-ink";
 
 function FooterColumn({
   title,
@@ -128,10 +129,8 @@ function FooterColumn({
 }) {
   return (
     <nav aria-label={title} className="flex flex-col gap-4">
-      <Eyebrow as="h2" tone="inverse">
-        {title}
-      </Eyebrow>
-      <ul className="flex flex-col gap-0.5 md:gap-2.5">
+      <h2 className={headingClass}>{title}</h2>
+      <ul className="flex flex-col gap-0.5 md:gap-2">
         {links.map((link) => (
           <li key={link.href}>
             {external ? (
@@ -139,13 +138,13 @@ function FooterColumn({
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-block text-body ${linkClass}`}
+                className={`inline-block ${linkClass}`}
               >
                 {link.label}
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             ) : (
-              <Link href={link.href} className={`inline-block text-body ${linkClass}`}>
+              <Link href={link.href} className={`inline-block ${linkClass}`}>
                 {link.label}
               </Link>
             )}

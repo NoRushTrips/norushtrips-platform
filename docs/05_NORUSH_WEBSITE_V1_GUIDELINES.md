@@ -165,7 +165,7 @@ Every page is checked at 1440, 1100, 820 and 390px. Nothing may scroll sideways.
 - Pill shape, at least 48px high, 24px side padding, weight 600.
 - **Primary:** yellow with pine text. Hover goes pine with white text.
 - **Secondary:** white with a 1.5px pine outline. Hover fills pine.
-- **On pine:** white buttons.
+- **On pine:** the main action stays yellow; the second action (Talk to us) is a white pill.
 - Press scales to 0.97.
 - One filled primary per view.
 
@@ -231,9 +231,9 @@ No icons in the facts.
 - On hover the card lifts 4px and the "+" rotates.
 
 **Closing section**
-- Pine and dark-pine split.
-- On one side: eyebrow, feature heading, lead and **Plan this trip / Plan your trip**.
-- On the other side: "Prefer to talk?" with **Talk to us**.
+- Pine and dark-pine split, side by side on desktop and stacked on smaller screens.
+- On one side: eyebrow, feature heading, lead and the page's main action, yellow: **Plan this trip / Plan your trip**.
+- On the other side: "Prefer to talk?", "Speak to our trip designers." and a white **Talk to us** pill. It opens WhatsApp, or email when no WhatsApp number is set in Business identity.
 
 **Motion**
 - Gentle fade-up reveals on scroll (0.9s) and hover transitions of 0.2–0.35s.

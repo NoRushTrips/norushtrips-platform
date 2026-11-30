@@ -7,18 +7,16 @@ import { cn } from "@norush/ui";
 import { isActive, mainNav, type NavItem } from "./navigation";
 
 // inline-flex for links too, so links and the dropdown button share one box and one baseline.
-const linkBase =
-  "inline-flex items-center border-b-2 pb-1 text-body text-ink transition-colors over-hero:text-white";
+// V1 (docs/05 §5): small grey links that darken on hover; the current page is ink and bold.
+const linkBase = "inline-flex min-h-11 items-center text-[0.875rem] transition-colors";
 const linkState = (active: boolean) =>
-  active
-    ? "border-terracotta"
-    : "border-transparent hover:border-cloud over-hero:hover:border-white/60";
+  active ? "font-semibold text-ink" : "text-dusk hover:text-ink";
 
 export function DesktopNav() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Main" className="ml-auto hidden lg:block">
-      <ul className="flex items-center gap-9">
+    <nav aria-label="Main" className="hidden lg:block">
+      <ul className="flex items-center gap-8">
         {mainNav.map((item) => (
           <li key={item.href}>
             {item.children ? (

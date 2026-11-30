@@ -49,7 +49,7 @@ export function MobileNav() {
         aria-controls="mobile-menu"
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((v) => !v)}
-        className="flex size-11 items-center justify-center rounded-full border-[1.5px] border-ink text-ink over-hero:border-white over-hero:text-white"
+        className="-mr-2.5 flex size-11 items-center justify-center text-ink"
       >
         <svg viewBox="0 0 18 14" aria-hidden="true" className="h-3.5 w-[18px]">
           {open ? (
@@ -74,7 +74,7 @@ export function MobileNav() {
         id="mobile-menu"
         aria-label="Main"
         hidden={!open}
-        className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-cloud bg-mist"
+        className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-cloud bg-white"
       >
         <div className="flex flex-col gap-8 px-5 py-8 md:px-8">
           <ul className="flex flex-col gap-1">
