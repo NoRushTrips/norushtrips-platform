@@ -49,11 +49,7 @@ const SELECT = `id, kind, folder_id, storage_path, external_url, alt_text, credi
   experiences(id, title),
   accommodations(id, name),
   home_hero:site_settings!site_settings_home_hero_media_id_fkey(id),
-  home_hero_video:site_settings!site_settings_home_hero_video_id_fkey(id),
-  home_idea:site_settings!site_settings_home_idea_media_id_fkey(id),
-  home_idea_moment1:site_settings!site_settings_home_idea_moment1_media_id_fkey(id),
-  home_idea_moment2:site_settings!site_settings_home_idea_moment2_media_id_fkey(id),
-  home_idea_moment3:site_settings!site_settings_home_idea_moment3_media_id_fkey(id)`;
+  home_hero_video:site_settings!site_settings_home_hero_video_id_fkey(id)`;
 
 type Row = {
   id: string;
@@ -76,10 +72,6 @@ type Row = {
   accommodations: { id: string; name: string }[];
   home_hero: unknown[];
   home_hero_video: unknown[];
-  home_idea: unknown[];
-  home_idea_moment1: unknown[];
-  home_idea_moment2: unknown[];
-  home_idea_moment3: unknown[];
 };
 
 function toItem(client: NoRushClient, row: Row): AdminMediaItem {
@@ -90,18 +82,6 @@ function toItem(client: NoRushClient, row: Row): AdminMediaItem {
       title: "Hero video",
       href: "/homepage",
     })),
-    ...row.home_idea.map(() => ({
-      kind: "Homepage",
-      title: "The NoRush Idea photo",
-      href: "/homepage",
-    })),
-    ...[row.home_idea_moment1, row.home_idea_moment2, row.home_idea_moment3].flatMap((uses, i) =>
-      uses.map(() => ({
-        kind: "Homepage",
-        title: `The NoRush Idea moment ${i + 1}`,
-        href: "/homepage",
-      })),
-    ),
     ...row.tour_hero.map((t) => ({ kind: "Tour", title: t.title, href: `/tours/${t.id}` })),
     ...row.tour_share.map((t) => ({
       kind: "Tour (share)",

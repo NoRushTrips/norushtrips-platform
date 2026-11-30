@@ -55,28 +55,6 @@
   }
 }
 
-/* Slow zoom (The NoRush Idea): a photo settles from slightly enlarged to its natural size as it
-   scrolls into view, in keeping with the pace of the brand. Scroll-driven, so it needs no
-   JavaScript; without support, or with reduced motion, the photo simply stays still. */
-@keyframes slow-zoom {
-  from {
-    transform: scale(1.08);
-  }
-  to {
-    transform: none;
-  }
-}
-
-@utility slow-zoom {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: slow-zoom linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 60%;
-    }
-  }
-}
-
 /* Card photographs (owner decision, 23 October 2026): one gentle treatment for every card image so
    photos of different brightness and contrast read as a set, without tinting them (brand system §08:
    realistic, destination-led colour). Tune here; every card follows. */
@@ -99,4 +77,14 @@
   border: 1px solid var(--color-cloud);
   background-color: var(--color-white);
   box-shadow: 0 2px 12px -4px rgb(29 36 48 / 0.12);
+}
+
+/* Gives a short text link a touch area about 44 px tall without changing how it looks. */
+@utility tap-target {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -0.625rem 0;
+  }
 }

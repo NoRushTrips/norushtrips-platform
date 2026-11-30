@@ -22,7 +22,10 @@ export function Footer({ business: b }: { business: BusinessProfileRecord }) {
     b.addressStreet,
     b.addressLocality,
     [b.addressCity, b.addressPostalCode].filter(Boolean).join(" "),
-    b.addressRegion,
+    // Chandigarh is both the city and the region; don't print it twice.
+    b.addressRegion?.trim().toLowerCase() === b.addressCity?.trim().toLowerCase()
+      ? undefined
+      : b.addressRegion,
   ].filter(Boolean);
   const social = (Object.keys(SOCIAL_NETWORKS) as SocialNetwork[])
     .filter((n) => b.social[n])
@@ -34,7 +37,7 @@ export function Footer({ business: b }: { business: BusinessProfileRecord }) {
       <Container className="flex flex-col gap-14 py-16">
         <div className="flex flex-col gap-12 md:flex-row md:justify-between">
           <div className="flex flex-col gap-4">
-            <Link href="/" aria-label="NoRush home" className="self-start">
+            <Link href="/" aria-label="NoRush home" className="tap-target self-start">
               <Logo tone="white" />
             </Link>
             <Text size="body-lg" className="text-cloud">
@@ -50,7 +53,7 @@ export function Footer({ business: b }: { business: BusinessProfileRecord }) {
                 <Eyebrow as="h2" tone="inverse">
                   Contact
                 </Eyebrow>
-                <address className="flex flex-col gap-2.5 text-body not-italic">
+                <address className="flex flex-col gap-0.5 text-body not-italic md:gap-2.5">
                   {b.email && (
                     <a href={`mailto:${b.email}`} className={linkClass}>
                       {b.email}
@@ -110,7 +113,8 @@ export function Footer({ business: b }: { business: BusinessProfileRecord }) {
   );
 }
 
-const linkClass = "text-white transition-colors hover:text-cloud";
+// Taller on phones, so a thumb lands on the right link.
+const linkClass = "py-2 text-white transition-colors hover:text-cloud md:py-0";
 
 function FooterColumn({
   title,
@@ -127,7 +131,7 @@ function FooterColumn({
       <Eyebrow as="h2" tone="inverse">
         {title}
       </Eyebrow>
-      <ul className="flex flex-col gap-2.5">
+      <ul className="flex flex-col gap-0.5 md:gap-2.5">
         {links.map((link) => (
           <li key={link.href}>
             {external ? (
@@ -135,16 +139,13 @@ function FooterColumn({
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-body text-white transition-colors hover:text-cloud"
+                className={`inline-block text-body ${linkClass}`}
               >
                 {link.label}
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             ) : (
-              <Link
-                href={link.href}
-                className="text-body text-white transition-colors hover:text-cloud"
-              >
+              <Link href={link.href} className={`inline-block text-body ${linkClass}`}>
                 {link.label}
               </Link>
             )}

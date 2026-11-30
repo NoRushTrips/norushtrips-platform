@@ -124,10 +124,11 @@ function FullHero({
     >
       <div className="absolute inset-0 -z-10">
         <HeroMedia image={image} video={video} sizes="100vw" controls="page" />
-        {/* A faint shade at the top keeps the transparent navigation bar readable. */}
+        {/* A shade at the top keeps the transparent navigation bar readable, even on a pale sky
+            (WCAG 1.4.3). */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/45 to-transparent"
+          className="absolute inset-x-0 top-0 h-48 bg-[linear-gradient(to_bottom,rgb(29_36_48/0.72)_0%,rgb(29_36_48/0.58)_38%,transparent_100%)]"
         />
         {/* Ink shade behind the text so it stays readable on any frame (WCAG 1.4.3): about 70%
             at the bottom-left, fading to clear across the frame. Small screens: from the bottom. */}

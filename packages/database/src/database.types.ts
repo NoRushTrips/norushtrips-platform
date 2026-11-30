@@ -848,45 +848,18 @@ export type Database = {
         Row: {
           home_hero_media_id: string | null;
           home_hero_video_id: string | null;
-          home_idea_heading: string | null;
-          home_idea_media_id: string | null;
-          home_idea_moment1_caption: string | null;
-          home_idea_moment1_media_id: string | null;
-          home_idea_moment2_caption: string | null;
-          home_idea_moment2_media_id: string | null;
-          home_idea_moment3_caption: string | null;
-          home_idea_moment3_media_id: string | null;
-          home_idea_text: string | null;
           id: boolean;
           updated_at: string;
         };
         Insert: {
           home_hero_media_id?: string | null;
           home_hero_video_id?: string | null;
-          home_idea_heading?: string | null;
-          home_idea_media_id?: string | null;
-          home_idea_moment1_caption?: string | null;
-          home_idea_moment1_media_id?: string | null;
-          home_idea_moment2_caption?: string | null;
-          home_idea_moment2_media_id?: string | null;
-          home_idea_moment3_caption?: string | null;
-          home_idea_moment3_media_id?: string | null;
-          home_idea_text?: string | null;
           id?: boolean;
           updated_at?: string;
         };
         Update: {
           home_hero_media_id?: string | null;
           home_hero_video_id?: string | null;
-          home_idea_heading?: string | null;
-          home_idea_media_id?: string | null;
-          home_idea_moment1_caption?: string | null;
-          home_idea_moment1_media_id?: string | null;
-          home_idea_moment2_caption?: string | null;
-          home_idea_moment2_media_id?: string | null;
-          home_idea_moment3_caption?: string | null;
-          home_idea_moment3_media_id?: string | null;
-          home_idea_text?: string | null;
           id?: boolean;
           updated_at?: string;
         };
@@ -901,34 +874,6 @@ export type Database = {
           {
             foreignKeyName: "site_settings_home_hero_video_id_fkey";
             columns: ["home_hero_video_id"];
-            isOneToOne: false;
-            referencedRelation: "media_assets";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "site_settings_home_idea_media_id_fkey";
-            columns: ["home_idea_media_id"];
-            isOneToOne: false;
-            referencedRelation: "media_assets";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "site_settings_home_idea_moment1_media_id_fkey";
-            columns: ["home_idea_moment1_media_id"];
-            isOneToOne: false;
-            referencedRelation: "media_assets";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "site_settings_home_idea_moment2_media_id_fkey";
-            columns: ["home_idea_moment2_media_id"];
-            isOneToOne: false;
-            referencedRelation: "media_assets";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "site_settings_home_idea_moment3_media_id_fkey";
-            columns: ["home_idea_moment3_media_id"];
             isOneToOne: false;
             referencedRelation: "media_assets";
             referencedColumns: ["id"];

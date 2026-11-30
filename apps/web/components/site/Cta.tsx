@@ -51,7 +51,7 @@ export function HeroTextCta({ className, children, ...props }: ComponentProps<ty
   return (
     <Link
       className={textLinkClasses(
-        `inline-flex items-center gap-2 text-body font-medium in-data-[tone=dark]:text-white in-data-[tone=dark]:hover:border-white ${className ?? ""}`,
+        `tap-target inline-flex items-center gap-2 text-body font-medium in-data-[tone=dark]:text-white in-data-[tone=dark]:hover:border-white ${className ?? ""}`,
       )}
       {...props}
     >

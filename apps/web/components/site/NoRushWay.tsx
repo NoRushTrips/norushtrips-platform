@@ -1,5 +1,5 @@
-import { Container, Eyebrow, Heading, Section } from "@norush/ui";
-import { QuestionList, type QuestionItem } from "./QuestionList";
+import type { QuestionItem } from "./QuestionList";
+import { QuestionSection } from "./QuestionSection";
 
 /**
  * The NoRush Way (brand system §03), told as the questions every journey has to pass. Each
@@ -35,17 +35,11 @@ export function NoRushWaySection({
   title?: string;
 }) {
   return (
-    <Section tone="white">
-      <Container className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <div className="flex flex-col gap-4 lg:sticky lg:top-28 lg:self-start">
-          <Eyebrow>The NoRush Way</Eyebrow>
-          {/* H1 size for weight on the page; still an h2 in the outline. */}
-          <Heading size="h1" as="h2">
-            {title}
-          </Heading>
-        </div>
-        <QuestionList items={noRushQuestions} name="norush-way" openFirst size="large" />
-      </Container>
-    </Section>
+    <QuestionSection
+      eyebrow="The NoRush Way"
+      title={title}
+      items={noRushQuestions}
+      name="norush-way"
+    />
   );
 }

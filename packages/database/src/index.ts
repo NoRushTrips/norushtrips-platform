@@ -105,15 +105,10 @@ export { EnquiryError, submitEnquiry } from "./repositories/enquiries";
 export type { EnquiryFailure } from "./repositories/enquiries";
 export {
   getHomeHero,
-  getHomeIdea,
   getHomeSettingsForEdit,
   updateHomeSettings,
 } from "./repositories/site-settings";
-export type {
-  HomeHeroRecord,
-  HomeIdeaMomentRecord,
-  HomeIdeaRecord,
-} from "./repositories/site-settings";
+export type { HomeHeroRecord } from "./repositories/site-settings";
 export {
   EMPTY_BUSINESS_PROFILE,
   getBusinessProfile,

@@ -9,7 +9,10 @@ export const waysToTravel: WayToTravel[] = [
       "Fewer hotel changes and room to breathe between plans, paced for every age in the group.",
     intro:
       "Journeys paced for the whole family: fewer hotel changes, shorter travel days and time built in for everyone to enjoy where you are.",
-    image: { src: "/mock/journeys/coast.svg", alt: "Placeholder: coastline with low sun" },
+    image: {
+      src: "/images/ways-to-travel/family.jpg",
+      alt: "A mother and daughter looking out over the Da Nang coastline",
+    },
     approach: [
       {
         title: "Fewer hotel changes",
@@ -37,7 +40,10 @@ export const waysToTravel: WayToTravel[] = [
       "Honeymoons, anniversaries and milestones, with time set aside for the moments that matter.",
     intro:
       "Honeymoons, anniversaries and milestones, planned with time set aside for the moments you will remember.",
-    image: { src: "/mock/journeys/forest.svg", alt: "Placeholder: wooded hills and a lodge" },
+    image: {
+      src: "/images/ways-to-travel/couples.jpg",
+      alt: "Benches under an old tree beside an emerald river in Ninh Binh",
+    },
     approach: [
       {
         title: "Fewer, better stays",

@@ -1,26 +1,20 @@
-// Homepage content (Phase 5). Approved copy comes from docs/02_NORUSH_BRAND_SYSTEM.md and the
-// Phase 5 brief. Journeys, destinations and Ways to Travel come from lib/ data layers.
+// Homepage content. The hero is the approved copy; the rest was written in the design-skill run of
+// 25 November 2026 (decision log) and is DRAFT.
+// Journeys, destinations and Ways to Travel come from lib/ data layers.
 import type { JourneyImage } from "../journey/types";
 
 export const hero = {
   headline: "Time well travelled.",
   supporting:
-    "Thoughtfully paced journeys that give you more time to experience a place — and less reason to rush through it.",
+    "Holidays for families and couples, planned with fewer hotel changes and longer stays in each place.",
   image: {
     src: "/mock/journeys/lake.svg",
     alt: "Placeholder: a calm lake below mountains",
   } satisfies JourneyImage,
 };
 
-/** Placeholder photos for The NoRush Idea, shown until photos are chosen in the admin. */
-export const homeIdeaImages = {
-  main: {
-    src: "/mock/journeys/mountains.svg",
-    alt: "Placeholder: a quiet mountain valley",
-  } satisfies JourneyImage,
-  moments: [
-    { src: "/mock/journeys/forest.svg", alt: "Placeholder: a forest path" },
-    { src: "/mock/journeys/coast.svg", alt: "Placeholder: a calm stretch of coast" },
-    { src: "/mock/journeys/lake.svg", alt: "Placeholder: a still lake" },
-  ] satisfies JourneyImage[],
+/** The editorial statement's photograph: the founder's own (library P373, location data removed). */
+export const statementImage: JourneyImage = {
+  src: "/images/home/river.jpg",
+  alt: "A wide, still river under old trees in Ninh Binh, Vietnam",
 };
