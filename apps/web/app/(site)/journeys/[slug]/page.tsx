@@ -1,9 +1,9 @@
-// Journey Detail template (Phase 6): one dynamic page for every journey.
+// Journey page (V1 redesign, docs/05 §7): one dynamic page for every journey.
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { minorDigits } from "@norush/database";
 import {
-  JourneyAbout,
+  JourneyBookingSteps,
   JourneyExperiences,
   JourneyHero,
   JourneyHighlights,
@@ -15,15 +15,12 @@ import {
   JourneyPlanCta,
   JourneyQuestions,
   JourneySidebar,
-  JourneyStays,
   JourneyVisa,
   journeySections,
 } from "@/components/journey/detail/JourneyDetailSections";
 import { Band } from "@/components/detail/Band";
-import { Reassurances } from "@/components/detail/Reassurances";
 import { DetailBody } from "@/components/detail/DetailBody";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { PageTrail } from "@/components/site/PageTrail";
 import { getJourney, getJourneySlugs } from "@/lib/journeys";
 import { breadcrumbJsonLd, faqJsonLd, journeyJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -54,9 +51,15 @@ export default async function JourneyPage({ params }: PageProps) {
     ? minorDigits(journey.indicativePrice.from.currency)
     : 0;
   const sections = journeySections(journey);
-  // All white below the hero (owner decision, 26 October 2026, replacing the Mist/white
-  // alternation); bandTones() can bring the alternation back.
-  const tone = Object.fromEntries(sections.map((section) => [section.id, "white" as const]));
+  // A band only for sections with content, so an empty one leaves no gap.
+  const shown = new Set([
+    ...sections.map((s) => s.id),
+    ...(journey.highlights.length > 0 ? ["highlights"] : []),
+    ...(journey.whyThisJourney.body || journey.whyThisJourney.pacingPoints.length > 0
+      ? ["pacing"]
+      : []),
+  ]);
+  const tone = (id: string) => (shown.has(id) ? ("white" as const) : undefined);
 
   return (
     <>
@@ -69,59 +72,49 @@ export default async function JourneyPage({ params }: PageProps) {
       />
       <JsonLd data={faqJsonLd(journey.faqs)} />
 
+      {/* Breadcrumb, title, facts and the gallery (the first focus). */}
       <JourneyHero journey={journey} />
-      {/* White below the hero (owner decision, 26 October 2026). */}
       <div className="bg-white">
-        <PageTrail
-          crumbs={[{ label: "Journeys", href: "/journeys" }, { label: journey.title }]}
-          path={`/journeys/${journey.slug}`}
-          title={journey.title}
-        />
         <DetailBody
-          about={<JourneyAbout journey={journey} />}
+          about={null}
           tabs={sections}
           tabsLabel="Journey sections"
-          // The tabs appear once most of the first section (Highlights) has been read.
-          tabsRevealAfter={sections[0] && { sectionId: sections[0].id, share: 0.65 }}
           sidebar={<JourneySidebar journey={journey} />}
-          sidebarAfter={<Reassurances />}
           sidebarLabel="Price and enquiry"
-          // After the itinerary, the sections run full width and the sidebar stops pinning.
+          // After the itinerary the trip card stops and the sections run full width.
           wide={
             <>
-              <Band tone={tone["included"]}>
+              <Band tone={tone("included")}>
                 <JourneyInclusions journey={journey} />
               </Band>
-              <Band tone={tone["experiences"]}>
+              <Band tone={tone("experiences")}>
                 <JourneyExperiences journey={journey} />
               </Band>
-              <Band tone={tone["stays"]}>
-                <JourneyStays journey={journey} />
-              </Band>
-              <Band tone={tone.visa}>
+              <Band tone={tone("visa")}>
                 <JourneyVisa journey={journey} />
               </Band>
-              <Band tone={tone["must-know"]}>
+              <Band tone={tone("must-know")}>
                 <JourneyMustKnow journey={journey} />
               </Band>
-              <Band tone={tone["pacing"]}>
+              <Band tone={tone("pacing")}>
                 <JourneyPacing journey={journey} />
               </Band>
-              <Band tone={tone["questions"]}>
+              <Band tone={tone("questions")}>
                 <JourneyQuestions journey={journey} />
+              </Band>
+              <Band tone={tone("booking")}>
+                <JourneyBookingSteps />
               </Band>
             </>
           }
         >
-          {/* Most important first (owner decision, 26 October 2026). */}
-          {/* The sticky card starts level with the Overview (owner decision, 26 October 2026). */}
-          <Band tone="white">
+          <Band tone={tone("overview")}>
             <JourneyOverview journey={journey} />
           </Band>
-          <Band tone={tone.highlights}>
+          <Band tone={tone("highlights")}>
             <JourneyHighlights journey={journey} />
           </Band>
-          <Band tone={tone.itinerary}>
+          <Band tone={tone("itinerary")}>
             <JourneyItinerary journey={journey} />
           </Band>
         </DetailBody>

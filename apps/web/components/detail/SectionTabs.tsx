@@ -82,7 +82,7 @@ export function SectionTabs({
   const tabs = (
     <ul
       ref={list}
-      className="flex h-(--subnav-h) items-stretch gap-1 overflow-x-auto px-3 [scrollbar-width:none] md:px-6 lg:px-2"
+      className="flex h-(--subnav-h) items-stretch gap-6 overflow-x-auto px-5 [scrollbar-width:none] md:gap-7 md:px-8 lg:px-0"
     >
       {sections.map((s) => {
         const current = s.id === active;
@@ -93,9 +93,11 @@ export function SectionTabs({
               data-section={s.id}
               aria-current={current ? "location" : undefined}
               className={cn(
-                "flex items-center border-b-2 px-3 text-body whitespace-nowrap transition-colors",
+                // V1 section menu (docs/05 §5): small grey links; the current one ink, bold and
+                // underlined in pine.
+                "flex items-center border-b-2 text-[0.875rem] whitespace-nowrap transition-colors",
                 current
-                  ? "border-terracotta font-medium text-ink"
+                  ? "border-pine font-semibold text-ink"
                   : "border-transparent text-dusk hover:text-ink",
               )}
             >
