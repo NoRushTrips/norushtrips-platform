@@ -2,6 +2,7 @@
 // photograph and video are chosen in the admin.
 import type { Metadata } from "next";
 import {
+  HomeDestinations,
   HomeFinalCta,
   HomeHero,
   HomeJourneys,
@@ -9,6 +10,7 @@ import {
 } from "@/components/home/HomeSections";
 import { HomeStories } from "@/components/home/HomeStories";
 import { getBusiness } from "@/lib/business";
+import { getDestinationCards } from "@/lib/destinations";
 import { getHomeHero } from "@/lib/home";
 import { getFeaturedJourneyCards } from "@/lib/journeys";
 import { getStories } from "@/lib/stories";
@@ -20,9 +22,10 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [business, heroMedia, featuredJourneys, stories] = await Promise.all([
+  const [business, heroMedia, destinations, featuredJourneys, stories] = await Promise.all([
     getBusiness(),
     getHomeHero(),
+    getDestinationCards(),
     getFeaturedJourneyCards(),
     getStories(),
   ]);
@@ -32,6 +35,7 @@ export default async function HomePage() {
       <JsonLd data={websiteJsonLd()} />
       <HomeHero image={heroMedia.image} video={heroMedia.video} />
       <HomePhilosophy />
+      <HomeDestinations destinations={destinations} />
       <HomeJourneys journeys={featuredJourneys} />
       {/* Only when published stories exist (docs/05 §7). */}
       <HomeStories stories={stories} />

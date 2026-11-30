@@ -3,10 +3,20 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
- * A row of postcard cards that scrolls sideways, with previous and next buttons (docs/05 §6–7).
- * The buttons are disabled at either end; swipe and trackpad scrolling work as usual.
+ * A row of cards that scrolls sideways, with previous and next buttons (docs/05 §6–7). The
+ * buttons are disabled at either end (both when everything fits); swipe and trackpad scrolling
+ * work as usual.
  */
-export function JourneyRail({ children, label }: { children: ReactNode; label: string }) {
+export function JourneyRail({
+  children,
+  label,
+  itemName = "journeys",
+}: {
+  children: ReactNode;
+  label: string;
+  /** For the buttons' names, e.g. "Previous destinations". */
+  itemName?: string;
+}) {
   const rail = useRef<HTMLUListElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
@@ -47,13 +57,16 @@ export function JourneyRail({ children, label }: { children: ReactNode; label: s
       >
         {children}
       </ul>
-      <div className="mx-auto flex w-full max-w-page justify-end gap-3 px-5 md:px-8 lg:px-16">
-        <button type="button" onClick={() => step(-1)} disabled={atStart} aria-label="Previous journeys" className={button}>
+      {/* Hidden when every card fits: there is nothing to scroll. */}
+      <div
+        className={`mx-auto flex w-full max-w-page justify-end gap-3 px-5 md:px-8 lg:px-16 ${atStart && atEnd ? "hidden" : ""}`}
+      >
+        <button type="button" onClick={() => step(-1)} disabled={atStart} aria-label={`Previous ${itemName}`} className={button}>
           <svg viewBox="0 0 8 13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-3 w-2">
             <path d="M6.5 1.5l-5 5 5 5" />
           </svg>
         </button>
-        <button type="button" onClick={() => step(1)} disabled={atEnd} aria-label="Next journeys" className={button}>
+        <button type="button" onClick={() => step(1)} disabled={atEnd} aria-label={`Next ${itemName}`} className={button}>
           <svg viewBox="0 0 8 13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-3 w-2">
             <path d="M1.5 1.5l5 5-5 5" />
           </svg>

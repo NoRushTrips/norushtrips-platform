@@ -4,6 +4,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@norush/ui";
+import { DestinationCard } from "../destination/DestinationCard";
+import type { DestinationCardData } from "../destination/types";
 import { JourneyPostcard } from "../journey/JourneyPostcard";
 import type { HeroVideo, JourneyCardData, JourneyImage } from "../journey/types";
 import { ClosingCta } from "../site/ClosingCta";
@@ -90,7 +92,49 @@ export function HomePhilosophy() {
   );
 }
 
-/** 3 · Our signature journeys: postcard cards in a sideways row. */
+/**
+ * 3 · Where would you like to go? Destination postcards in a sideways row, each opening its
+ * destination page. Four fit across a large screen; more scroll.
+ */
+export function HomeDestinations({ destinations }: { destinations: DestinationCardData[] }) {
+  if (destinations.length === 0) return null;
+  return (
+    <section aria-labelledby="destinations-title" className="overflow-hidden border-t border-cloud bg-white py-24 lg:py-32">
+      <Container className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pb-8">
+        <div className="flex flex-col gap-3.5">
+          <h2 id="destinations-title" className="text-feature font-headline">
+            Where would you like to go?
+          </h2>
+          <p className="max-w-[44ch] text-body-lg text-ink">
+            A small number of places we know well. Pick one to see how we would plan it.
+          </p>
+        </div>
+        <Link
+          href="/destinations"
+          className="inline-flex min-h-11 items-center gap-1.5 font-semibold transition-colors hover:text-mustard"
+        >
+          All destinations
+          <svg viewBox="0 0 8 13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-3 w-2">
+            <path d="M1.5 1.5l5 5-5 5" />
+          </svg>
+        </Link>
+      </Container>
+      <JourneyRail label="Destinations" itemName="destinations">
+        {destinations.map((d) => (
+          <li key={d.slug} className="flex shrink-0 snap-start">
+            <DestinationCard
+              destination={d}
+              imageSizes="(min-width: 1024px) 22vw, 70vw"
+              className="w-[clamp(15rem,calc((min(100vw,82rem)-8rem-3.75rem)/4),18.125rem)]"
+            />
+          </li>
+        ))}
+      </JourneyRail>
+    </section>
+  );
+}
+
+/** 4 · Our signature journeys: journey cards in a sideways row. */
 export function HomeJourneys({ journeys }: { journeys: JourneyCardData[] }) {
   if (journeys.length === 0) return null;
   return (
@@ -119,7 +163,7 @@ export function HomeJourneys({ journeys }: { journeys: JourneyCardData[] }) {
   );
 }
 
-/** 4 · Closing section */
+/** 5 · Closing section */
 export function HomeFinalCta() {
   return (
     <ClosingCta
