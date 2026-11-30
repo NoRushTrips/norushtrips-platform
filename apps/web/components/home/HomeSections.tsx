@@ -57,6 +57,42 @@ export function HomePhilosophy() {
 }
 
 /**
+ * The heading of a home row of cards: title and lead on the left, the link to the full list on the
+ * right (under them on small screens). Shared by destinations and journeys so both read the same.
+ */
+function RailHead({
+  id,
+  title,
+  lead,
+  link,
+}: {
+  id: string;
+  title: string;
+  lead: string;
+  link: { href: string; label: string };
+}) {
+  return (
+    <Container className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pb-8">
+      <div className="flex flex-col gap-3.5">
+        <h2 id={id} className="text-feature font-headline">
+          {title}
+        </h2>
+        <p className="max-w-[44ch] text-body-lg text-ink">{lead}</p>
+      </div>
+      <Link
+        href={link.href}
+        className="inline-flex min-h-11 items-center gap-1.5 font-semibold transition-colors hover:text-mustard"
+      >
+        {link.label}
+        <svg viewBox="0 0 8 13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-3 w-2">
+          <path d="M1.5 1.5l5 5-5 5" />
+        </svg>
+      </Link>
+    </Container>
+  );
+}
+
+/**
  * 3 · Where would you like to go? Destination postcards in a sideways row, each opening its
  * destination page. Four fit across a large screen; more scroll.
  */
@@ -64,25 +100,12 @@ export function HomeDestinations({ destinations }: { destinations: DestinationCa
   if (destinations.length === 0) return null;
   return (
     <section aria-labelledby="destinations-title" className="overflow-hidden border-t border-cloud bg-white py-24 lg:py-32">
-      <Container className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pb-8">
-        <div className="flex flex-col gap-3.5">
-          <h2 id="destinations-title" className="text-feature font-headline">
-            Where would you like to go?
-          </h2>
-          <p className="max-w-[44ch] text-body-lg text-ink">
-            A small number of places we know well. Pick one to see how we would plan it.
-          </p>
-        </div>
-        <Link
-          href="/destinations"
-          className="inline-flex min-h-11 items-center gap-1.5 font-semibold transition-colors hover:text-mustard"
-        >
-          All destinations
-          <svg viewBox="0 0 8 13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-3 w-2">
-            <path d="M1.5 1.5l5 5-5 5" />
-          </svg>
-        </Link>
-      </Container>
+      <RailHead
+        id="destinations-title"
+        title="Where would you like to go?"
+        lead="A small number of places we know well. Pick one to see how we would plan it."
+        link={{ href: "/destinations", label: "All destinations" }}
+      />
       <JourneyRail label="Destinations" itemName="destinations">
         {destinations.map((d) => (
           <li key={d.slug} className="flex shrink-0 snap-start">
@@ -103,16 +126,13 @@ export function HomeJourneys({ journeys }: { journeys: JourneyCardData[] }) {
   if (journeys.length === 0) return null;
   return (
     <section id="journeys" aria-labelledby="journeys-title" className="scroll-mt-16 overflow-hidden bg-yellow-tint py-24 lg:py-32">
-      <Container className="flex flex-col gap-3.5 pb-8">
-        <h2 id="journeys-title" className="text-feature font-headline">
-          Our signature journeys.
-        </h2>
-        <p className="max-w-[44ch] text-body-lg text-ink">
-          The nights are already where we think they belong. From there, we shape the route around
-          you.
-        </p>
-      </Container>
-      <JourneyRail label="Signature journeys">
+      <RailHead
+        id="journeys-title"
+        title="Our signature journeys."
+        lead="The nights are already where we think they belong. From there, we shape the route around you."
+        link={{ href: "/journeys", label: "All journeys" }}
+      />
+      <JourneyRail label="Signature journeys" itemName="journeys">
         {journeys.map((j) => (
           <li key={j.slug} className="flex shrink-0 snap-start">
             <JourneyPostcard
