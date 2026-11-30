@@ -1,12 +1,9 @@
-// Destination page, V1 redesign (docs/05_NORUSH_WEBSITE_V1_GUIDELINES.md §5–6). Built like the
-// journey page: breadcrumb, title, lead, fact row and photograph; then the section menu, with the
-// plan card beside Overview and When to go; then the full-width sections and the closing section.
+// Destination page, V1 redesign (docs/05_NORUSH_WEBSITE_V1_GUIDELINES.md §5–6): breadcrumb, title,
+// lead, the page's actions, fact row and photograph; then the section menu and every section at
+// full width (no sidebar, owner decision, 30 November 2026); then the closing section.
 // Every block renders from typed DestinationDetail data; nothing here is destination-specific.
 import Image from "next/image";
-import { getBusiness } from "@/lib/business";
-import { whatsAppLink } from "@/lib/contact";
 import { plural } from "@/lib/format";
-import { absoluteUrl } from "@/lib/seo";
 import { MustKnowBlock, VisaBlock, hasMustKnow, hasVisa } from "../../detail/TravelInfo";
 import { DetailBlock, sectionText } from "../../detail/DetailBlock";
 import { JourneyGrid } from "../../journey/JourneyGrid";
@@ -14,7 +11,7 @@ import type { JourneyCardData } from "../../journey/types";
 import { Breadcrumb } from "../../site/Breadcrumb";
 import { ClosingCta } from "../../site/ClosingCta";
 import { EmptyState } from "../../site/EmptyState";
-import { PrimaryCta } from "../../site/Cta";
+import { HeroTextCta, PrimaryCta } from "../../site/Cta";
 import { HeroVideo } from "../../site/HeroVideo";
 import { QuestionList } from "../../site/QuestionList";
 import type { DestinationDetail } from "../types";
@@ -48,7 +45,7 @@ export function destinationSections(
     .map(({ id, label }) => ({ id, label }));
 }
 
-/** Hero: breadcrumb, title, lead, the fact row and the photograph. */
+/** Hero: breadcrumb, title, lead, actions, the fact row and the photograph. */
 export function DestinationHero({ destination, journeys }: WithJourneys) {
   const best = bestSeasons(destination);
   const facts = [
@@ -73,6 +70,10 @@ export function DestinationHero({ destination, journeys }: WithJourneys) {
         {destination.intro && (
           <p className="mt-4 max-w-[40em] text-body-lg text-ink">{destination.intro}</p>
         )}
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <PrimaryCta />
+          {journeys.length > 0 && <HeroTextCta href="#journeys">See the journeys</HeroTextCta>}
+        </div>
         {facts.length > 0 && (
           <dl className="mt-6 grid grid-cols-2 border-y border-cloud md:grid-cols-3">
             {facts.map((f, i) => (
@@ -272,60 +273,6 @@ export function DestinationQuestions({ destination }: Props) {
     <DetailBlock id="questions" title={`${destination.name}: questions`}>
       <QuestionList items={destination.faqs} name="faq" />
     </DetailBlock>
-  );
-}
-
-/** The plan card beside Overview and When to go: the trip card's look (docs/05 §6). */
-export async function DestinationSidebar({ destination, journeys }: WithJourneys) {
-  const best = bestSeasons(destination);
-  const business = await getBusiness();
-  const talk = whatsAppLink(
-    `Hi NoRush, I have a question about ${destination.name}: ${absoluteUrl(`/destinations/${destination.slug}`)}`,
-    business.whatsapp,
-  );
-  const facts = [
-    { label: "Best time", value: best.length > 0 ? best.join(" · ") : undefined },
-    { label: "Journeys", value: journeys.length > 0 ? String(journeys.length) : undefined },
-  ].filter((f): f is { label: string; value: string } => Boolean(f.value));
-
-  return (
-    <div className="flex flex-col gap-6">
-      <div className="rounded-[1.5rem] bg-white p-7 shadow-[0_18px_44px_-18px_rgb(14_30_30/0.28),0_0_0_1px_var(--color-cloud)]">
-        <p className="text-[0.875rem] text-dusk">Plan a trip to</p>
-        <p className="text-[2.125rem] leading-tight font-bold tracking-[-0.04em]">{destination.name}</p>
-        {facts.length > 0 && (
-          <dl className="my-5 grid grid-cols-2 gap-x-4 gap-y-3.5 border-y border-cloud py-4">
-            {facts.map((f) => (
-              <div key={f.label}>
-                <dt className="text-[0.78125rem] text-dusk">{f.label}</dt>
-                <dd className="text-[0.90625rem] leading-snug font-bold tracking-[-0.015em]">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <div className={`grid gap-2.5 ${facts.length === 0 ? "mt-5" : ""}`}>
-          <PrimaryCta className="w-full justify-center" />
-          {talk && (
-            <a
-              href={talk}
-              data-whatsapp-inline
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-white px-6 font-semibold text-pine shadow-[inset_0_0_0_1.5px_var(--color-pine)] transition-colors hover:bg-pine hover:text-white"
-            >
-              Talk to us
-              <span className="sr-only"> on WhatsApp (opens in a new tab)</span>
-            </a>
-          )}
-        </div>
-        <p className="mt-3.5 text-center text-small text-dusk">
-          We’ll shape it around you and reply within 1 working day.
-        </p>
-      </div>
-      <p aria-hidden="true" className="-rotate-2 text-center font-hand text-[1.75rem] leading-none text-pine">
-        Your dates. Your pace.
-      </p>
-    </div>
   );
 }
 

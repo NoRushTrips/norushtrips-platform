@@ -288,6 +288,12 @@ No icons in the facts.
 - the subline under the journey title
 - the eyebrow above the title
 
+**Destination page** (`/destinations/[slug]`)
+1. Hero: breadcrumb, name, lead, Plan your trip and See the journeys, fact row (Best time, Journeys, Places worth time), then the photo or video.
+2. Sticky section menu.
+3. Every section at full width, with **no sidebar** (owner decision, 30 November 2026): Overview (summary, the NoRush view, what makes it special), When to go, Journeys (journey cards), Places worth time, Visa, Good to know, FAQ.
+4. Closing section and footer.
+
 **How NoRush trips are different** (`/how-norush-is-different`; final URL to be confirmed)
 - Breadcrumb, page title, lead.
 - "Fewer stops. Longer stays.":
