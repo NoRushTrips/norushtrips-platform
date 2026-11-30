@@ -1,7 +1,6 @@
 // Home page, V1 redesign (docs/05 §7): the hero, "Why fewer places?", the signature journeys and
 // the closing section. Explanations live on their own pages, not here. Stories join when real ones
 // exist in the admin.
-import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@norush/ui";
 import { DestinationCard } from "../destination/DestinationCard";
@@ -9,13 +8,11 @@ import type { DestinationCardData } from "../destination/types";
 import { JourneyPostcard } from "../journey/JourneyPostcard";
 import type { HeroVideo, JourneyCardData, JourneyImage } from "../journey/types";
 import { ClosingCta } from "../site/ClosingCta";
+import { PhilosophySection } from "../site/Philosophy";
 import { HeroTextCta, PrimaryCta } from "../site/Cta";
-import { FillStatement } from "./FillStatement";
 import { JourneyRail } from "./JourneyRail";
 import { RoadHero } from "./RoadHero";
-import { hero, philosophy, statementImage } from "./home-content";
-
-const eyebrowClass = "text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase";
+import { hero, statementImage } from "./home-content";
 
 /**
  * 1 · Hero. The photograph and video are the ones chosen in the admin; the bundled photograph is
@@ -54,42 +51,9 @@ export function HomeHero({ image, video }: { image?: JourneyImage; video?: HeroV
   );
 }
 
-/** 2 · Why fewer places? A statement that fills in as you read, beside a postcard. */
+/** 2 · Why fewer places? Shared with About (#philosophy). */
 export function HomePhilosophy() {
-  return (
-    <section aria-labelledby="philosophy-title" className="bg-white py-24 lg:py-36">
-      <Container className="grid items-center gap-14 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-24">
-        <div>
-          <p className={eyebrowClass}>Our philosophy</p>
-          <h2 id="philosophy-title" className="mt-3.5 text-feature font-headline">
-            Why fewer places?
-          </h2>
-          <FillStatement
-            text={philosophy.statement}
-            className="mt-8 max-w-[30em] text-[clamp(1.45rem,2.5vw,2.15rem)] leading-[1.3] font-semibold tracking-[-0.025em] text-pretty"
-          />
-          <Link
-            href="/how-norush-is-different"
-            className="mt-6 inline-flex min-h-11 items-center gap-1.5 font-semibold transition-colors hover:text-mustard"
-          >
-            How NoRush trips are different
-            <svg viewBox="0 0 8 13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-3 w-2">
-              <path d="M1.5 1.5l5 5-5 5" />
-            </svg>
-          </Link>
-        </div>
-        <figure className="relative mx-auto w-full max-w-[26rem] rotate-2 bg-white p-3.5 pb-16 shadow-[0_14px_36px_rgb(14_30_30/0.16)]">
-          <span aria-hidden="true" className="absolute -top-4 left-1/2 z-10 h-[2.125rem] w-[7.5rem] -translate-x-1/2 -rotate-4 bg-[rgb(232_224_204/0.85)]" />
-          <div className="relative aspect-[4/5] overflow-hidden">
-            <Image src={statementImage.src} alt={statementImage.alt} fill sizes="(min-width: 768px) 26rem, 100vw" className="object-cover" />
-          </div>
-          <figcaption className="absolute bottom-4 left-5 font-hand text-[1.875rem] leading-none text-pine">
-            {philosophy.caption}
-          </figcaption>
-        </figure>
-      </Container>
-    </section>
-  );
+  return <PhilosophySection />;
 }
 
 /**

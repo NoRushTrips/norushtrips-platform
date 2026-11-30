@@ -1,12 +1,12 @@
 // About NoRush. Copy is the approved About text from docs/02_NORUSH_BRAND_SYSTEM.md §05.
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Container } from "@norush/ui";
 import { RoadMark } from "@/components/site/BrandLogo";
 import { ClosingCta } from "@/components/site/ClosingCta";
 import { PrimaryCta } from "@/components/site/Cta";
 import { NoRushWaySection } from "@/components/site/NoRushWay";
 import { PageIntro } from "@/components/site/PageIntro";
+import { PhilosophySection } from "@/components/site/Philosophy";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -23,6 +23,8 @@ export default function AboutPage() {
         title="A good holiday shouldn’t feel like a race."
         intro="We started NoRush with a simple belief: a good holiday shouldn’t feel like a race from one place to the next."
       />
+
+      <PhilosophySection id="philosophy" className="scroll-mt-20 border-t border-cloud" />
 
       <section aria-labelledby="about-title" className="border-t border-cloud bg-white py-14 lg:py-20">
         <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
@@ -62,19 +64,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <NoRushWaySection
-        aside={
-          <Link
-            href="/how-norush-is-different"
-            className="mt-2 inline-flex min-h-11 items-center gap-1.5 self-start font-semibold transition-colors hover:text-mustard"
-          >
-            How NoRush trips are different
-            <svg viewBox="0 0 8 13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-3 w-2">
-              <path d="M1.5 1.5l5 5-5 5" />
-            </svg>
-          </Link>
-        }
-      />
+      <NoRushWaySection />
 
       <ClosingCta
         title="Take your time."

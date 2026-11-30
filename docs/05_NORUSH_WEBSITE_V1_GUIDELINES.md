@@ -294,13 +294,21 @@ No icons in the facts.
 3. Every section at full width, with **no sidebar** (owner decision, 30 November 2026): Overview (summary, the NoRush view, what makes it special), When to go, Journeys (journey cards), Places worth time, Visa, Good to know, FAQ.
 4. Closing section and footer.
 
+**About** (`/about`)
+1. Breadcrumb, page title, lead.
+2. "Our philosophy · Why fewer places?" at `#philosophy`: the same section as on the home page, the statement filling in as you read, beside the taped postcard, with the link to How NoRush trips are different. It takes the place of the blueprint's Philosophy menu link (owner decision, 30 November 2026).
+3. "That is what NoRush is about.": the approved About text.
+4. The line band: "NoRush. Time well travelled."
+5. The NoRush way: four questions every journey has to pass.
+6. Closing section and footer.
+
 **How NoRush trips are different** (`/how-norush-is-different`; final URL to be confirmed)
 - Breadcrumb, page title, lead.
 - "Fewer stops. Longer stays.":
   - the street photo tile
   - the "A typical tour vs a NoRush trip" comparison
 - Closing section and footer.
-- Linked from the home "Why fewer places?" section and the footer.
+- Linked from the "Why fewer places?" section (home and About) and the footer.
 
 ---
 
