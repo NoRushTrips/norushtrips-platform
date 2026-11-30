@@ -18,7 +18,7 @@ const TAPE = ["", "rotate-3", "-rotate-2"];
 export function HomeStories({ stories }: { stories: StoryRecord[] }) {
   if (stories.length === 0) return null;
   return (
-    <section aria-labelledby="stories-title" className="bg-white py-16 md:py-24 lg:py-32">
+    <section aria-labelledby="stories-title" className="bg-white py-16 md:py-18 lg:py-22">
       <Container className="flex flex-col gap-12 lg:gap-16">
         <div className="flex flex-col gap-3.5">
           <p className="text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase">In their words</p>
