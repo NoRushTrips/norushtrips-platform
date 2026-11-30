@@ -259,7 +259,7 @@ No icons in the facts.
 ## 7. Page blueprints
 
 **Home** (`/`)
-1. Hero: "Unrushed trips.", subline, Plan your trip and Our signature journeys, then the road-N photo window that opens as you scroll.
+1. Hero: "Unrushed trips.", subline, Plan your trip and Our signature journeys, then the road-N photo window that opens as you scroll. On phones the journeys link sits above the button. The closing statement over the photo: on phones the headline is 48px and the text one short line ("Several nights in each place. No group, no packed schedule.") over a deeper shade; from 640px, the full paragraph.
 2. "Why fewer places?": a statement whose words fill in as you read, a postcard photo, and a link to "How NoRush trips are different" (`/about#different`).
 3. Where would you like to go?: destination postcards in a scroll row, each opening its destination page, with a link to all destinations (owner decision, 30 November 2026). The arrows hide when every card fits.
 4. Our signature journeys: journey cards in a scroll row, each leading to its journey page.

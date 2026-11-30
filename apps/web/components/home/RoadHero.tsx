@@ -214,7 +214,8 @@ export function RoadHero({
         <div
           ref={shade}
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(to_top,rgb(6_18_18/0.88),rgb(6_18_18/0.42)_50%,rgb(6_18_18/0.1)_78%,rgb(6_18_18/0.1))] opacity-0"
+          // Deeper where the words sit on phones, where they cover more of the photo.
+          className="absolute inset-0 bg-[linear-gradient(to_top,rgb(6_18_18/0.88),rgb(6_18_18/0.42)_50%,rgb(6_18_18/0.1)_78%,rgb(6_18_18/0.1))] opacity-0 max-sm:bg-[linear-gradient(to_top,rgb(6_18_18/0.92),rgb(6_18_18/0.7)_38%,rgb(6_18_18/0.18)_68%,rgb(6_18_18/0.05))]"
         />
         <div
           ref={text}

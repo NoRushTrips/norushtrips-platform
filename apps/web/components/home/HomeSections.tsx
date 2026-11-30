@@ -34,10 +34,13 @@ export function HomeHero({ image, video }: { image?: JourneyImage; video?: HeroV
       }
       end={
         <>
-          <h2 className="max-w-[14ch] text-[clamp(2.5rem,6vw,5rem)] leading-none font-bold tracking-[-0.05em]">
+          {/* On phones the headline leads clearly and the text is one short line (owner decision,
+              30 November 2026); from 640px, the full paragraph. */}
+          <h2 className="max-w-[14ch] text-[3rem] leading-[0.95] font-bold tracking-[-0.055em] sm:text-[clamp(2.5rem,6vw,5rem)] sm:leading-none sm:tracking-[-0.05em]">
             {hero.endHeading}
           </h2>
-          <p className="mt-4 max-w-[41ch] text-body-lg text-white">{hero.endText}</p>
+          <p className="mt-5 max-w-[30ch] text-[1.0625rem] leading-[1.45] text-white/85 sm:hidden">{hero.endTextShort}</p>
+          <p className="mt-4 hidden max-w-[41ch] text-body-lg text-white sm:block">{hero.endText}</p>
           <HeroActions align="start" />
         </>
       }
@@ -58,7 +61,7 @@ function HeroActions({ align }: { align: "center" | "start" }) {
   return (
     <div
       className={`flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2 ${
-        align === "center" ? "mt-1.5 items-center sm:justify-center" : "mt-7 items-start sm:items-center"
+        align === "center" ? "mt-1.5 items-center sm:justify-center" : "mt-9 items-start sm:mt-7 sm:items-center"
       }`}
     >
       <PrimaryCta />

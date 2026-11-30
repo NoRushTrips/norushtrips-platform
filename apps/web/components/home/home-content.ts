@@ -8,6 +8,8 @@ export const hero = {
   endHeading: "What if your next trip had no rush?",
   endText:
     "A NoRush trip means several nights in each place, no group to keep up with and no packed schedule. You come home rested, not needing another holiday.",
+  /** The same idea in one short line, for phones (owner decision, 30 November 2026). */
+  endTextShort: "Several nights in each place. No group, no packed schedule.",
 };
 
 export const philosophy = {
