@@ -27,7 +27,7 @@ export default async function HomePage() {
     <>
       <JsonLd data={organizationJsonLd(business)} />
       <JsonLd data={websiteJsonLd()} />
-      <HomeHero image={heroMedia.image} />
+      <HomeHero image={heroMedia.image} video={heroMedia.video} />
       <HomePhilosophy />
       <HomeJourneys journeys={featuredJourneys} />
       <HomeFinalCta />

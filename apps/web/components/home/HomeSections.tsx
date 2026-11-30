@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@norush/ui";
 import { JourneyPostcard } from "../journey/JourneyPostcard";
-import type { JourneyCardData, JourneyImage } from "../journey/types";
+import type { HeroVideo, JourneyCardData, JourneyImage } from "../journey/types";
 import { ClosingCta } from "../site/ClosingCta";
 import { HeroTextCta, PrimaryCta } from "../site/Cta";
 import { FillStatement } from "./FillStatement";
@@ -15,11 +15,15 @@ import { hero, philosophy, statementImage } from "./home-content";
 
 const eyebrowClass = "text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase";
 
-/** 1 · Hero. The photograph is the one chosen in the admin; the bundled one is the fallback. */
-export function HomeHero({ image }: { image?: JourneyImage }) {
+/**
+ * 1 · Hero. The photograph and video are the ones chosen in the admin; the bundled photograph is
+ * the fallback.
+ */
+export function HomeHero({ image, video }: { image?: JourneyImage; video?: HeroVideo }) {
   return (
     <RoadHero
       image={image ?? statementImage}
+      video={video}
       intro={
         <>
           <h1 className="text-display font-headline">{hero.headline}</h1>

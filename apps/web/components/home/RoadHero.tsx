@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import type { JourneyImage } from "../journey/types";
+import type { HeroVideo, JourneyImage } from "../journey/types";
+import { PlaybackButton, useMotionAllowed } from "../site/HeroVideo";
 
 /** The road-N mark's path (BrandLogo), in its 208 × 208 box. */
 const ROAD = "M24 208V64A40 40 0 0 1 104 64V144A40 40 0 0 0 184 144V0";
@@ -17,13 +18,19 @@ const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
  * as a window onto the photograph. The road draws itself on arrival; scrolling walks through the
  * N until the photograph fills the screen and the closing statement appears over it. Visitors who
  * prefer reduced motion see the photograph and the statement, still.
+ *
+ * With a video chosen in the admin, it plays in the window over the photograph (which stays as the
+ * poster and the fallback), with a pause control above the white screen (WCAG 2.2.2). It does not
+ * load for visitors who prefer reduced motion or save data.
  */
 export function RoadHero({
   image,
+  video,
   intro,
   end,
 }: {
   image: JourneyImage;
+  video?: HeroVideo;
   /** Headline, line and actions shown over the white screen. */
   intro: ReactNode;
   /** Statement and actions shown over the photograph at the end. */
@@ -36,6 +43,21 @@ export function RoadHero({
   const endBox = useRef<HTMLDivElement>(null);
   const shade = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<"pending" | "live" | "still">("pending");
+  const film = useRef<HTMLVideoElement>(null);
+  const motion = useMotionAllowed();
+  const [playing, setPlaying] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const toggle = () => {
+    const el = film.current;
+    if (!el) return;
+    if (el.paused) {
+      void el.play();
+      setPaused(false);
+    } else {
+      el.pause();
+      setPaused(true);
+    }
+  };
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -165,6 +187,20 @@ export function RoadHero({
       <div className="sticky top-0 h-svh overflow-hidden bg-white">
         <div ref={photo} className={`absolute inset-0 transition-opacity duration-300 ${mode === "live" ? "opacity-100" : "opacity-0"}`}>
           <Image src={image.src} alt="" fill priority sizes="100vw" className="object-cover" />
+          {video && motion && mode === "live" && (
+            <video
+              ref={film}
+              src={video.src}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-hidden="true"
+              onPlaying={() => setPlaying(true)}
+              className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"}`}
+            />
+          )}
         </div>
         <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full" />
         <div
@@ -181,8 +217,13 @@ export function RoadHero({
         <div ref={endBox} data-tone="dark" className="invisible absolute inset-x-0 bottom-[clamp(2.5rem,9vh,6rem)] text-white opacity-0">
           <div className="mx-auto w-full max-w-page px-5 md:px-8 lg:px-16">{end}</div>
         </div>
+        {playing && (
+          <div className="absolute top-[5rem] right-5 z-20 md:right-8 lg:top-[5.5rem] lg:right-16">
+            <PlaybackButton paused={paused} onClick={toggle} />
+          </div>
+        )}
         {/* The photograph's description, for screen readers (the image itself is decorative here). */}
-        <p className="sr-only">{image.alt}</p>
+        <p className="sr-only">{video?.alt || image.alt}</p>
       </div>
     </section>
   );
