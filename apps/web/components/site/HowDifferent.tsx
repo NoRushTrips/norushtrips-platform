@@ -3,6 +3,7 @@ import { Container } from "@norush/ui";
 import type { JourneyDetail } from "../journey/types";
 import { getFeaturedJourneyCards, getJourney, getJourneyCards } from "@/lib/journeys";
 import { plural } from "@/lib/format";
+import { SectionEyebrow } from "./SectionEyebrow";
 
 /** The first journey with a page and a route of two or more stays: featured ones first. */
 export async function exampleJourney(): Promise<JourneyDetail | undefined> {
@@ -53,7 +54,7 @@ export function HowDifferentSection({ id, journey }: { id: string; journey?: Jou
         <div
           className={`flex flex-col gap-3.5 lg:sticky lg:top-[calc(var(--nav-bottom)+var(--subnav-h)+2rem)] lg:self-start ${compare ? "" : "mb-14 lg:mb-20"}`}
         >
-          <p className="text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase">How we’re different</p>
+          <SectionEyebrow>How we’re different</SectionEyebrow>
           <h2 id={`${id}-title`} className="text-h2 font-title text-balance">
             <span className="whitespace-nowrap">Fewer stops.</span>{" "}
             <span className="whitespace-nowrap">Longer stays.</span>

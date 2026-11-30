@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Container } from "@norush/ui";
 import type { JourneyImage } from "../journey/types";
 import { Breadcrumb, type Crumb } from "./Breadcrumb";
+import { SectionEyebrow } from "./SectionEyebrow";
 
 export type PageIntroProps = {
   /** Breadcrumb trail after Home; the last item is this page. */
@@ -87,7 +88,7 @@ export function PageSection({
         {(eyebrow || title || intro) && (
           <div className="flex flex-col gap-3.5">
             {eyebrow && (
-              <p className="text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase">{eyebrow}</p>
+              <SectionEyebrow>{eyebrow}</SectionEyebrow>
             )}
             {title && (
               <h2 id={headingId} className="max-w-[22ch] text-h2 font-title text-balance">

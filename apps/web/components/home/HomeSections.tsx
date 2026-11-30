@@ -13,6 +13,7 @@ import { HeroTextCta, PrimaryCta } from "../site/Cta";
 import { JourneyRail } from "./JourneyRail";
 import { RoadHero } from "./RoadHero";
 import { hero, statementImage } from "./home-content";
+import { SectionEyebrow } from "../site/SectionEyebrow";
 
 /**
  * 1 · Hero. The photograph and video are the ones chosen in the admin; the bundled photograph is
@@ -73,12 +74,6 @@ function HeroActions({ align }: { align: "center" | "start" }) {
 }
 
 /**
- * The small label over every home section's headline (owner decision, 30 November 2026: every
- * section has an eyebrow, a headline and one line), as on "Why fewer places?".
- */
-const homeEyebrowClass = "text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase";
-
-/**
  * The heading of a home row of cards: title and lead on the left, the link to the full list on the
  * right (under them on small screens). Shared by destinations and journeys so both read the same.
  */
@@ -98,7 +93,7 @@ function RailHead({
   return (
     <Container className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pb-8">
       <div className="flex flex-col gap-3.5">
-        <p className={homeEyebrowClass}>{eyebrow}</p>
+        <SectionEyebrow>{eyebrow}</SectionEyebrow>
         <h2 id={id} className="text-feature font-headline">
           {title}
         </h2>

@@ -11,6 +11,7 @@ import { HowDifferentSection, exampleJourney } from "@/components/site/HowDiffer
 import { NoRushWaySection } from "@/components/site/NoRushWay";
 import { PageIntro } from "@/components/site/PageIntro";
 import { PhilosophySection } from "@/components/site/Philosophy";
+import { SectionEyebrow } from "@/components/site/SectionEyebrow";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -54,7 +55,7 @@ export default async function AboutPage() {
           {/* The bottom space is a margin on the right column, inside the grid, so the pinned left side stays until the next section starts (padding would not count). */}
           <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
             <div className="flex flex-col gap-3.5 lg:sticky lg:top-[calc(var(--nav-bottom)+var(--subnav-h)+2rem)] lg:self-start">
-              <p className="text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase">Our story</p>
+              <SectionEyebrow>Our story</SectionEyebrow>
               <h2 id="story-title" className="max-w-[14ch] text-h2 font-title text-balance">
                 That is what NoRush is about.
               </h2>

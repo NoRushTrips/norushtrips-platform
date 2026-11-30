@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Container } from "@norush/ui";
 import type { StoryRecord } from "@/lib/stories";
+import { SectionEyebrow } from "../site/SectionEyebrow";
 
 // Paper colours and tilts, one per card (docs/05 §6: handwritten touches, −2° to 1.5°).
 const PAPER = [
@@ -21,7 +22,7 @@ export function HomeStories({ stories }: { stories: StoryRecord[] }) {
     <section aria-labelledby="stories-title" className="bg-white py-16 md:py-18 lg:py-22">
       <Container className="flex flex-col gap-12 lg:gap-16">
         <div className="flex flex-col gap-3.5">
-          <p className="text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase">In their words</p>
+          <SectionEyebrow>In their words</SectionEyebrow>
           <h2 id="stories-title" className="text-feature font-headline">
             From people who stayed.
           </h2>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container, cn } from "@norush/ui";
 import { FillStatement } from "../home/FillStatement";
 import { philosophy, statementImage } from "../home/home-content";
+import { SectionEyebrow } from "./SectionEyebrow";
 
 /**
  * Our philosophy, "Why fewer places?" (docs/05 §7): a statement that fills in as you read, beside
@@ -31,7 +32,7 @@ export function PhilosophySection({
       >
         {/* Under a section menu the words stay pinned beside the postcard until the next section. */}
         <div className={under === "menu" ? "md:sticky md:top-[calc(var(--nav-bottom)+var(--subnav-h)+2rem)]" : undefined}>
-          <p className="text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase">Our philosophy</p>
+          <SectionEyebrow>Our philosophy</SectionEyebrow>
           <h2 id="philosophy-title" className="mt-3.5 text-feature font-headline">
             Why fewer places?
           </h2>

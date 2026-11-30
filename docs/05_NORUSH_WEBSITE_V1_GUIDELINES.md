@@ -117,7 +117,7 @@ Colours are set as tokens. Use presets only: no open colour picker in the admin.
 | Lists and facts | 14.5 to 15px | 400 | included lists, good-to-know, highlights |
 | Day titles (itinerary) | 17px, 15.5px on phones | 700 | **capitals, tracking 0.01em: the only all-caps titles on the site** |
 | Small spaced capitals | 12px, tracking 0.16em | 700 | itinerary details, list labels; colour `--caps` |
-| Eyebrow | 12.5px, tracking 0.1em, capitals | 600 | above section headings |
+| Eyebrow | 13px, tracking 0.12em, capitals, pine, with a yellow highlighter stroke across the lower half that draws itself once in view (owner decision, 30 November 2026) | 700 | above section headings; `SectionEyebrow` |
 | Meta | 13 to 14px | 500 | breadcrumbs, fact labels; `--ink-soft` |
 
 - Headings use `text-wrap: balance` and tight tracking: −0.035em to −0.055em.
@@ -266,7 +266,7 @@ No icons in the facts.
 5. In their words · "From people who stayed." and "Short notes from travellers, shared with their permission.": shown only when real stories exist. Stories are added in the admin (Stories) and published by an ADMIN; up to three, as taped notes in Caveat (decision log, 30 November 2026).
 6. Closing section (Ready when you are · "Take the slow road.").
 7. Footer.
-- Every section opens the same way (owner decision, 30 November 2026): an eyebrow in small pine capitals, the headline, then one line, with the same spacing (14px between each).
+- Every section opens the same way (owner decision, 30 November 2026): an eyebrow (small pine capitals marked with the yellow highlighter, `SectionEyebrow`), the headline, then one line, with the same spacing (14px between each).
 
 **Explanations do not live on the home page.** They belong on dedicated pages.
 

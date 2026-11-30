@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Container } from "@norush/ui";
 import { QuestionList, type QuestionItem } from "./QuestionList";
+import { SectionEyebrow } from "./SectionEyebrow";
 
 /**
  * A section built around a list of questions: the heading (with an optional eyebrow, intro and
@@ -42,7 +43,7 @@ export function QuestionSection({
           className={`flex flex-col gap-3.5 lg:sticky lg:self-start ${belowSectionMenu ? "lg:top-[calc(var(--nav-bottom)+var(--subnav-h)+2rem)]" : "lg:top-28"}`}
         >
           {eyebrow && (
-            <p className="text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase">{eyebrow}</p>
+            <SectionEyebrow>{eyebrow}</SectionEyebrow>
           )}
           <h2 id={`${name}-title`} className="max-w-[16ch] text-h2 font-title text-balance">
             {title}
