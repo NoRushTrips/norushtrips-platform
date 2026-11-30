@@ -35,7 +35,7 @@ export function SectionEyebrow({ children, className }: { children: ReactNode; c
   }, []);
 
   return (
-    <p className={cn("text-[0.8125rem] font-bold tracking-[0.12em] text-pine uppercase", className)}>
+    <p className={cn("text-[0.9375rem] font-bold tracking-[0.12em] text-pine uppercase", className)}>
       {/* -mx-1 px-1: the stroke reaches a little past the letters while they line up with the headline. */}
       <span
         ref={ref}

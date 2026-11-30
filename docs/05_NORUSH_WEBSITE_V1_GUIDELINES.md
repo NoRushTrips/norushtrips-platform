@@ -117,7 +117,7 @@ Colours are set as tokens. Use presets only: no open colour picker in the admin.
 | Lists and facts | 14.5 to 15px | 400 | included lists, good-to-know, highlights |
 | Day titles (itinerary) | 17px, 15.5px on phones | 700 | **capitals, tracking 0.01em: the only all-caps titles on the site** |
 | Small spaced capitals | 12px, tracking 0.16em | 700 | itinerary details, list labels; colour `--caps` |
-| Eyebrow | 13px, tracking 0.12em, capitals, pine, with a yellow highlighter stroke across the lower half that draws itself once in view (owner decision, 30 November 2026) | 700 | above section headings; `SectionEyebrow` |
+| Eyebrow | 15px, tracking 0.12em, capitals, pine, with a yellow highlighter stroke across the lower half that draws itself once in view (owner decision, 30 November 2026) | 700 | above section headings; `SectionEyebrow` |
 | Meta | 13 to 14px | 500 | breadcrumbs, fact labels; `--ink-soft` |
 
 - Headings use `text-wrap: balance` and tight tracking: −0.035em to −0.055em.
