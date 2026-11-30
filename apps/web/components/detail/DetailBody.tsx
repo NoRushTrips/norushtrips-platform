@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Container, Heading, Text } from "@norush/ui";
+import { Container } from "@norush/ui";
 import { SectionTabs } from "./SectionTabs";
 import { StickyUntil } from "./StickyUntil";
 
@@ -88,14 +88,3 @@ export function DetailBody({
   );
 }
 
-/** A heading and a short introduction, as a page's lead. */
-export function DetailIntro({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-4 pt-14">
-      <Heading size="h2">{title}</Heading>
-      <Text size="body-lg" className="max-w-3xl">
-        {children}
-      </Text>
-    </div>
-  );
-}

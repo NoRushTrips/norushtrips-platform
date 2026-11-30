@@ -2,7 +2,7 @@
 // Digital Personal Data Protection Act, 2023. Version: PRIVACY_NOTICE_VERSION in @norush/domain;
 // change both together.
 import type { Metadata } from "next";
-import { Container, Heading, Section, Text } from "@norush/ui";
+import { Container } from "@norush/ui";
 import { PageIntro } from "@/components/site/PageIntro";
 import { getBusiness } from "@/lib/business";
 
@@ -53,33 +53,30 @@ export default async function PrivacyPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Privacy"
+        crumbs={[{ label: "Privacy" }]}
         title="Your details, used only for your trip."
         intro="A short, plain account of what we collect when you plan a trip with us, and what we do with it."
       />
-      <Section tone="white">
+      <section aria-label="Privacy notice" className="border-t border-cloud bg-white pb-16 lg:pb-24">
         <Container>
-          <div className="mx-auto flex max-w-3xl flex-col gap-12">
-            {sections.map((section) => (
-              <section key={section.title} className="flex flex-col gap-4">
-                <Heading size="h3" as="h2">
-                  {section.title}
-                </Heading>
+          {sections.map((section) => (
+            <section
+              key={section.title}
+              className="grid gap-3 border-b border-cloud py-8 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-10"
+            >
+              <h2 className="text-[1.25rem] leading-snug font-bold tracking-[-0.02em]">{section.title}</h2>
+              <div className="flex max-w-[40em] flex-col gap-4 text-body leading-[1.65] text-ink">
                 {section.body
                   .map((paragraph) => paragraph.replace("{privacyEmail}", privacyEmail))
                   .map((paragraph) => (
-                    <Text key={paragraph} size="body-lg">
-                      {paragraph}
-                    </Text>
+                    <p key={paragraph}>{paragraph}</p>
                   ))}
-              </section>
-            ))}
-            <Text size="small" muted>
-              Last updated 16 October 2026.
-            </Text>
-          </div>
+              </div>
+            </section>
+          ))}
+          <p className="pt-8 text-small text-dusk">Last updated 16 October 2026.</p>
         </Container>
-      </Section>
+      </section>
     </>
   );
 }

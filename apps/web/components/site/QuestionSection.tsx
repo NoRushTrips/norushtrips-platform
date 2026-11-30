@@ -1,42 +1,44 @@
-import { Container, Eyebrow, Heading, Section, Text } from "@norush/ui";
+import type { ReactNode } from "react";
+import { Container } from "@norush/ui";
 import { QuestionList, type QuestionItem } from "./QuestionList";
 
 /**
- * A section built around a list of questions: the heading (with an optional eyebrow and intro)
- * stays pinned on the left while the expandable items run down the right. Used by The NoRush Way
- * on Home and About.
+ * A section built around a list of questions: the heading (with an optional eyebrow, intro and
+ * footnote) stays pinned on the left while the expandable items run down the right. A hairline
+ * above, as between all inner-page sections (docs/05 §5).
  */
 export function QuestionSection({
   eyebrow,
   title,
   intro,
+  aside,
   items,
   name,
 }: {
   eyebrow?: string;
   title: string;
   intro?: string;
+  /** Shown under the heading, e.g. a link to a related page. */
+  aside?: ReactNode;
   items: QuestionItem[];
   /** Unique per page; ties the answers together so only one is open. */
   name: string;
 }) {
   return (
-    <Section tone="white">
+    <section aria-labelledby={`${name}-title`} className="border-t border-cloud bg-white py-14 lg:py-20">
       <Container className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <div className="flex flex-col gap-4 lg:sticky lg:top-28 lg:self-start">
-          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          {/* H1 size for weight on the page; still an h2 in the outline. */}
-          <Heading size="h1" as="h2">
-            {title}
-          </Heading>
-          {intro && (
-            <Text size="body-lg" muted className="max-w-md">
-              {intro}
-            </Text>
+        <div className="flex flex-col gap-3.5 lg:sticky lg:top-28 lg:self-start">
+          {eyebrow && (
+            <p className="text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase">{eyebrow}</p>
           )}
+          <h2 id={`${name}-title`} className="max-w-[16ch] text-h2 font-title text-balance">
+            {title}
+          </h2>
+          {intro && <p className="max-w-[30em] text-body-lg text-ink">{intro}</p>}
+          {aside}
         </div>
         <QuestionList items={items} name={name} openFirst size="large" />
       </Container>
-    </Section>
+    </section>
   );
 }

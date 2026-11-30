@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { QuestionItem } from "./QuestionList";
 import { QuestionSection } from "./QuestionSection";
 
@@ -31,13 +32,16 @@ export const noRushQuestions: QuestionItem[] = [
 
 export function NoRushWaySection({
   title = "Four questions every journey has to pass.",
+  aside,
 }: {
   title?: string;
+  aside?: ReactNode;
 }) {
   return (
     <QuestionSection
       eyebrow="The NoRush Way"
       title={title}
+      aside={aside}
       items={noRushQuestions}
       name="norush-way"
     />

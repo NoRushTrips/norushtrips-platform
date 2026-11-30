@@ -3,7 +3,7 @@ import { JourneyGrid } from "@/components/journey/JourneyGrid";
 import { ClosingCta } from "@/components/site/ClosingCta";
 import { PrimaryCta } from "@/components/site/Cta";
 import { EmptyState } from "@/components/site/EmptyState";
-import { PageIntro } from "@/components/site/PageIntro";
+import { PageIntro, PageSection } from "@/components/site/PageIntro";
 import { getJourneyCards } from "@/lib/journeys";
 
 export const metadata: Metadata = {
@@ -18,10 +18,11 @@ export default async function JourneysPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Journeys"
+        crumbs={[{ label: "Journeys" }]}
         title="Fewer stops. More of each place."
         intro="Each journey is our recommendation for how a destination is best experienced — a starting point you can shape around how you like to travel."
-      >
+      />
+      <PageSection tone="tint">
         {journeys.length > 0 ? (
           <JourneyGrid journeys={journeys} headingAs="h2" />
         ) : (
@@ -30,7 +31,7 @@ export default async function JourneysPage() {
             text="Tell us where you would like to go and how you like to travel, and we will plan it with you."
           />
         )}
-      </PageIntro>
+      </PageSection>
       <ClosingCta
         title="Not sure where to start?"
         text="Tell us how you like to travel and we will suggest a journey, or shape one from scratch."

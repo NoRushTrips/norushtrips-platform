@@ -41,7 +41,7 @@ const STEPS = [
 ] as const;
 
 const inputClass =
-  "w-full rounded-input border-[1.5px] border-cloud bg-white px-4 py-3 text-body text-ink placeholder:text-dusk/70 focus:border-ink aria-[invalid=true]:border-terracotta-deep";
+  "w-full rounded-input border-[1.5px] border-cloud bg-white px-4 py-3 text-body text-ink placeholder:text-dusk/70 focus:border-pine aria-[invalid=true]:border-red";
 
 // True once the form runs in the browser; false during server rendering and hydration.
 const noSubscription = () => () => {};
@@ -136,12 +136,12 @@ export function EnquiryForm({
 
   if (state.status === "sent") {
     return (
-      <div className="flex flex-col gap-4 rounded-card border border-cloud bg-white p-8 md:p-12">
+      <div className="flex flex-col gap-4 rounded-[1.5rem] bg-white shadow-[0_18px_44px_-18px_rgb(14_30_30/0.28),0_0_0_1px_var(--color-cloud)] p-8 md:p-12">
         <Eyebrow>Enquiry Sent</Eyebrow>
         <Heading as="h2" size="h2" ref={doneHeading} tabIndex={-1} className="outline-none">
           We’ve got it.
         </Heading>
-        <Text size="body-lg" muted className="max-w-2xl">
+        <Text size="body-lg" className="max-w-2xl text-ink">
           We’ll look at what you’ve shared and come back with how we think this journey could work
           best for you.
         </Text>
@@ -160,7 +160,7 @@ export function EnquiryForm({
       onSubmit={onSubmit}
       onKeyDown={onKeyDown}
       aria-labelledby="enquiry-title"
-      className="flex scroll-mt-28 flex-col gap-8 rounded-card border border-cloud bg-white p-6 md:p-10"
+      className="flex scroll-mt-28 flex-col gap-8 rounded-[1.5rem] bg-white shadow-[0_18px_44px_-18px_rgb(14_30_30/0.28),0_0_0_1px_var(--color-cloud)] p-6 md:p-10"
     >
       <div className="flex flex-col gap-3">
         <Heading as="h2" size="h3" id="enquiry-title">
@@ -172,7 +172,7 @@ export function EnquiryForm({
               <li
                 key={s.title}
                 aria-current={step === i + 1 ? "step" : undefined}
-                className={cn("h-1 flex-1 rounded-full", i + 1 <= step ? "bg-ink" : "bg-cloud")}
+                className={cn("h-1 flex-1 rounded-full", i + 1 <= step ? "bg-yellow" : "bg-cloud")}
               >
                 <span className="sr-only">
                   Step {i + 1}: {s.title}
@@ -195,7 +195,7 @@ export function EnquiryForm({
       {/* Step 1 — trip basics */}
       <Step n={1} shown={shown(1)} current={hydrated && step === 1} headingRef={stepHeading}>
         {selectedJourney ? (
-          <div className="flex flex-col gap-2 rounded-input border border-cloud bg-mist p-4">
+          <div className="flex flex-col gap-1.5 border-l-2 border-yellow pl-4">
             <span className="text-small text-dusk">Starting from this journey</span>
             <span className="text-body-lg font-medium">{selectedJourney.title}</span>
             <input type="hidden" name="journeySlug" value={selectedJourney.slug} />
@@ -242,7 +242,7 @@ export function EnquiryForm({
               ))}
             </select>
             <label className="flex items-center gap-2.5 text-body">
-              <input type="checkbox" name="datesFlexible" className="size-4 accent-ink" />
+              <input type="checkbox" name="datesFlexible" className="size-4 accent-pine" />
               My dates are flexible
             </label>
           </Field>
@@ -391,7 +391,7 @@ export function EnquiryForm({
       </Step>
 
       {state.message && state.status !== "idle" && (
-        <p role="alert" className="text-body text-terracotta-deep">
+        <p role="alert" className="text-body text-red">
           {state.message}
         </p>
       )}
@@ -437,10 +437,10 @@ function Step({
     <fieldset data-step={n} hidden={!shown} className="flex flex-col gap-6">
       <legend className="sr-only">{title}</legend>
       <div className="flex flex-col gap-1">
-        <h3 ref={current ? headingRef : undefined} tabIndex={-1} className="text-h3 outline-none">
+        <h3 ref={current ? headingRef : undefined} tabIndex={-1} className="text-h3 font-title outline-none">
           {title}
         </h3>
-        <Text muted>{intro}</Text>
+        <p className="text-body text-ink">{intro}</p>
       </div>
       {children}
     </fieldset>
@@ -468,7 +468,7 @@ function Field({
       {children}
       {hint && !error && <p className="text-small text-dusk">{hint}</p>}
       {error && (
-        <p id={`${name}-error`} className="text-small text-terracotta-deep">
+        <p id={`${name}-error`} className="text-small text-red">
           {error}
         </p>
       )}
@@ -501,20 +501,20 @@ function Choices({
         {options.map(([value, label], i) => (
           <label
             key={value}
-            className="flex cursor-pointer items-center gap-3 rounded-input border-[1.5px] border-cloud px-4 py-3 text-body transition-colors has-[:checked]:border-ink has-[:checked]:bg-mist"
+            className="flex cursor-pointer items-center gap-3 rounded-input border-[1.5px] border-cloud px-4 py-3 text-body transition-colors has-[:checked]:border-pine has-[:checked]:bg-yellow-tint"
           >
             <input
               type={type}
               name={name}
               value={value}
               required={required && i === 0}
-              className="size-4 accent-ink"
+              className="size-4 accent-pine"
             />
             {label}
           </label>
         ))}
       </div>
-      {error && <p className="text-small text-terracotta-deep">{error}</p>}
+      {error && <p className="text-small text-red">{error}</p>}
     </fieldset>
   );
 }

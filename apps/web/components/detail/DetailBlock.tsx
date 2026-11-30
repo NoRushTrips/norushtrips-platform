@@ -43,7 +43,7 @@ export function DetailBlock({
         <h2 id={`${id}-title`} className={sectionText.title}>
           {title}
         </h2>
-        {intro && <p className={`${sectionText.body} ${sectionText.measure} text-dusk`}>{intro}</p>}
+        {intro && <p className={`${sectionText.body} ${sectionText.measure} text-ink`}>{intro}</p>}
       </div>
       {children}
     </section>
