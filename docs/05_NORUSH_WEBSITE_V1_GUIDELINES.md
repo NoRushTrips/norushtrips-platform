@@ -248,7 +248,7 @@ No icons in the facts.
 1. Hero: "Unrushed trips.", subline, Plan your trip and Our signature journeys, then the road-N photo window that opens as you scroll.
 2. "Why fewer places?": a statement whose words fill in as you read, a postcard photo, and a link to "How NoRush trips are different".
 3. Our signature journeys: destination postcard cards in a scroll row; each opens a sheet with its stays.
-4. From people who stayed: shown only when real stories exist.
+4. From people who stayed: shown only when real stories exist. Stories are added in the admin (Stories) and published by an ADMIN; up to three, as taped notes in Caveat (decision log, 30 November 2026).
 5. Closing section.
 6. Footer.
 

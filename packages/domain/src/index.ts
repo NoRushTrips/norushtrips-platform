@@ -39,6 +39,8 @@ export type {
   ValidAccommodation,
   ValidExperience,
 } from "./content/library";
+export { MAX_STORY_QUOTE, validateStory } from "./content/story";
+export type { StoryInput, ValidStory } from "./content/story";
 export {
   ACCEPTED_MEDIA_TYPES,
   IMAGE_TYPES,

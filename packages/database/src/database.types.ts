@@ -930,6 +930,63 @@ export type Database = {
           },
         ];
       };
+      stories: {
+        Row: {
+          created_at: string;
+          id: string;
+          media_id: string | null;
+          place: string;
+          position: number;
+          publish_status: Database["public"]["Enums"]["publish_status"];
+          published_at: string | null;
+          quote: string;
+          tour_id: string | null;
+          traveller_name: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          media_id?: string | null;
+          place: string;
+          position?: number;
+          publish_status?: Database["public"]["Enums"]["publish_status"];
+          published_at?: string | null;
+          quote: string;
+          tour_id?: string | null;
+          traveller_name?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          media_id?: string | null;
+          place?: string;
+          position?: number;
+          publish_status?: Database["public"]["Enums"]["publish_status"];
+          published_at?: string | null;
+          quote?: string;
+          tour_id?: string | null;
+          traveller_name?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "stories_media_id_fkey";
+            columns: ["media_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "stories_tour_id_fkey";
+            columns: ["tour_id"];
+            isOneToOne: false;
+            referencedRelation: "tours";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       tour_destinations: {
         Row: {
           created_at: string;

@@ -104,6 +104,17 @@ export type { AdminDeparture, DepartureTourOption } from "./repositories/admin-d
 export { EnquiryError, submitEnquiry } from "./repositories/enquiries";
 export type { EnquiryFailure } from "./repositories/enquiries";
 export {
+  createStory,
+  deleteStory,
+  getStoryForEdit,
+  listPublishedStories,
+  listStoriesForAdmin,
+  listStoryTourOptions,
+  setStoryStatus,
+  updateStory,
+} from "./repositories/stories";
+export type { AdminStoryListItem, AdminStoryRecord, StoryRecord } from "./repositories/stories";
+export {
   getHomeHero,
   getHomeSettingsForEdit,
   updateHomeSettings,

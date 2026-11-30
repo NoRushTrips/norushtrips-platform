@@ -1,5 +1,5 @@
-// Home page (V1 redesign, docs/05 §7). Journeys come from the database; the hero photograph is
-// chosen in the admin.
+// Home page (V1 redesign, docs/05 §7). Journeys and stories come from the database; the hero
+// photograph and video are chosen in the admin.
 import type { Metadata } from "next";
 import {
   HomeFinalCta,
@@ -7,9 +7,11 @@ import {
   HomeJourneys,
   HomePhilosophy,
 } from "@/components/home/HomeSections";
+import { HomeStories } from "@/components/home/HomeStories";
 import { getBusiness } from "@/lib/business";
 import { getHomeHero } from "@/lib/home";
 import { getFeaturedJourneyCards } from "@/lib/journeys";
+import { getStories } from "@/lib/stories";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
@@ -18,10 +20,11 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [business, heroMedia, featuredJourneys] = await Promise.all([
+  const [business, heroMedia, featuredJourneys, stories] = await Promise.all([
     getBusiness(),
     getHomeHero(),
     getFeaturedJourneyCards(),
+    getStories(),
   ]);
   return (
     <>
@@ -30,6 +33,8 @@ export default async function HomePage() {
       <HomeHero image={heroMedia.image} video={heroMedia.video} />
       <HomePhilosophy />
       <HomeJourneys journeys={featuredJourneys} />
+      {/* Only when published stories exist (docs/05 §7). */}
+      <HomeStories stories={stories} />
       <HomeFinalCta />
     </>
   );

@@ -22,6 +22,7 @@ export const ADMIN_NAV: NavItem[] = [
   { label: "Destinations", href: "/destinations", ready: true },
   { label: "Experiences", href: "/experiences", ready: true },
   { label: "Accommodations", href: "/accommodations", ready: true },
+  { label: "Stories", href: "/stories", ready: true },
   { label: "Media", href: "/media", ready: true },
   { label: "Departures", href: "/departures", ready: true },
   { label: "Business identity", href: "/business", ready: true, permission: "settings.manage" },
