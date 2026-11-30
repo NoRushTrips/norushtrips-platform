@@ -11,6 +11,7 @@ Guidance for coding agents working in the NoRush repository.
 - `docs/02_NORUSH_BRAND_SYSTEM.md` — brand, voice and visual identity
 - `docs/03_NORUSH_DECISION_LOG.md` — approved decisions made during implementation
 - `docs/04_NORUSH_DEPLOYMENT_RUNBOOK.md` — production setup, migrations, smoke test and rollback
+- `docs/05_NORUSH_WEBSITE_V1_GUIDELINES.md` — the V1 website redesign: look, voice and page blueprints for `apps/web`. For the public website it replaces the visual parts of `02_NORUSH_BRAND_SYSTEM.md`; it never overrides the architecture or the invariants below.
 
 Do not duplicate the architecture here; update `/docs` when a decision is made.
 

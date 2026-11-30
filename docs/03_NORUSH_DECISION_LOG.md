@@ -275,6 +275,9 @@ Scope chosen by the owner: layout, copy and motion; fonts, colours and logo stay
 The bundled photographs come from the founder's library and the media library, with location data removed and no recognisable faces.
 The owner paused use of the design skill on 25 November 2026; the brand system applies again.
 
+Website V1 redesign (owner decision, 30 November 2026)
+The public website is redesigned from the V1 prototypes built outside this repository (No Rush V1: home, journey page, How NoRush trips are different). docs/05_NORUSH_WEBSITE_V1_GUIDELINES.md is the reference for the website's look, voice and page structure, and for the website it replaces the visual identity and website direction of the brand system (Mist, Ink and Terracotta; direction C4) and the earlier homepage and journey-page visual and copy decisions in this log. New palette: yellow and pine; type: Plus Jakarta Sans with Caveat for handwritten touches; home line "Unrushed trips." The backend, admin, database and the invariants in the master blueprint stay as they are: the redesign changes apps/web presentation only, and any data it needs is added with additive migrations. Work happens on the redesign-v1 branch and launches as a whole. The design-taste-frontend skill is not used for the website (tried on the journey page, 27 November 2026; the owner preferred the V1 direction). The work that was uncommitted before this decision (the 25 November homepage skill run and the NoRush Idea moved into code, including the migration dropping the home_idea columns) is committed on wip/pre-v1-homepage, and redesign-v1 builds on it because it matches the production database, where the home_idea columns are already dropped. Its homepage is replaced in the V1 home phase. Open: fixed departures on the website, the tagline, the currency for indicative prices, the URL of the How NoRush trips are different page (see docs/05 §11).
+
 ---
 
 Still open (from blueprint §29 and Phase 0 review)
