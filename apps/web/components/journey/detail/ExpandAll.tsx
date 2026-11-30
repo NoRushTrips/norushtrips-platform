@@ -4,7 +4,7 @@ import { useCallback, useSyncExternalStore } from "react";
 
 /**
  * Opens or closes every collapsible day in a list (the <details> inside `targetId`). The label
- * follows the list: "Expand all" until every day is open. It renders only in the browser; without
+ * follows the list: "Open all days" until every day is open. It renders only in the browser; without
  * JavaScript each day still opens on its own.
  */
 export function ExpandAll({ targetId }: { targetId: string }) {
@@ -34,9 +34,9 @@ export function ExpandAll({ targetId }: { targetId: string }) {
       type="button"
       aria-controls={targetId}
       onClick={() => days().forEach((d) => (d.open = !allOpen))}
-      className="self-end border-b border-ink pb-0.5 text-small font-medium text-ink transition-colors hover:border-terracotta-deep hover:text-terracotta-deep"
+      className="inline-flex min-h-10 items-center self-end rounded-full bg-mist px-4 text-[0.875rem] font-semibold text-ink transition-colors hover:bg-cloud"
     >
-      {allOpen ? "Collapse all" : "Expand all"}
+      {allOpen ? "Close all days" : "Open all days"}
     </button>
   );
 }

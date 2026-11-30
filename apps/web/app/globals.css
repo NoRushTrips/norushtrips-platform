@@ -4,6 +4,86 @@
 /* Scan shared UI components for class names. */
 @source "../../../packages/ui/src";
 
+/* ===== V1 website theme (docs/05_NORUSH_WEBSITE_V1_GUIDELINES.md §3–4, Phase 1) =====
+   The website only: the admin keeps the shared tokens as they are. The existing colour names stay
+   so every component picks up the new palette at once; the comments give each one's V1 role.
+   Components move to the new names as they are rebuilt in later phases. */
+@theme {
+  --color-mist: #f3f5f4; /* hover bands, quiet fills (the page itself is white) */
+  --color-cloud: #dde3e1; /* hairlines and borders (V1 "line") */
+  --color-dusk: #566564; /* small secondary details only, never running text */
+  --color-ink: #0e1e1e; /* running text and headings */
+  --color-terracotta: #ffc533; /* decorative accent: markers, dots, active states (V1 yellow) */
+  --color-terracotta-deep: #876500; /* small accent text on white (V1 mustard) */
+  --color-green: #2f7d4f; /* included ticks only */
+  --color-red: #b8432f; /* not-included dashes only */
+
+  --color-yellow: #ffc533;
+  --color-yellow-tint: #fff6dc;
+  --color-pine: #123232;
+  --color-pine-2: #1d4342;
+  --color-mustard: #876500;
+  --color-caps: #5f6b6a; /* small spaced capitals, 5.5:1 on white */
+  --color-on-pine: #d6e0dd; /* running text on pine */
+
+  /* Buttons: yellow with pine text, pine on hover; outline buttons in pine. */
+  --color-action: #ffc533;
+  --color-action-ink: #123232;
+  --color-action-hover: #123232;
+  --color-action-hover-ink: #ffffff;
+  --color-outline: #123232;
+  --color-accent-action: #ffc533;
+  --color-accent-action-ink: #123232;
+  --color-accent-action-hover: #f2b61f;
+  --radius-button: 999px;
+
+  /* Type scale (guidelines §4). Display: home hero. H1: page title. Feature: big section openers.
+     H2: content section headings. Body L: the lead under a heading. */
+  --text-display: clamp(3.4rem, 8.6vw, 7.5rem);
+  --text-display--line-height: 0.96;
+  --text-display--letter-spacing: -0.055em;
+  --text-h1: clamp(2.7rem, 5.2vw, 4.6rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.045em;
+  --text-feature: clamp(2.1rem, 3.8vw, 3.4rem);
+  --text-feature--line-height: 1.04;
+  --text-feature--letter-spacing: -0.045em;
+  --text-h2: clamp(1.7rem, 2.5vw, 2.2rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.035em;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.2;
+  --text-body-lg: clamp(1.05rem, 1.25vw, 1.15rem);
+  --text-body-lg--line-height: 1.55;
+  --text-eyebrow: 0.78125rem;
+  --text-eyebrow--letter-spacing: 0.1em;
+
+  /* Weights: the shared headings use "light" for display and H1; on the website headlines are
+     bold (700), and "medium" (buttons, labels) is 600. */
+  --font-weight-light: 700;
+  --font-weight-normal: 400;
+  --font-weight-medium: 600;
+  --font-weight-headline: 700;
+  --font-weight-title: 700;
+}
+
+/* Plus Jakarta Sans for everything, Caveat for handwritten touches (loaded in app/layout.tsx). */
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Segoe Print", cursive;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-white);
+    letter-spacing: -0.012em;
+  }
+
+  :focus-visible {
+    outline-color: var(--color-pine);
+  }
+}
+
 /* Styles for the navigation bar while it floats over a full-screen hero video (PageHero "full"),
    until the hero scrolls away (HeaderScrollState). Without JavaScript it stays in this state. */
 @custom-variant over-hero (html:not([data-nav-past-hero]) body:has([data-hero="full"]) &);
@@ -77,4 +157,14 @@
   border: 1px solid var(--color-cloud);
   background-color: var(--color-white);
   box-shadow: 0 2px 12px -4px rgb(29 36 48 / 0.12);
+}
+
+/* Gives a short text link a touch area about 44 px tall without changing how it looks. */
+@utility tap-target {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -0.625rem 0;
+  }
 }

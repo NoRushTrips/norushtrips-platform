@@ -8,11 +8,15 @@ const base =
   "disabled:cursor-not-allowed disabled:border-transparent disabled:bg-cloud disabled:text-dusk";
 
 const variants: Record<ButtonVariant, string> = {
-  // Ink with white text: the default action.
-  primary: "bg-ink text-white hover:bg-ink/90",
-  // Terracotta Deep: at most once per page.
-  accent: "bg-terracotta-deep text-white hover:bg-terracotta-deep/90",
-  secondary: "border-[1.5px] border-ink text-ink hover:bg-ink hover:text-white",
+  // The default action. Colours come from the action tokens (tokens.css): Ink in the admin,
+  // yellow on the V1 website.
+  primary:
+    "bg-action text-action-ink hover:bg-action-hover hover:text-action-hover-ink",
+  // Terracotta Deep in the admin: at most once per page. On the V1 website it is the same
+  // yellow as primary (apps/web/app/globals.css).
+  accent: "bg-accent-action text-accent-action-ink hover:bg-accent-action-hover",
+  secondary:
+    "border-[1.5px] border-outline text-outline hover:bg-outline hover:text-white",
 };
 
 /** Button styles, for elements that are not <button> (e.g. a Next.js <Link>). */

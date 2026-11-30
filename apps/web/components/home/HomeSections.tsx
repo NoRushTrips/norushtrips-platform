@@ -1,222 +1,181 @@
-// Homepage V1 sections, in the approved order (playbook Phase 5). Layout follows direction C4.
-import Image from "next/image";
+// Home page, V1 redesign (docs/05 §7): the hero, "Why fewer places?", the signature journeys and
+// the closing section. Explanations live on their own pages, not here. Stories join when real ones
+// exist in the admin.
 import Link from "next/link";
-import {
-  Container,
-  Eyebrow,
-  Heading,
-  Section,
-  SectionHeading,
-  Text,
-  textLinkClasses,
-} from "@norush/ui";
-import { DestinationGrid } from "../destination/DestinationGrid";
+import { Container } from "@norush/ui";
+import { DestinationCard } from "../destination/DestinationCard";
 import type { DestinationCardData } from "../destination/types";
-import { JourneyGrid } from "../journey/JourneyGrid";
+import { JourneyPostcard } from "../journey/JourneyPostcard";
 import type { HeroVideo, JourneyCardData, JourneyImage } from "../journey/types";
 import { ClosingCta } from "../site/ClosingCta";
-import { HeroTextCta, PrimaryCta, SecondaryCta } from "../site/Cta";
-import { NoRushWaySection } from "../site/NoRushWay";
-import { CardPhotoShade } from "../site/CardPhotoShade";
-import { PageHero } from "../site/PageHero";
-import type { WayToTravel } from "../ways-to-travel/types";
-import { hero } from "./home-content";
+import { PhilosophySection } from "../site/Philosophy";
+import { HeroTextCta, PrimaryCta } from "../site/Cta";
+import { JourneyRail } from "./JourneyRail";
+import { RoadHero } from "./RoadHero";
+import { hero, statementImage } from "./home-content";
+import { SectionEyebrow } from "../site/SectionEyebrow";
 
-/** 1 · Hero. The image and video are chosen in the admin; the bundled image is the fallback. */
+/**
+ * 1 · Hero. The photograph and video are the ones chosen in the admin; the bundled photograph is
+ * the fallback.
+ */
 export function HomeHero({ image, video }: { image?: JourneyImage; video?: HeroVideo }) {
   return (
-    <PageHero
-      title={hero.headline}
-      intro={hero.supporting}
-      image={image ?? hero.image}
+    <RoadHero
+      image={image ?? statementImage}
       video={video}
-      statement
-      actions={
+      intro={
         <>
-          <PrimaryCta />
-          <HeroTextCta href="/journeys">Explore journeys</HeroTextCta>
+          <h1 className="text-display font-headline">{hero.headline}</h1>
+          <p className="text-[clamp(1.15rem,1.75vw,1.5rem)] leading-snug font-medium tracking-[-0.02em] text-dusk">
+            {hero.supporting}
+          </p>
+          <HeroActions align="center" />
+        </>
+      }
+      end={
+        <>
+          {/* On phones the headline leads clearly and the text is one short line (owner decision,
+              30 November 2026); from 640px, the full paragraph. */}
+          <h2 className="max-w-[14ch] text-[3rem] leading-[0.95] font-bold tracking-[-0.055em] sm:text-[clamp(2.5rem,6vw,5rem)] sm:leading-none sm:tracking-[-0.05em]">
+            {hero.endHeading}
+          </h2>
+          <p className="mt-5 max-w-[30ch] text-[1.0625rem] leading-[1.45] text-white/85 sm:hidden">{hero.endTextShort}</p>
+          <p className="mt-4 hidden max-w-[41ch] text-body-lg text-white sm:block">{hero.endText}</p>
+          <HeroActions align="start" />
         </>
       }
     />
   );
 }
 
-/** 2 · Brand idea */
-export function HomeBrandIdea() {
+/** 2 · Why fewer places? Shared with About (#philosophy). */
+export function HomePhilosophy() {
+  return <PhilosophySection />;
+}
+
+/**
+ * The hero's two actions, at their usual sizes. Side by side from 640px, the button first; on
+ * phones they stack with the journeys link above the button (owner decision, 30 November 2026).
+ */
+function HeroActions({ align }: { align: "center" | "start" }) {
   return (
-    <Section tone="white">
-      <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <div className="flex flex-col gap-4">
-          <Eyebrow>The NoRush Idea</Eyebrow>
-          <Heading size="h2">More time where it matters.</Heading>
-        </div>
-        <div className="flex flex-col gap-5">
-          <Text size="body-lg">
-            NoRush creates thoughtfully paced holidays for travellers who would rather experience a
-            place than simply cover it. We recommend journeys that give each destination the time it
-            deserves, with the flexibility to shape them around how you like to travel.
-          </Text>
-          <Text muted>
-            The goal is not simply to see fewer places. The goal is to use holiday time better.
-          </Text>
-        </div>
-      </Container>
-    </Section>
+    <div
+      className={`flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2 ${
+        align === "center" ? "mt-1.5 items-center sm:justify-center" : "mt-9 items-start sm:mt-7 sm:items-center"
+      }`}
+    >
+      <PrimaryCta />
+      <HeroTextCta href="#journeys" className="max-sm:order-first">
+        Our signature journeys
+      </HeroTextCta>
+    </div>
   );
 }
 
-/** 3 · Featured Journeys — reuses the canonical JourneyCard. */
-export function HomeFeaturedJourneys({ journeys }: { journeys: JourneyCardData[] }) {
-  if (journeys.length === 0) return null;
+/**
+ * The heading of a home row of cards: title and lead on the left, the link to the full list on the
+ * right (under them on small screens). Shared by destinations and journeys so both read the same.
+ */
+function RailHead({
+  id,
+  eyebrow,
+  title,
+  lead,
+  link,
+}: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  lead: string;
+  link: { href: string; label: string };
+}) {
   return (
-    <Section>
-      <Container className="flex flex-col gap-12">
-        <SectionHeading
-          eyebrow="Featured Journeys"
-          title={
-            <>
-              Fewer stops. More of each place<span className="text-terracotta">.</span>
-            </>
-          }
-          intro="Journeys that give each destination the time it deserves — not just time to see it, but time to experience it."
-        />
-        <JourneyGrid journeys={journeys} />
-        <div>
-          <SecondaryCta href="/journeys">Explore all journeys</SecondaryCta>
-        </div>
-      </Container>
-    </Section>
+    <Container className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pb-8">
+      <div className="flex flex-col gap-3.5">
+        <SectionEyebrow>{eyebrow}</SectionEyebrow>
+        <h2 id={id} className="text-feature font-headline">
+          {title}
+        </h2>
+        <p className="max-w-[44ch] text-body-lg text-ink">{lead}</p>
+      </div>
+      <Link
+        href={link.href}
+        className="inline-flex min-h-11 items-center gap-1.5 font-semibold transition-colors hover:text-mustard"
+      >
+        {link.label}
+        <svg viewBox="0 0 8 13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-3 w-2">
+          <path d="M1.5 1.5l5 5-5 5" />
+        </svg>
+      </Link>
+    </Container>
   );
 }
 
-/** 4 · The NoRush Way */
-export function HomeNoRushWay() {
-  return <NoRushWaySection />;
-}
-
-/** 5 · Destinations */
+/**
+ * 3 · Where would you like to go? Destination postcards in a sideways row, each opening its
+ * destination page. Four fit across a large screen; more scroll.
+ */
 export function HomeDestinations({ destinations }: { destinations: DestinationCardData[] }) {
   if (destinations.length === 0) return null;
   return (
-    <Section>
-      <Container className="flex flex-col gap-12">
-        <SectionHeading
-          eyebrow="Destinations"
-          title="Places worth staying longer"
-          action={
-            <Link href="/destinations" className={textLinkClasses()}>
-              All destinations
-            </Link>
-          }
-        />
-        <DestinationGrid destinations={destinations} />
-      </Container>
-    </Section>
+    <section aria-labelledby="destinations-title" className="overflow-hidden border-t border-cloud bg-white py-16 md:py-18 lg:py-22">
+      <RailHead
+        id="destinations-title"
+        eyebrow="Destinations"
+        title="Where would you like to go?"
+        lead="A small number of places we know well. Pick one to see how we would plan it."
+        link={{ href: "/destinations", label: "All destinations" }}
+      />
+      <JourneyRail label="Destinations" itemName="destinations">
+        {destinations.map((d) => (
+          <li key={d.slug} className="flex shrink-0 snap-start">
+            <DestinationCard
+              destination={d}
+              imageSizes="(min-width: 1024px) 22vw, 70vw"
+              className="w-[clamp(15rem,calc((min(100vw,82rem)-8rem-3.75rem)/4),18.125rem)]"
+            />
+          </li>
+        ))}
+      </JourneyRail>
+    </section>
   );
 }
 
-/** 6 · Ways to Travel */
-export function HomeWaysToTravel({ waysToTravel }: { waysToTravel: WayToTravel[] }) {
+/** 4 · Our signature journeys: journey cards in a sideways row. */
+export function HomeJourneys({ journeys }: { journeys: JourneyCardData[] }) {
+  if (journeys.length === 0) return null;
   return (
-    <Section tone="white">
-      <Container className="flex flex-col gap-12">
-        <SectionHeading
-          eyebrow="Ways to Travel"
-          title="Journeys shaped around who you travel with"
-        />
-        <ul className="grid gap-7 md:grid-cols-2">
-          {waysToTravel.map((w) => (
-            <li
-              key={w.slug}
-              className="group relative flex flex-col overflow-hidden rounded-card border border-cloud bg-mist sm:flex-row"
-            >
-              <div className="relative aspect-[4/3] bg-cloud sm:aspect-auto sm:w-2/5">
-                <Image
-                  src={w.image.src}
-                  alt={w.image.alt}
-                  fill
-                  sizes="(min-width: 768px) 20vw, 100vw"
-                  unoptimized={w.image.src.endsWith(".svg")}
-                  className="card-photo object-cover"
-                />
-                <CardPhotoShade edge={false} />
-              </div>
-              <div className="flex flex-1 flex-col gap-3 p-6 md:p-8">
-                <Heading size="h3" as="h3">
-                  <Link
-                    href={`/ways-to-travel/${w.slug}`}
-                    className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-card focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-terracotta-deep"
-                  >
-                    {w.title}
-                  </Link>
-                </Heading>
-                <Text muted>{w.summary}</Text>
-                <span
-                  aria-hidden="true"
-                  className={textLinkClasses("mt-auto self-start pt-2 group-hover:border-ink")}
-                >
-                  Explore
-                </span>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </Section>
+    <section id="journeys" aria-labelledby="journeys-title" className="scroll-mt-16 overflow-hidden bg-yellow-tint py-16 md:py-18 lg:py-22">
+      <RailHead
+        id="journeys-title"
+        eyebrow="Signature journeys"
+        title="Start with a journey we’d take ourselves."
+        lead="The nights are already where we think they belong. From there, we shape the route around you."
+        link={{ href: "/journeys", label: "All journeys" }}
+      />
+      <JourneyRail label="Signature journeys" itemName="journeys">
+        {journeys.map((j) => (
+          <li key={j.slug} className="flex shrink-0 snap-start">
+            <JourneyPostcard
+              journey={j}
+              sizes="(min-width: 768px) 29vw, 80vw"
+              className="w-[clamp(16.875rem,29vw,24rem)]"
+            />
+          </li>
+        ))}
+      </JourneyRail>
+    </section>
   );
 }
 
-/** 7 · Editorial “another night” statement */
-export function HomeEditorialStatement() {
-  return (
-    <Section tone="ink">
-      <Container className="flex flex-col items-center gap-6 text-center">
-        <span aria-hidden="true" className="text-h1 leading-none text-terracotta">
-          “
-        </span>
-        <blockquote className="max-w-4xl">
-          <p className="text-h1 font-light">
-            Sometimes, the best thing we can add to your itinerary is another night.
-          </p>
-        </blockquote>
-      </Container>
-    </Section>
-  );
-}
-
-/** 8 · About teaser */
-export function HomeAboutTeaser() {
-  return (
-    <Section>
-      <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <div className="flex flex-col gap-4">
-          <Eyebrow>About NoRush</Eyebrow>
-          <Heading size="h2">
-            A good holiday shouldn’t feel like a race from one place to the next.
-          </Heading>
-        </div>
-        <div className="flex flex-col items-start gap-6">
-          <Text size="body-lg" muted>
-            Too often, itineraries are built around how much can be covered — another city, another
-            hotel, another transfer, another box ticked. But some of the best parts of travel happen
-            when there is enough time to stay a little longer, go beyond the obvious, try something
-            properly, or simply enjoy where you are.
-          </Text>
-          <Link href="/about" className={textLinkClasses()}>
-            About NoRush
-          </Link>
-        </div>
-      </Container>
-    </Section>
-  );
-}
-
-/** 9 · Final CTA */
+/** 5 · Closing section */
 export function HomeFinalCta() {
   return (
     <ClosingCta
-      title="Take your time."
-      text="Start with our recommended journey, then shape it around how you like to travel."
+      eyebrow="Ready when you are"
+      title="Take the slow road."
+      text="Choose where, when and who’s coming. We’ll plan the stays around your pace."
       action={<PrimaryCta />}
     />
   );

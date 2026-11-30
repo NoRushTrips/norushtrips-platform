@@ -1,0 +1,378 @@
+# NoRush Website V1 — Design Guidelines
+
+Living document · 30 November 2026 · Status: **draft for owner approval**
+
+This document defines the look, voice and page structure of the redesigned public website (V1). It was written from the approved V1 prototypes after a UI audit of all three pages.
+
+**Visual reference.** The prototypes live outside this repository in `~/Documents/Latest/No Rush V1/`:
+
+| File | What it shows |
+| --- | --- |
+| `index.html` | Home page |
+| `tour.html` | Journey page (Harbour and Hills, Italy) |
+| `how-norush-is-different.html` | How NoRush trips are different (on the website, a section of About: `/about#different`) |
+
+The prototypes use sample content. In the build, all content (journeys, days, prices, stays, FAQs, stories) comes from the database and the admin. These guidelines govern presentation only.
+
+---
+
+## 1. Scope and precedence
+
+- **Applies to:** the public website, `apps/web`.
+- **Replaces, for the website only:** the visual identity and website direction in `02_NORUSH_BRAND_SYSTEM.md`. That covers the Mist, Ink and Terracotta palette, website direction C4 and the master tagline on the website. It also replaces the visual and copy decisions for the homepage and journey page in `03_NORUSH_DECISION_LOG.md`.
+- **Does not change:**
+  - the architecture and invariants in `00_NORUSH_MASTER_BLUEPRINT.md`
+  - the data model
+  - the admin application's look
+  - real facts: contact and legal details, prices
+- **Order of authority:** the owner's explicit instruction comes first, then this document, then the brand system for anything not covered here.
+- **The design-taste-frontend skill is not used for the website.** It was tried on the journey page on 27 November 2026 and the owner preferred this direction.
+
+---
+
+## 2. Brand and voice
+
+**Name and line**
+- The name is NoRush Trips, written as NoRush in running text.
+- The home hero line is **"Unrushed trips."**, with the subline "Go to fewer places. Stay longer in each."
+- Whether "Time well travelled." is kept anywhere is an open decision (section 11).
+
+**Logo**
+- The road-N mark plus the wordmark "NoRush Trips".
+- The mark is always **yellow**, including on the white navigation.
+
+**Voice**
+- Clear, direct and unemotional.
+- Short headline, longer subline.
+- Say the fact, not the feeling: "Four nights in Vernazza, six in Val d'Orcia", not "an unforgettable escape".
+- No virtue words about ourselves: honest, actually, simply, genuine.
+- No exclamation marks, no puns in headings.
+
+**Fixed wording**
+
+| Use | Never |
+| --- | --- |
+| unpack **less** | unpack once (another brand's slogan) |
+| **our trip designers** | a named person, "experts", "agents" |
+| private trip, just your people | group, small group, join others |
+| Journey (customer-facing) | Tour (internal only) |
+
+**Calls to action**
+- **Plan this trip** on a journey page: in the trip card, the phone price bar and the journey close.
+- **Plan your trip** everywhere else: in the navigation and on the home and other pages.
+- **Talk to us** is the secondary action, always worded this way. "Our trip designers" appears in the heading or text beside it, not in the button.
+- A button is a verb plus what you get. Never use "Learn more" or "Click here".
+
+**Proof**
+- No invented testimonials, quotes, ratings or figures on the live site.
+- The stories section is hidden until real stories exist in the admin.
+
+---
+
+## 3. Colour
+
+Colours are set as tokens. Use presets only: no open colour picker in the admin.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--yellow` | `#FFC533` | primary buttons, the logo mark, open-state accents (itinerary number and arrow), handwritten-note tape |
+| `--yellow-tint` | `#FFF6DC` | soft backgrounds: other-journeys band, journeys band |
+| `--pine` | `#123232` | closing section background, secondary button outline, focus ring, active underline |
+| `--dark-2` | `#1D4342` | second panel of the closing section |
+| `--ink` | `#0E1E1E` | **all running text** and headings |
+| `--ink-soft` | `#566564` | small secondary details only: breadcrumbs, "per person, 2 sharing", fact labels, captions |
+| `--caps` | `#5F6B6A` | small spaced capitals (5.5:1 on white) |
+| `--mist` | `#F3F5F4` | hover bands, quiet fills |
+| `--line` | `#DDE3E1` | hairlines between rows and sections |
+| `--mustard` | `#876500` | the price asterisk and other small accent text on white |
+| `--yes` | `#2F7D4F` | the tick for included items only |
+| `--no` | `#B8432F` | the dash for not-included items only |
+| `--dark-text` | `#D6E0DD` | running text on pine |
+
+**Rules**
+- Yellow buttons on white, a pine closing section with white buttons.
+- Running text is never grey. Grey is only for short secondary details.
+- Never put yellow on white for small text. The open-day arrow is an accepted exception, chosen by the owner, even though its contrast is low.
+
+---
+
+## 4. Typography
+
+**Faces**
+- **Plus Jakarta Sans**, weights 400, 500, 600 and 700, for everything.
+- **Caveat 600** for handwritten touches only: photo notes, the itinerary move note, the trip-card sign-off "Your dates. Your pace.", the questions box line.
+- Never a third family.
+
+**Scale**
+
+| Role | Size | Weight | Notes |
+| --- | --- | --- | --- |
+| Home hero line | `clamp(3.4rem, 8.6vw, 7.5rem)` | 700 | home hero only; tracking −0.055em |
+| Hero statement (scroll end) | `clamp(2.5rem, 6vw, 5rem)` | 700 | home hero only |
+| Page title, `--fs-h1` | `clamp(2.7rem, 5.2vw, 4.6rem)` | 700 | journey and inner pages |
+| Feature heading, `--fs-feature` | `clamp(2.1rem, 3.8vw, 3.4rem)` | 700 | home sections, "Other slow journeys", closing section |
+| Section heading, `--fs-section` | `clamp(1.7rem, 2.5vw, 2.2rem)` | 700 | content sections on detail pages; line-height 1.1 |
+| Lead, `--fs-lead` | `clamp(1.05rem, 1.25vw, 1.15rem)` | 400 | the line under a feature heading or page title; ink |
+| Body | 16px, line-height about 1.6 | 400 | all running text; ink; 15.5px on phones for long paragraphs |
+| Lists and facts | 14.5 to 15px | 400 | included lists, good-to-know, highlights |
+| Day titles (itinerary) | 17px, 15.5px on phones | 700 | **capitals, tracking 0.01em: the only all-caps titles on the site** |
+| Small spaced capitals | 12px, tracking 0.16em | 700 | itinerary details, list labels; colour `--caps` |
+| Eyebrow | 15px, tracking 0.12em, capitals, pine, with a yellow highlighter stroke across the lower half that draws itself once in view (owner decision, 30 November 2026) | 700 | above section headings; `SectionEyebrow` |
+| Meta | 13 to 14px | 500 | breadcrumbs, fact labels; `--ink-soft` |
+
+- Headings use `text-wrap: balance` and tight tracking: −0.035em to −0.055em.
+- Text never shrinks to fit. Nothing under 12px.
+
+---
+
+## 5. Layout and spacing
+
+**Grid and spacing**
+- Content is 1200px wide at most, with side gutters of at least 22px plus the safe area.
+- Tight spacing between sections on detail pages: `clamp(36px, 4.2vw, 56px)` above and below each section, with a 1px line between sections.
+- The home page uses larger section spacing: `clamp(96px, 13vw, 190px)`.
+
+**Navigation**
+- The top navigation is fixed and translucent white: logo, Philosophy, Places, Stories, then **Plan your trip**.
+- Under 860px it becomes a full-screen menu.
+- Detail pages add a **sticky section menu** under the navigation. The current section gets a 2px pine underline. It scrolls sideways on phones.
+
+**Journey page layout**
+- Content on the left, the trip card on the right (340px).
+- **The trip card stops at the end of the itinerary.** All sections below it run full width.
+- Under 1080px the card becomes a fixed bottom price bar. It hides when the closing section or footer is on screen.
+
+**Full-width sections**
+- Good to know: 3 columns.
+- Booking steps: 4 in a row.
+- They drop to 2 columns under 1080px and 1 column on phones.
+
+**Breakpoints**
+
+| Width | Name |
+| --- | --- |
+| 1080px | card → phone bar |
+| 860px | tablet stacking |
+| 599px | phone |
+
+Every page is checked at 1440, 1100, 820 and 390px. Nothing may scroll sideways.
+
+---
+
+## 6. Components
+
+**Buttons**
+- Pill shape, at least 48px high, 24px side padding, weight 600.
+- **Primary:** yellow with pine text. Hover goes pine with white text.
+- **Secondary:** white with a 1.5px pine outline. Hover fills pine.
+- **On pine:** the main action stays yellow; the second action (Talk to us) is a white pill.
+- Press scales to 0.97.
+- One filled primary per view.
+
+**Breadcrumb**
+- 14px `--ink-soft`, with a small chevron between items.
+
+**Journey hero**
+- Breadcrumb, then the journey title (page title size, no eyebrow or subline above it).
+- Then a 5-item fact row with hairlines between items: Length, Places, Who, Best time, Walking.
+- **The gallery is the first focus:**
+  - one large photo plus two small ones
+  - height `clamp(320px, 100svh − 360px, 600px)`, so it fits the first screen
+  - one handwritten taped note on the large photo
+- On phones the gallery comes before the facts.
+
+**Trip card**
+
+The order inside the card:
+- "From".
+- Price at 34px with a **mustard asterisk at 0.8em**, then the **"?" helper**. The helper opens on **hover** (and keyboard focus), closes 180ms after the pointer leaves, and opens on **tap** on touch screens. It lists "What changes the price".
+- "per person, 2 sharing".
+- **Facts as a 2×2 grid:** a grey label over a bold value. Length, Stays, Best months, Trip.
+- Plan this trip (primary), then Talk to us (secondary).
+- A small reassurance line.
+- The Caveat sign-off.
+
+No icons in the facts.
+
+**Itinerary (numbered list)**
+- **No box.** Hairlines above the first row and under each row.
+- **Each row:**
+  - a large pale day number (01–11), 32px desktop and 24px phone, `#E3E8E6`
+  - the day title in capitals
+  - small spaced capitals on the right: what kind of day it is, then the place ("2 hours walk · Vernazza")
+  - a thin chevron
+- **Hover:** a `--mist` band across the row, and the number darkens.
+- **Open:**
+  - the number and the arrow turn **yellow**, and the arrow points up
+  - the title goes full ink
+  - the description appears indented, with a 2px pale-yellow line on its left
+- An "Open all days" button sits above the list.
+- **No tags** (no planned or free pills) and **no icons** (no sparkles).
+- In a narrow column the details move under the title.
+
+**What's included**
+- Two open lists side by side, with no boxes.
+- Each has a spaced-capitals label ("INCLUDED", "NOT INCLUDED") with a hairline under it.
+- One item per line between hairlines, at 16px.
+- A thin green tick or red dash, 16px, with no circle behind it.
+- On tablets and phones the lists stack.
+
+**FAQ**
+- A full-width question list with hairlines.
+- Question at 17.5px/600, answer at 16px/400 ink.
+
+**Handwritten touches**
+- Postcard frames with a white border and tape, slightly rotated (−2° to 1.5°).
+- Notes in Caveat.
+- Use them sparingly: at most one per screen.
+
+**Journey cards** (owner decisions, 30 November 2026: card S2 with button B4, chosen from preview rounds)
+- The trip leads, not the country. A white postcard frame: the photo (4:3.2) with the length on it in a small white pill ("10 days").
+- Under the photo the journey's name in Caveat (2rem), then the country and best time in 13px dusk.
+- Where you stay, between a hairline above: each place on its own line with one yellow dot per night (up to 7) and "4 nights" on the right, so the long stays show at a glance. Read from the journey's pacing summary in the admin ("Tokyo 4N • Hakone 2N • Kyoto 3N"). At most four stops; a longer route lists three and adds "+ 2 more stops". No route, no list.
+- "Explore this trip" in pine with an arrow and a full yellow underline ("Plan this trip" when the journey has no page yet). The whole card is one link.
+- On hover the card lifts 4px, the photo zooms slightly, the underline turns pine and the arrow steps forward.
+- Used everywhere a journey is listed: home "Our signature journeys", Journeys, destination pages, Ways to Travel, Plan your trip.
+
+**Destination cards** (owner decision, 30 November 2026: option B, a sibling of the journey card)
+- The journey card's white postcard frame: the photo (4:4.4) with the journey count in a small white pill ("2 journeys"; none when there are none yet).
+- Under it the name in Caveat (2.125rem), then our one line on the place in 14px dusk, two lines at most. Keep summaries short (about 80 characters) so they read in full.
+- "Explore Japan" in pine with an arrow and a full yellow underline ("Plan a trip here" when the destination has no page yet). The whole card is one link.
+- On hover the card lifts 4px, the photo zooms slightly, the underline turns pine and the arrow steps forward.
+
+**Closing section**
+- Pine and dark-pine split, side by side on desktop and stacked on smaller screens, with the yellow road N between them. The road draws itself once (2.8s) when the section comes into view; under reduced motion it is shown drawn.
+- On one side: eyebrow, feature heading, lead and the page's main action, yellow: **Plan this trip / Plan your trip**.
+- On the other side: "Prefer to talk?", "Speak to our trip designers." and a white **Talk to us** pill. It opens WhatsApp, or email when no WhatsApp number is set in Business identity.
+
+**Footer** (owner decision, 30 November 2026, chosen from preview rounds)
+- White, with a hairline above. "Time well travelled." on the left (1.5rem, semibold, ink); the Explore, NoRush, Contact and Follow columns on the right; grey links that darken on hover; the legal line under a hairline.
+- At the foot, the giant name: the yellow road-N mark stands in for the N, then "oRush" in light grey (cloud) fading towards the bottom, as if it sinks into the page. It fills the full content width on every screen (the letter spacing stretches, not the letters) and is decorative (hidden from screen readers).
+
+**Motion**
+- Gentle fade-up reveals on scroll (0.9s) and hover transitions of 0.2–0.35s.
+- Everything rests under reduced motion.
+- No carousels on timers, parallax on text or scroll-jacking. The home hero's road-N scroll moment is the one exception.
+
+---
+
+## 7. Page blueprints
+
+**Home** (`/`)
+1. Hero: "Unrushed trips.", subline, Plan your trip and Our signature journeys, then the road-N photo window that opens as you scroll. On phones the journeys link sits above the button. The closing statement over the photo: on phones the headline is 48px and the text one short line ("Several nights in each place. No group, no packed schedule.") over a deeper shade; from 640px, the full paragraph.
+2. Our philosophy · "Why fewer places?": a statement whose words fill in as you read, a postcard photo, and a link to "How NoRush trips are different" (`/about#different`).
+3. Destinations · "Where would you like to go?" and one line: destination cards in a scroll row, each opening its destination page, with a link to all destinations (owner decision, 30 November 2026). The arrows hide when every card fits.
+4. Signature journeys · "Start with a journey we’d take ourselves." and one line: journey cards in a scroll row, each leading to its journey page, with a link to all journeys.
+5. In their words · "From people who stayed." and "Short notes from travellers, shared with their permission.": shown only when real stories exist. Stories are added in the admin (Stories) and published by an ADMIN; up to three, as taped notes in Caveat (decision log, 30 November 2026).
+6. Closing section (Ready when you are · "Take the slow road.").
+7. Footer.
+- Every section opens the same way (owner decision, 30 November 2026): an eyebrow (small pine capitals marked with the yellow highlighter, `SectionEyebrow`), the headline, then one line, with the same spacing (14px between each).
+
+**Explanations do not live on the home page.** They belong on dedicated pages.
+
+**Journey page** (`/journeys/[slug]`)
+1. Hero: breadcrumb, title, fact row, gallery.
+2. Sticky section menu.
+3. With the trip card beside them:
+   - Overview: heading, one full-width paragraph in ink, highlights.
+   - Itinerary: numbered list.
+4. Full width, in this order:
+   - A day here: postcard and timed note
+   - What's included
+   - Stories: when real ones exist
+   - Questions about this trip
+   - Good to know
+   - FAQ
+   - How booking works
+5. Other slow journeys, then the closing section and footer.
+
+**Removed by the owner — do not re-add:**
+- the "Ten nights, two ways" comparison on the journey page
+- the route map
+- the Stay by stay section
+- the separate Price section
+- When to go
+- Make it yours
+- the subline under the journey title
+- the eyebrow above the title
+
+**Destination page** (`/destinations/[slug]`)
+1. Hero: breadcrumb, name, lead, Plan your trip and See the journeys, fact row (Best time, Journeys, Places worth time), then the photo or video.
+2. Sticky section menu.
+3. Every section at full width, with **no sidebar** (owner decision, 30 November 2026): Overview (summary, the NoRush view, what makes it special), When to go, Journeys (journey cards), Places worth time, Visa, Good to know, FAQ.
+4. Closing section and footer.
+
+**About** (`/about`): one page with a section menu, holding what the blueprint splits over About and How NoRush trips are different. There is no separate How-different page (owner decision, 30 November 2026).
+1. Breadcrumb, page title, lead.
+2. Section menu, pinned under the navigation bar as on journey and destination pages: Our philosophy, Our story, How we’re different, The NoRush Way.
+3. Our philosophy (`#philosophy`): "Why fewer places?", the same section as on the home page (the statement filling in as you read, beside the taped postcard). It takes the place of the blueprint's Philosophy menu link.
+4. Our story (`#story`): "That is what NoRush is about.", the approved About text.
+5. The line band: "NoRush. Time well travelled."
+6. How we’re different (`#different`): "Fewer stops. Longer stays." The words pinned on the left; on the right, a typical tour against a NoRush trip, drawn from a real journey's route. No photo here, because the philosophy postcard already uses the river.
+7. The NoRush Way (`#norush-way`): four questions every journey has to pass.
+8. Closing section and footer.
+- The home "Why fewer places?" link and the footer's "How we’re different" lead to `/about#different`.
+
+---
+
+## 8. Patterns to avoid
+
+These were tried and rejected:
+
+- Boxes or rounded panels around lists: itinerary, included items.
+- Dark filled pills or badges ("PLANNED") and big dark number circles.
+- Icons sitting in tinted circles.
+- Heavy filled "+" buttons and sparkle or star icons.
+- Soft-grey running text.
+- Paragraphs capped narrower than their column.
+- Long trip-card fact lists with icons and second lines.
+- A box-in-box card layout. One box deep at most.
+- Changing fonts or backgrounds without the owner asking.
+
+---
+
+## 9. Accessibility checklist
+
+- Text contrast is at least 4.5:1, or 3:1 for 24px and up. Icons that signal state should reach 3:1. The open-day arrow is a recorded exception.
+- Tap targets are at least 44×44px on phones. Extend small links with padding rather than making them look bigger.
+- **Keyboard:**
+  - Every control is reachable.
+  - Focus shows a 2–3px pine outline.
+  - Escape closes menus and popovers.
+- `details`/`summary` are used for expandable rows. Day numbers are hidden from screen readers, and the title carries "Day N:".
+- Every content image has alt text. Decorative images have empty alt.
+
+---
+
+## 10. Audit record (30 November 2026)
+
+**Fixed before this document was written**
+- One type scale across all three pages: section, feature and lead sizes. Home headings went from 80px to the feature size, and "Other slow journeys" from 64px.
+- Leads and running text in ink, not grey.
+- Small spaced capitals darkened to `--caps`.
+- The secondary action is "Talk to us" everywhere.
+
+**Not treated as design issues**
+- Sample text, the prototype notes and the sample stories.
+- Whether a journey is one place or two stays.
+
+All of this content comes from the backend.
+
+**Open for owner review**
+- The rounded yellow "Questions about this trip?" panel and the grey highlight tiles in the Overview. Both are boxed patterns.
+- The booking steps' grey boxes with large yellow number circles.
+- Eyebrow labels: on every journey-page section but rarely elsewhere. Decide where they add information.
+- "How we're different" is not in the main navigation, and the page has one section.
+- Phone tap areas: breadcrumb links, the section menu's "FAQ", the "?" helper and footer links.
+- FAQ copy: "we'll be honest", "actually there".
+- The closing section is very tall on phones because of the road graphic.
+- Polish: a placeholder tint behind loading postcard photos, a sharper home hero photo, slightly darker resting itinerary numbers.
+
+---
+
+## 11. Open decisions
+
+- **Fixed departures.** The data model supports them (`FIXED_DEPARTURE`), but V1 presents NoRush as private trips only. Hide them from the website, or drop them from the business?
+- **Tagline.** "Unrushed trips." replacing "Time well travelled.", or both, in different places?
+- **Currency** for indicative prices on the website.
+- **Launch order.** The whole site at once (recommended), or the journey page first?

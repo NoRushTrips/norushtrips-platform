@@ -1,11 +1,10 @@
 // Plan Your Trip (blueprint §11). Entry route A: a blank enquiry. Entry route B: ?journey=<slug>
 // from Plan This Journey carries the preselected journey into the enquiry (Phase 11).
 import type { Metadata } from "next";
-import { Container, Eyebrow, Section, SectionHeading, Text } from "@norush/ui";
 import { EnquiryForm, type MonthOption } from "@/components/enquiry/EnquiryForm";
-import { JourneyCard } from "@/components/journey/JourneyCard";
+import { JourneyPostcard } from "@/components/journey/JourneyPostcard";
 import { NumberedPoints } from "@/components/site/NumberedPoints";
-import { PageIntro } from "@/components/site/PageIntro";
+import { PageIntro, PageSection } from "@/components/site/PageIntro";
 import { getJourneyCards } from "@/lib/journeys";
 
 export const metadata: Metadata = {
@@ -64,46 +63,43 @@ export default async function PlanYourTripPage({ searchParams }: PageProps) {
   return (
     <>
       <PageIntro
-        eyebrow="Plan Your Trip"
+        crumbs={[{ label: "Plan your trip" }]}
         title="Tell us how you like to travel."
         intro="Start with one of our journeys or with an idea of your own. We will shape a thoughtfully paced trip around you."
       >
         {selectedJourney && (
-          <div className="grid gap-6 lg:grid-cols-[1fr_2fr] lg:items-start">
+          <div className="grid gap-6 border-t border-cloud pt-8 lg:grid-cols-[1fr_2fr] lg:items-start">
             <div className="flex flex-col gap-2">
-              <Eyebrow as="h2">Your Starting Point</Eyebrow>
-              <Text muted>
+              <h2 className="text-[0.75rem] font-bold tracking-[0.16em] text-caps uppercase">
+                Your starting point
+              </h2>
+              <p className="max-w-[30em] text-body text-ink">
                 We will use this journey as the starting point and shape it around you.
-              </Text>
+              </p>
             </div>
-            <div className="max-w-md">
-              <JourneyCard journey={selectedJourney} />
+            <div className="w-full max-w-[20rem]">
+              <JourneyPostcard journey={selectedJourney} sizes="20rem" />
             </div>
           </div>
         )}
       </PageIntro>
 
-      <Section tone="white">
-        <Container className="flex flex-col gap-12">
-          <SectionHeading eyebrow="How It Works" title="From first idea to time well travelled" />
-          <NumberedPoints points={steps} />
-        </Container>
-      </Section>
+      <PageSection eyebrow="How it works" title="From first idea to time well travelled">
+        <NumberedPoints points={steps} />
+      </PageSection>
 
-      <Section id="enquiry">
-        <Container>
-          <div className="mx-auto max-w-4xl">
-            <EnquiryForm
-              journeys={journeys.map(({ slug, title }) => ({ slug, title }))}
-              months={months}
-              renderedAt={renderedAt}
-              selectedJourney={
-                selectedJourney && { slug: selectedJourney.slug, title: selectedJourney.title }
-              }
-            />
-          </div>
-        </Container>
-      </Section>
+      <PageSection id="enquiry" tone="tint">
+        <div className="mx-auto w-full max-w-4xl">
+          <EnquiryForm
+            journeys={journeys.map(({ slug, title }) => ({ slug, title }))}
+            months={months}
+            renderedAt={renderedAt}
+            selectedJourney={
+              selectedJourney && { slug: selectedJourney.slug, title: selectedJourney.title }
+            }
+          />
+        </div>
+      </PageSection>
     </>
   );
 }

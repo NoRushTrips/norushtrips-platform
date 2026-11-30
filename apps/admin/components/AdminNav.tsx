@@ -2,9 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+// Permissions only (browser-safe): not the server session helpers.
+import { can, type Permission, type StaffRole } from "@norush/auth/permissions";
 import { cn } from "@norush/ui";
 
-export type NavItem = { label: string; href: string; ready: boolean };
+export type NavItem = {
+  label: string;
+  href: string;
+  ready: boolean;
+  /** Shown only to staff with this permission. */
+  permission?: Permission;
+};
 
 /** Admin modules (blueprint §18). Content modules arrive in Phase 10; the rest in later phases. */
 export const ADMIN_NAV: NavItem[] = [
@@ -14,16 +22,25 @@ export const ADMIN_NAV: NavItem[] = [
   { label: "Destinations", href: "/destinations", ready: true },
   { label: "Experiences", href: "/experiences", ready: true },
   { label: "Accommodations", href: "/accommodations", ready: true },
+  { label: "Stories", href: "/stories", ready: true },
   { label: "Media", href: "/media", ready: true },
   { label: "Departures", href: "/departures", ready: true },
+  { label: "Business identity", href: "/business", ready: true, permission: "settings.manage" },
 ];
 
-export function AdminNav({ items = ADMIN_NAV }: { items?: NavItem[] }) {
+export function AdminNav({
+  roles,
+  items = ADMIN_NAV,
+}: {
+  roles: readonly StaffRole[];
+  items?: NavItem[];
+}) {
   const pathname = usePathname();
+  const visible = items.filter((item) => !item.permission || can(roles, item.permission));
   return (
     <nav aria-label="Admin">
       <ul className="flex flex-col gap-0.5">
-        {items.map((item) => {
+        {visible.map((item) => {
           const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
           return (
             <li key={item.href}>

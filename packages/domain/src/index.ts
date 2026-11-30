@@ -39,6 +39,8 @@ export type {
   ValidAccommodation,
   ValidExperience,
 } from "./content/library";
+export { MAX_STORY_QUOTE, validateStory } from "./content/story";
+export type { StoryInput, ValidStory } from "./content/story";
 export {
   ACCEPTED_MEDIA_TYPES,
   IMAGE_TYPES,
@@ -114,3 +116,19 @@ export type {
   VisaInput,
   VisaRequirement,
 } from "./content/travel-info";
+export {
+  MAX_ABOUT_SUMMARY,
+  MAX_SITE_DESCRIPTION,
+  SOCIAL_NETWORKS,
+  WEEKDAYS,
+  validateBusinessProfile,
+  verificationCode,
+} from "./content/business-profile";
+export type {
+  BusinessProfileInput,
+  OpeningHoursInput,
+  RegistrationInput,
+  SocialNetwork,
+  ValidBusinessProfile,
+  Weekday,
+} from "./content/business-profile";

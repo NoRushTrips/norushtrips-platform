@@ -1,12 +1,11 @@
 // Ways to Travel template (Phase 8): Family Journeys and Couples & Celebrations only (blueprint §05).
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Container, Section, SectionHeading } from "@norush/ui";
 import { JourneyGrid } from "@/components/journey/JourneyGrid";
 import { ClosingCta } from "@/components/site/ClosingCta";
 import { HeroTextCta, PrimaryCta } from "@/components/site/Cta";
 import { NumberedPoints } from "@/components/site/NumberedPoints";
-import { PageHero } from "@/components/site/PageHero";
+import { PageIntro, PageSection } from "@/components/site/PageIntro";
 import { getWayToTravel, getWayToTravelJourneys, getWaysToTravel } from "@/lib/ways-to-travel";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -34,9 +33,8 @@ export default async function WayToTravelPage({ params }: PageProps) {
 
   return (
     <>
-      <PageHero
-        breadcrumbs={[{ label: "Ways to Travel" }, { label: way.title }]}
-        eyebrow="Ways to Travel"
+      <PageIntro
+        crumbs={[{ label: "Ways to travel" }, { label: way.title }]}
         title={way.title}
         intro={way.intro}
         image={way.image}
@@ -48,27 +46,22 @@ export default async function WayToTravelPage({ params }: PageProps) {
         }
       />
 
-      <Section tone="white">
-        <Container className="flex flex-col gap-12">
-          <SectionHeading eyebrow="How We Pace It" title="Planned around how you travel" />
-          <NumberedPoints points={way.approach} />
-        </Container>
-      </Section>
+      <PageSection eyebrow="How we pace it" title="Planned around how you travel">
+        <NumberedPoints points={way.approach} />
+      </PageSection>
 
-      <Section id="journeys" className="scroll-mt-4">
-        <Container className="flex flex-col gap-10">
-          <SectionHeading
-            eyebrow="Recommended Journeys"
-            title="Good places to start"
-            intro="Each one can be shaped around your group, your pace and your priorities."
-          />
-          <JourneyGrid journeys={journeys} />
-        </Container>
-      </Section>
+      <PageSection
+        id="journeys"
+        tone="tint"
+        title="Good places to start"
+        intro="Each one can be shaped around your group, your pace and your priorities."
+      >
+        <JourneyGrid journeys={journeys} />
+      </PageSection>
 
       <ClosingCta
-        eyebrow={way.title}
-        title="Take your time."
+        eyebrow="Ready when you are"
+        title="Take the slow road."
         text="Tell us who is travelling and how you like to travel, and we will shape a journey around you."
         action={<PrimaryCta />}
       />

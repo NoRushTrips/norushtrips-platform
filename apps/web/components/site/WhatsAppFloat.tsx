@@ -13,7 +13,7 @@ const GREETING = "Hi NoRush, I have a question.";
  * a page's own WhatsApp button (marked data-whatsapp-inline, e.g. in the journey price panel) is
  * on screen, so the two never show together. Hidden when no number is configured.
  */
-export function WhatsAppFloat() {
+export function WhatsAppFloat({ number }: { number?: string | null }) {
   const pathname = usePathname();
   // Which page's inline WhatsApp button is on screen; a new page starts with none.
   const [inlineShownOn, setInlineShownOn] = useState<string | null>(null);
@@ -34,12 +34,12 @@ export function WhatsAppFloat() {
     return () => observer.disconnect();
   }, [pathname]);
 
-  const href = whatsAppLink(GREETING);
+  const href = whatsAppLink(GREETING, number);
   if (!href) return null;
 
   // The page address is only known in the browser: add it to the first message on click.
   function addPage(event: MouseEvent<HTMLAnchorElement>) {
-    const withPage = whatsAppLink(`${GREETING} ${window.location.href}`);
+    const withPage = whatsAppLink(`${GREETING} ${window.location.href}`, number);
     if (withPage) event.currentTarget.href = withPage;
   }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { cn } from "@norush/ui";
 
 /**
@@ -18,8 +18,11 @@ export function SectionTabs({
   sections,
   label,
   revealAfter,
+  besideSidebar = true,
 }: {
   sections: { id: string; label: string }[];
+  /** False on a page without a sidebar: the pinned bar keeps the content's width. */
+  besideSidebar?: boolean;
   /** Accessible name for the tab bar, e.g. "Journey sections". */
   label: string;
   /** Show the bar only once this share (0–1) of the section has scrolled past. */
@@ -70,6 +73,27 @@ export function SectionTabs({
     };
   }, [sections, revealAfter]);
 
+  // Clicking a tab lands the section just below the pinned bar. Worked out here rather than left
+  // to the browser's scroll-margin, which some browsers (Safari with smooth scrolling) ignore,
+  // so the section's heading ended up under the bar.
+  const go = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    const target = document.getElementById(id);
+    const bar = nav.current;
+    if (!target || !bar) return;
+    event.preventDefault();
+    const sticky = revealAfter ? bar.parentElement! : bar;
+    const pinAt = parseFloat(getComputedStyle(sticky).top) || 0;
+    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    const offset = Math.max(margin, pinAt + bar.offsetHeight);
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+    history.replaceState(null, "", `#${id}`);
+    // Move keyboard focus there too, as following the link would.
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+  };
+
   // On narrow screens the tabs scroll sideways: keep the current one in view.
   useEffect(() => {
     const ul = list.current;
@@ -82,7 +106,7 @@ export function SectionTabs({
   const tabs = (
     <ul
       ref={list}
-      className="flex h-(--subnav-h) items-stretch gap-1 overflow-x-auto px-3 [scrollbar-width:none] md:px-6 lg:px-2"
+      className="flex h-(--subnav-h) items-stretch gap-6 overflow-x-auto px-5 [scrollbar-width:none] md:gap-7 md:px-8 lg:px-0"
     >
       {sections.map((s) => {
         const current = s.id === active;
@@ -91,11 +115,14 @@ export function SectionTabs({
             <a
               href={`#${s.id}`}
               data-section={s.id}
+              onClick={(e) => go(e, s.id)}
               aria-current={current ? "location" : undefined}
               className={cn(
-                "flex items-center border-b-2 px-3 text-body whitespace-nowrap transition-colors",
+                // V1 section menu (docs/05 §5): small grey links; the current one ink, bold and
+                // underlined in pine.
+                "flex items-center border-b-2 text-[0.875rem] whitespace-nowrap transition-colors",
                 current
-                  ? "border-terracotta font-medium text-ink"
+                  ? "border-pine font-semibold text-ink"
                   : "border-transparent text-dusk hover:text-ink",
               )}
             >
@@ -112,7 +139,10 @@ export function SectionTabs({
       <nav
         ref={nav}
         aria-label={label}
-        className="sticky top-(--nav-bottom) z-30 -mx-5 border-b border-cloud bg-white/95 backdrop-blur-md transition-shadow md:-mx-8 lg:mx-0 subnav-stuck:shadow-[0_10px_20px_-14px_rgb(29_36_48/0.35)] lg:subnav-stuck:-mr-[27rem] xl:subnav-stuck:-mr-[28rem]"
+        className={cn(
+          "sticky top-(--nav-bottom) z-30 -mx-5 border-b border-cloud bg-white/95 backdrop-blur-md transition-shadow md:-mx-8 lg:mx-0 subnav-stuck:shadow-[0_10px_20px_-14px_rgb(29_36_48/0.35)]",
+          besideSidebar && "lg:subnav-stuck:-mr-[27rem] xl:subnav-stuck:-mr-[28rem]",
+        )}
       >
         {tabs}
       </nav>
@@ -126,7 +156,8 @@ export function SectionTabs({
         aria-label={label}
         inert={!revealed}
         className={cn(
-          "absolute inset-x-0 top-0 transition-[opacity,translate,box-shadow] duration-300 motion-reduce:transition-none -mx-5 border-b border-cloud bg-white/95 backdrop-blur-md transition-shadow md:-mx-8 lg:mx-0 subnav-stuck:shadow-[0_10px_20px_-14px_rgb(29_36_48/0.35)] lg:subnav-stuck:-mr-[27rem] xl:subnav-stuck:-mr-[28rem]",
+          "absolute inset-x-0 top-0 transition-[opacity,translate,box-shadow] duration-300 motion-reduce:transition-none -mx-5 border-b border-cloud bg-white/95 backdrop-blur-md transition-shadow md:-mx-8 lg:mx-0 subnav-stuck:shadow-[0_10px_20px_-14px_rgb(29_36_48/0.35)]",
+          besideSidebar && "lg:subnav-stuck:-mr-[27rem] xl:subnav-stuck:-mr-[28rem]",
           revealed ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0",
         )}
       >

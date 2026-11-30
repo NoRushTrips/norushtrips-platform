@@ -1,25 +1,22 @@
 // Destination template (Phase 7): one dynamic page for every destination.
 import type { Metadata } from "next";
+import { Container } from "@norush/ui";
 import { notFound } from "next/navigation";
 import {
-  DestinationAbout,
   DestinationHero,
-  DestinationIntro,
-  DestinationMustKnow,
   DestinationJourneys,
+  DestinationMustKnow,
   DestinationOverview,
   DestinationPlaces,
   DestinationPlanCta,
   DestinationQuestions,
   DestinationVisa,
-  DestinationSidebar,
   DestinationWhenToGo,
   destinationSections,
 } from "@/components/destination/detail/DestinationSections";
-import { Reassurances } from "@/components/detail/Reassurances";
-import { DetailBody, DetailIntro } from "@/components/detail/DetailBody";
+import { Band } from "@/components/detail/Band";
+import { SectionTabs } from "@/components/detail/SectionTabs";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { PageTrail } from "@/components/site/PageTrail";
 import { getDestination, getDestinationSlugs, getRecommendedJourneys } from "@/lib/destinations";
 import { breadcrumbJsonLd, destinationJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -47,6 +44,10 @@ export default async function DestinationPage({ params }: PageProps) {
   const destination = await getDestination((await params).slug);
   if (!destination) notFound();
   const journeys = await getRecommendedJourneys(destination);
+  const sections = destinationSections(destination);
+  // A band only for sections with content, so an empty one leaves no gap.
+  const shown = new Set(sections.map((s) => s.id));
+  const tone = (id: string) => (shown.has(id) ? ("white" as const) : undefined);
 
   return (
     <>
@@ -59,35 +60,35 @@ export default async function DestinationPage({ params }: PageProps) {
       />
       <JsonLd data={faqJsonLd(destination.faqs)} />
 
-      <DestinationHero destination={destination} />
-      {/* White below the hero, as on journey pages: borders, not colour bands, mark sections. */}
+      {/* Breadcrumb, title, lead, facts and the photograph. */}
+      <DestinationHero destination={destination} journeys={journeys} />
+      {/* No sidebar (owner decision, 30 November 2026): the section menu, then every section at
+          full width. */}
       <div className="bg-white">
-        <PageTrail
-          crumbs={[{ label: "Destinations", href: "/destinations" }, { label: destination.name }]}
-          path={`/destinations/${destination.slug}`}
-          title={destination.name}
-        />
-        <DetailBody
-          about={<DestinationAbout destination={destination} journeys={journeys} />}
-          lead={
-            <DetailIntro title="Destination Details">
-              <DestinationIntro destination={destination} />
-            </DetailIntro>
-          }
-          tabs={destinationSections(destination)}
-          tabsLabel="Destination sections"
-          sidebar={<DestinationSidebar destination={destination} journeys={journeys} />}
-          sidebarAfter={<Reassurances />}
-          sidebarLabel={`Plan a trip to ${destination.name}`}
-        >
-          <DestinationOverview destination={destination} />
-          <DestinationWhenToGo destination={destination} />
-          <DestinationJourneys destination={destination} journeys={journeys} />
-          <DestinationPlaces destination={destination} />
-          <DestinationVisa destination={destination} />
-          <DestinationMustKnow destination={destination} />
-          <DestinationQuestions destination={destination} />
-        </DetailBody>
+        <Container className="pt-10 pb-16">
+          <SectionTabs sections={sections} label="Destination sections" besideSidebar={false} />
+          <Band tone="white">
+            <DestinationOverview destination={destination} />
+          </Band>
+          <Band tone={tone("when-to-go")}>
+            <DestinationWhenToGo destination={destination} />
+          </Band>
+          <Band tone="white">
+            <DestinationJourneys destination={destination} journeys={journeys} />
+          </Band>
+          <Band tone={tone("places")}>
+            <DestinationPlaces destination={destination} />
+          </Band>
+          <Band tone={tone("visa")}>
+            <DestinationVisa destination={destination} />
+          </Band>
+          <Band tone={tone("must-know")}>
+            <DestinationMustKnow destination={destination} />
+          </Band>
+          <Band tone={tone("questions")}>
+            <DestinationQuestions destination={destination} />
+          </Band>
+        </Container>
         <DestinationPlanCta destination={destination} />
       </div>
     </>

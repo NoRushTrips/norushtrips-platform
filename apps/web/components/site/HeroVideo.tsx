@@ -12,6 +12,11 @@ function subscribe(onChange: () => void) {
   return () => query.removeEventListener("change", onChange);
 }
 
+/** True when the visitor allows motion and is not saving data; false on the server. */
+export function useMotionAllowed() {
+  return useSyncExternalStore(subscribe, motionAllowed, () => false);
+}
+
 function motionAllowed() {
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
     ?.saveData;
@@ -35,7 +40,7 @@ export function HeroVideo({
   controls?: "page" | "card";
 }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const allowed = useSyncExternalStore(subscribe, motionAllowed, () => false);
+  const allowed = useMotionAllowed();
   const [playing, setPlaying] = useState(false);
   const [paused, setPaused] = useState(false);
 
@@ -90,7 +95,7 @@ export function HeroVideo({
  * white on Ink, never the Terracotta-on-Ink pause badge reserved for Plan Your Trip. Its focus
  * ring is white with a dark halo, so it shows on light and dark frames alike.
  */
-function PlaybackButton({ paused, onClick }: { paused: boolean; onClick: () => void }) {
+export function PlaybackButton({ paused, onClick }: { paused: boolean; onClick: () => void }) {
   return (
     <button
       type="button"

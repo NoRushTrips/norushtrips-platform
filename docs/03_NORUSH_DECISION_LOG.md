@@ -137,6 +137,7 @@ Tours, destinations and the homepage may have a hero video, in the same layout (
 A hero video plays over the hero image, which stays as its poster, the largest paint and the fallback. The video is not loaded for visitors who prefer reduced motion or have data saving on, and has a pause button. Image slots accept only images and video slots only videos; a database trigger enforces this.
 A file that is still used by a tour, destination, experience or place to stay cannot be deleted from the admin.
 Folders (owner request, 26 October 2026): content editors organise the library into nested folders (media_folders). A file sits in at most one folder or at the top level; uploads go into the folder being viewed, and a file is moved from its detail page. Folder names are unique within their parent (ignoring case) and contain no slash. A folder can be renamed but not moved, and only an empty folder can be deleted (the database refuses otherwise). Folders are visible to staff only; the public site never reads them.
+The NoRush Idea photos (withdrawn, 28 October 2026): editing The NoRush Idea's photos and words in the admin was added and withdrawn the same day; see "The NoRush Idea" below. The homepage hero remains the only homepage content chosen in the admin.
 Wherever an image or video is chosen (tours, destinations, experiences, places to stay, the homepage), a media picker replaces the dropdown: it shows the current choice and opens a dialog to browse folders with thumbnails, search all files by description, or clear the choice.
 The public site optimises Storage images with next/image (remote pattern limited to the media bucket path).
 Notes
@@ -215,6 +216,14 @@ Production starts with an empty database (migrations only, never the seed); real
 Account ownership: a business role mailbox (admin@norushtrips.com) owns GitHub, Supabase and Vercel; each staff member signs in to the admin with their own address.
 Risk accepted: until the enquiry notification email exists, enquiries are stored without anyone being told.
 
+ADR-021 — Business identity
+Status: Approved (owner decisions, 27 October 2026)
+Decision
+The business’s public identity is one record (business_profile) edited only by ADMIN in the admin’s “Business identity” page (permission settings.manage; enforced by RLS): contact (brand and legal name, phone, WhatsApp, general and privacy email, working hours), social profiles (Instagram, Facebook, YouTube, LinkedIn, X, Pinterest), local SEO (office address, Google Business Profile and Maps links, opening hours, service area, year founded, GSTIN, registrations) and SEO/AI defaults (site description, default share image, an “About NoRush” summary, Google and Bing verification codes).
+The website uses it for the footer (contact and profiles; legal name, GSTIN and registrations), every WhatsApp button (the Vercel setting is only a fallback), the TravelAgency structured data (address, hours, contact point, sameAs, identifiers), the default description and share image, site verification tags, the privacy contact and llms.txt.
+Notes
+Name, address and phone must match the Google Business Profile exactly (local SEO). Analytics and tracking pixels are deliberately excluded until a consent decision (DPDP Act); the enquiry notification email belongs to Phase 16.
+
 Phase order (owner decision, 21 October 2026)
 CRM is parked until the end. Because Quotes are created from a customer Trip (CRM) and Bookings from an accepted QuoteVersion, Phases 12–14 move together to the end.
 Next: Phase 17 (responsive, accessibility and performance QA), then Phase 18 (production deployment). The order of the remaining phases (15 suppliers and costing, 16 workflows and email, then 12–14) is decided after deployment.
@@ -240,6 +249,37 @@ Below the hero: a breadcrumb and share strip (Facebook, X, WhatsApp, Email as pl
 
 Ways to Travel (Phase 9 note, 15 October 2026)
 Ways to Travel stays out of the database schema for now; the section may not be kept. The public site keeps its mock data for it. The tagging decision remains open.
+
+Question hover (owner decision, 28 October 2026)
+On hover or keyboard focus, a question answers gently: a Terracotta line draws across its top border, the question eases slightly right and warms to Terracotta, and the + fills Terracotta. Reduced-motion visitors get the colour changes without the movement. Applies to every question list through the shared QuestionList: the NoRush Way section (Home and About) and the FAQs on destination, journey and other pages.
+
+The NoRush Idea (owner decision, 28 October 2026)
+The homepage section after the hero sets out the NoRush philosophy in the same layout and motion as The NoRush Way: the eyebrow and heading ("More time where it matters.") pinned on the left, four expandable ideas on the right with the question hover, the first open. Both sections share one component (QuestionSection), so they stay alike. The ideas draw on brand system §01, §02 and §05 and are draft copy. This replaces the photo version made earlier the same day: its photos, the admin panel and the site_settings columns are removed (migration 20261028120000_drop_home_idea_section).
+
+Homepage de-templating (owner decision, 23 November 2026)
+The homepage read as templated in places, so it was simplified. (1) The NoRush Idea and The NoRush Way are merged into one section, placed after Featured Journeys so real journeys come before philosophy: the core proposition "More time where it matters." is the heading, a one-line intro introduces the four NoRush Way questions, and the four separate ideas are dropped (supersedes "The NoRush Idea" above). The About page keeps The NoRush Way unchanged. (2) Each idea is said once: the hero supporting line and the Featured Journeys intro were rewritten to be concrete instead of repeating "not just to see, but to experience". (3) Eyebrows are removed from homepage sections; only the About teaser keeps one. Other pages are unchanged. (4) The Family and Couples & Celebrations cards use the founder's own Vietnam photos (library P313 and P369, faces not visible, GPS metadata stripped) instead of placeholder illustrations; they are bundled in apps/web/public/images/ways-to-travel until Ways to Travel moves to the database. (5) The footer does not repeat the region when it equals the city.
+
+Homepage design review (25 November 2026, awaiting owner approval)
+A design skill (design-taste-frontend) was run on the homepage with the brand system overriding it. Section order, copy, palette and type are unchanged. (1) The "another night" statement sits on the founder's own photograph (library P373, location data removed, bundled in apps/web/public/images/home) instead of a plain Ink band, and its quote mark is dropped. (2) Ways to Travel cards show their photographs large, above the text. (3) Destinations run two across on phones (homepage only). (4) The Featured Journeys intro lines up with its heading. (5) Readability and touch, on every page that uses them: a stronger shade behind the navigation bar over full-screen heroes, and larger touch areas for the logo, hero text link and (on phones) footer links. Not adopted because they contradict decisions here: full-screen-only sections, dealt fonts and palettes, scroll moments, rewriting the approved headlines and masking contact details.
+
+Design skill may override the brand system (owner decision, 25 November 2026)
+When the owner asks for the design-taste-frontend skill to be run, it may override the brand system and the earlier visual and copy decisions in this log. Each run records what it overrode. Architecture, invariants and real facts (contact and legal details, prices) are not affected. This came after the homepage design review above, which was done with the brand system overriding the skill.
+
+Homepage redesign by the design skill (25 November 2026, awaiting owner approval)
+Scope chosen by the owner: layout, copy and motion; fonts, colours and logo stay. It builds on the homepage design review above and, on the homepage only, overrides the following.
+(1) Phase 5 section order and the 23 November de-templating: the sections are now hero, recommended journeys, destinations, Ways to Travel, the "another night" statement and the close; the three from journeys to Ways to Travel each fill a screen on large screens. The About teaser is dropped.
+(2) Hero: tried as a framed photograph with a plain headline and a film played on request; the owner preferred the earlier full-screen video hero with "Time well travelled.", which is restored (ADR-013 unchanged).
+(3) The NoRush Way: tried as four rules beside a photograph (too plain and generic), as one Vietnam route drawn to scale (too specific to one destination) and as the same ten nights planned two ways; the owner removed the section from the homepage altogether. The NoRush Way and its four questions are on the About page.
+(4) The "another night" statement: tried as a scroll-held section of three Vietnam photographs; the owner found the animation hard to understand, so it is removed and the statement stands on the photograph of the homepage design review above (item 1), after Ways to Travel.
+(5) Other headings are reworded; the new copy is DRAFT. The close was tried beside a photograph; the owner preferred the earlier centred "Take your time.", which is restored.
+The bundled photographs come from the founder's library and the media library, with location data removed and no recognisable faces.
+The owner paused use of the design skill on 25 November 2026; the brand system applies again.
+
+Website V1 redesign (owner decision, 30 November 2026)
+The public website is redesigned from the V1 prototypes built outside this repository (No Rush V1: home, journey page, How NoRush trips are different). docs/05_NORUSH_WEBSITE_V1_GUIDELINES.md is the reference for the website's look, voice and page structure, and for the website it replaces the visual identity and website direction of the brand system (Mist, Ink and Terracotta; direction C4) and the earlier homepage and journey-page visual and copy decisions in this log. New palette: yellow and pine; type: Plus Jakarta Sans with Caveat for handwritten touches; home line "Unrushed trips." The backend, admin, database and the invariants in the master blueprint stay as they are: the redesign changes apps/web presentation only, and any data it needs is added with additive migrations. Work happens on the redesign-v1 branch and launches as a whole. The design-taste-frontend skill is not used for the website (tried on the journey page, 27 November 2026; the owner preferred the V1 direction). The work that was uncommitted before this decision (the 25 November homepage skill run and the NoRush Idea moved into code, including the migration dropping the home_idea columns) is committed on wip/pre-v1-homepage, and redesign-v1 builds on it because it matches the production database, where the home_idea columns are already dropped. Its homepage is replaced in the V1 home phase. Open: fixed departures on the website, the tagline, the currency for indicative prices, the URL of the How NoRush trips are different page (see docs/05 §11).
+
+Traveller stories (owner decision, 30 November 2026)
+The homepage's "From people who stayed" (docs/05 §7) is fed from a new stories table (migration 20261130100000_stories.sql, additive). A story holds the traveller's words (up to 200 characters), where they stayed, an optional name as they agreed to be named, an optional photo and journey, and a display order. It follows the publishing lifecycle of tours and destinations (ADR-012): content editors create and edit stories in the admin (Stories) and may submit them for review; only an ADMIN may publish; anonymous visitors read published stories only (RLS). The homepage shows up to three, lowest order first, and hides the section when none is published. Stories are published only with the traveller's permission.
 
 ---
 

@@ -12,6 +12,8 @@ export type JourneyCardProps = {
   headingAs?: "h2" | "h3";
   /** Position in the list being shown (1, 2, 3…); the card's number. Defaults to the journey number. */
   position?: number;
+  /** A flatter photograph, where the card has to fit one screen. */
+  wideImage?: boolean;
   className?: string;
 };
 
@@ -24,6 +26,7 @@ export function JourneyCard({
   imageSizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
   headingAs = "h3",
   position,
+  wideImage,
   className,
 }: JourneyCardProps) {
   const { geography, heroImage } = journey;
@@ -36,7 +39,12 @@ export function JourneyCard({
         className,
       )}
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-cloud">
+      <div
+        className={cn(
+          "relative overflow-hidden bg-cloud",
+          wideImage ? "aspect-[16/10]" : "aspect-[4/3]",
+        )}
+      >
         <Image
           src={heroImage.src}
           alt={heroImage.alt}

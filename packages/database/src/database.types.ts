@@ -51,6 +51,122 @@ export type Database = {
           },
         ];
       };
+      business_profile: {
+        Row: {
+          about_summary: string | null;
+          address_city: string | null;
+          address_country: string;
+          address_locality: string | null;
+          address_postal_code: string | null;
+          address_region: string | null;
+          address_street: string | null;
+          bing_verification: string | null;
+          brand_name: string;
+          email: string | null;
+          facebook_url: string | null;
+          founded_year: number | null;
+          google_business_url: string | null;
+          google_maps_url: string | null;
+          google_verification: string | null;
+          gstin: string | null;
+          hours_note: string | null;
+          id: boolean;
+          instagram_url: string | null;
+          legal_name: string | null;
+          linkedin_url: string | null;
+          opening_hours: NonNullable<Json>;
+          phone: string | null;
+          pinterest_url: string | null;
+          privacy_email: string | null;
+          registrations: NonNullable<Json>;
+          service_area: string | null;
+          share_media_id: string | null;
+          site_description: string | null;
+          updated_at: string;
+          whatsapp: string | null;
+          x_url: string | null;
+          youtube_url: string | null;
+        };
+        Insert: {
+          about_summary?: string | null;
+          address_city?: string | null;
+          address_country?: string;
+          address_locality?: string | null;
+          address_postal_code?: string | null;
+          address_region?: string | null;
+          address_street?: string | null;
+          bing_verification?: string | null;
+          brand_name?: string;
+          email?: string | null;
+          facebook_url?: string | null;
+          founded_year?: number | null;
+          google_business_url?: string | null;
+          google_maps_url?: string | null;
+          google_verification?: string | null;
+          gstin?: string | null;
+          hours_note?: string | null;
+          id?: boolean;
+          instagram_url?: string | null;
+          legal_name?: string | null;
+          linkedin_url?: string | null;
+          opening_hours?: NonNullable<Json>;
+          phone?: string | null;
+          pinterest_url?: string | null;
+          privacy_email?: string | null;
+          registrations?: NonNullable<Json>;
+          service_area?: string | null;
+          share_media_id?: string | null;
+          site_description?: string | null;
+          updated_at?: string;
+          whatsapp?: string | null;
+          x_url?: string | null;
+          youtube_url?: string | null;
+        };
+        Update: {
+          about_summary?: string | null;
+          address_city?: string | null;
+          address_country?: string;
+          address_locality?: string | null;
+          address_postal_code?: string | null;
+          address_region?: string | null;
+          address_street?: string | null;
+          bing_verification?: string | null;
+          brand_name?: string;
+          email?: string | null;
+          facebook_url?: string | null;
+          founded_year?: number | null;
+          google_business_url?: string | null;
+          google_maps_url?: string | null;
+          google_verification?: string | null;
+          gstin?: string | null;
+          hours_note?: string | null;
+          id?: boolean;
+          instagram_url?: string | null;
+          legal_name?: string | null;
+          linkedin_url?: string | null;
+          opening_hours?: NonNullable<Json>;
+          phone?: string | null;
+          pinterest_url?: string | null;
+          privacy_email?: string | null;
+          registrations?: NonNullable<Json>;
+          service_area?: string | null;
+          share_media_id?: string | null;
+          site_description?: string | null;
+          updated_at?: string;
+          whatsapp?: string | null;
+          x_url?: string | null;
+          youtube_url?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "business_profile_share_media_id_fkey";
+            columns: ["share_media_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       contacts: {
         Row: {
           created_at: string;
@@ -810,6 +926,63 @@ export type Database = {
             columns: ["user_id"];
             isOneToOne: false;
             referencedRelation: "staff_profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      stories: {
+        Row: {
+          created_at: string;
+          id: string;
+          media_id: string | null;
+          place: string;
+          position: number;
+          publish_status: Database["public"]["Enums"]["publish_status"];
+          published_at: string | null;
+          quote: string;
+          tour_id: string | null;
+          traveller_name: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          media_id?: string | null;
+          place: string;
+          position?: number;
+          publish_status?: Database["public"]["Enums"]["publish_status"];
+          published_at?: string | null;
+          quote: string;
+          tour_id?: string | null;
+          traveller_name?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          media_id?: string | null;
+          place?: string;
+          position?: number;
+          publish_status?: Database["public"]["Enums"]["publish_status"];
+          published_at?: string | null;
+          quote?: string;
+          tour_id?: string | null;
+          traveller_name?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "stories_media_id_fkey";
+            columns: ["media_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "stories_tour_id_fkey";
+            columns: ["tour_id"];
+            isOneToOne: false;
+            referencedRelation: "tours";
             referencedColumns: ["id"];
           },
         ];

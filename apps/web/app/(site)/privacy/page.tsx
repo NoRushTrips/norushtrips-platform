@@ -2,8 +2,9 @@
 // Digital Personal Data Protection Act, 2023. Version: PRIVACY_NOTICE_VERSION in @norush/domain;
 // change both together.
 import type { Metadata } from "next";
-import { Container, Heading, Section, Text } from "@norush/ui";
+import { Container } from "@norush/ui";
 import { PageIntro } from "@/components/site/PageIntro";
+import { getBusiness } from "@/lib/business";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
@@ -41,40 +42,41 @@ const sections = [
   {
     title: "Your choices",
     body: [
-      "You can ask to see the details we hold about you, correct them, or have them deleted, and you can withdraw your agreement at any time. Write to privacy@norushtrips.com and we will respond within 30 days.",
+      "You can ask to see the details we hold about you, correct them, or have them deleted, and you can withdraw your agreement at any time. Write to {privacyEmail} and we will respond within 30 days.",
     ],
   },
 ];
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  // The privacy contact comes from Business identity in the admin.
+  const privacyEmail = (await getBusiness()).privacyEmail ?? "privacy@norushtrips.com";
   return (
     <>
       <PageIntro
-        eyebrow="Privacy"
+        crumbs={[{ label: "Privacy" }]}
         title="Your details, used only for your trip."
         intro="A short, plain account of what we collect when you plan a trip with us, and what we do with it."
       />
-      <Section tone="white">
+      <section aria-label="Privacy notice" className="border-t border-cloud bg-white pb-16 lg:pb-24">
         <Container>
-          <div className="mx-auto flex max-w-3xl flex-col gap-12">
-            {sections.map((section) => (
-              <section key={section.title} className="flex flex-col gap-4">
-                <Heading size="h3" as="h2">
-                  {section.title}
-                </Heading>
-                {section.body.map((paragraph) => (
-                  <Text key={paragraph} size="body-lg">
-                    {paragraph}
-                  </Text>
-                ))}
-              </section>
-            ))}
-            <Text size="small" muted>
-              Last updated 16 October 2026.
-            </Text>
-          </div>
+          {sections.map((section) => (
+            <section
+              key={section.title}
+              className="grid gap-3 border-b border-cloud py-8 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-10"
+            >
+              <h2 className="text-[1.25rem] leading-snug font-bold tracking-[-0.02em]">{section.title}</h2>
+              <div className="flex max-w-[40em] flex-col gap-4 text-body leading-[1.65] text-ink">
+                {section.body
+                  .map((paragraph) => paragraph.replace("{privacyEmail}", privacyEmail))
+                  .map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+              </div>
+            </section>
+          ))}
+          <p className="pt-8 text-small text-dusk">Last updated 16 October 2026.</p>
         </Container>
-      </Section>
+      </section>
     </>
   );
 }

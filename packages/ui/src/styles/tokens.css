@@ -21,6 +21,23 @@
   /* WhatsApp's own green, only for the WhatsApp button. */
   --color-whatsapp: #25d366;
 
+  /* Button colours by role, so an app can restyle actions without touching the components.
+     These defaults are the admin's look; apps/web overrides them for the V1 website
+     (docs/05_NORUSH_WEBSITE_V1_GUIDELINES.md). */
+  --color-action: #1d2430;
+  --color-action-ink: #ffffff;
+  --color-action-hover: rgb(29 36 48 / 0.9);
+  --color-action-hover-ink: #ffffff;
+  --color-outline: #1d2430;
+  --color-accent-action: #a9503a;
+  --color-accent-action-ink: #ffffff;
+  --color-accent-action-hover: rgb(169 80 58 / 0.9);
+
+  /* Heading weights by role (brand system §07: Light display and H1, Regular H2 and H3).
+     apps/web overrides them for the V1 website, where every heading is bold. */
+  --font-weight-headline: 300;
+  --font-weight-title: 400;
+
   /* Type scale: Display 84 · H1 56 · H2 40 · H3 26 · Body L 19 · Body 16 · Small 13 · Eyebrow 13.
      The three largest sizes scale down on small screens and reach full size on desktop. */
   --text-*: initial;
