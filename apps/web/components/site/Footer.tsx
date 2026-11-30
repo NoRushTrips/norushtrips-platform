@@ -3,7 +3,7 @@ import { Container, Text } from "@norush/ui";
 import type { BusinessProfileRecord } from "@norush/database";
 import { SOCIAL_NETWORKS, type SocialNetwork } from "@norush/domain";
 import { whatsAppLink } from "@/lib/contact";
-import { BrandLogo } from "./BrandLogo";
+import { RoadMark } from "./BrandLogo";
 import { PLAN_YOUR_TRIP_HREF, mainNav, type NavLink } from "./navigation";
 
 // Flatten the main navigation for the footer: sub-pages are listed directly.
@@ -35,18 +35,14 @@ export function Footer({ business: b }: { business: BusinessProfileRecord }) {
   const hasContact = Boolean(b.email || b.phone || whatsapp || address.length > 0 || b.hoursNote);
 
   return (
-    // V1 footer (docs/05 §6): a soft yellow tint, grey links that darken on hover, ink headings.
-    <footer className="bg-yellow-tint text-[0.875rem] text-dusk">
-      <Container className="flex flex-col gap-14 py-16">
+    // V1 footer (docs/05 §6; owner decision, 30 November 2026): white, grey links that darken on
+    // hover, ink headings, and the giant name at the foot.
+    <footer className="border-t border-cloud bg-white text-[0.875rem] text-dusk">
+      <Container className="flex flex-col gap-14 pt-16">
         <div className="flex flex-col gap-12 md:flex-row md:justify-between">
-          <div className="flex flex-col gap-4">
-            <Link href="/" aria-label="NoRush home" className="tap-target self-start">
-              <BrandLogo />
-            </Link>
-            <Text size="body-lg" className="text-ink">
-              Time well travelled.
-            </Text>
-          </div>
+          <p className="max-w-[16ch] text-[1.5rem] leading-tight font-semibold tracking-[-0.03em] text-ink">
+            Time well travelled.
+          </p>
           <div className="flex flex-wrap gap-x-16 gap-y-10">
             <FooterColumn title="Explore" links={explore} />
             <FooterColumn title="NoRush" links={company} />
@@ -109,8 +105,45 @@ export function Footer({ business: b }: { business: BusinessProfileRecord }) {
             </Text>
           )}
         </div>
+        <GiantName />
       </Container>
     </footer>
+  );
+}
+
+/**
+ * The giant name at the foot (owner decision, 30 November 2026): the yellow road-N mark stands in
+ * for the N, then "oRush" in light grey, fading towards the bottom as if it sinks into the page.
+ * "oRush" is SVG text spread by its letter spacing (not the letters) to fill the rest of the width
+ * exactly on any screen; the mark is sized to the letters' capital height and sits on their
+ * baseline. Decorative: the page already names NoRush.
+ */
+function GiantName() {
+  return (
+    <div aria-hidden="true" className="flex items-end gap-[1.2vw] overflow-hidden pb-2">
+      <RoadMark className="mb-[1.9%] h-auto! w-[19%]!" />
+      <div className="min-w-0 flex-1">
+        <svg viewBox="0 0 820 220" className="block w-full overflow-visible">
+          <defs>
+            <linearGradient id="footer-name-fade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0.15" style={{ stopColor: "var(--color-cloud)" }} />
+              <stop offset="1" style={{ stopColor: "var(--color-cloud)", stopOpacity: 0.15 }} />
+            </linearGradient>
+          </defs>
+          <text
+            x="0"
+            y="200"
+            textLength="820"
+            lengthAdjust="spacing"
+            fill="url(#footer-name-fade)"
+            className="font-headline"
+            style={{ fontSize: 270, fontWeight: 800, letterSpacing: "-0.04em" }}
+          >
+            oRush
+          </text>
+        </svg>
+      </div>
+    </div>
   );
 }
 

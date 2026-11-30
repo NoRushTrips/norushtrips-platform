@@ -76,7 +76,7 @@ Colours are set as tokens. Use presets only: no open colour picker in the admin.
 | Token | Value | Use |
 | --- | --- | --- |
 | `--yellow` | `#FFC533` | primary buttons, the logo mark, open-state accents (itinerary number and arrow), handwritten-note tape |
-| `--yellow-tint` | `#FFF6DC` | soft backgrounds: other-journeys band, footer |
+| `--yellow-tint` | `#FFF6DC` | soft backgrounds: other-journeys band, journeys band |
 | `--pine` | `#123232` | closing section background, secondary button outline, focus ring, active underline |
 | `--dark-2` | `#1D4342` | second panel of the closing section |
 | `--ink` | `#0E1E1E` | **all running text** and headings |
@@ -244,6 +244,10 @@ No icons in the facts.
 - Pine and dark-pine split, side by side on desktop and stacked on smaller screens, with the yellow road N between them. The road draws itself once (2.8s) when the section comes into view; under reduced motion it is shown drawn.
 - On one side: eyebrow, feature heading, lead and the page's main action, yellow: **Plan this trip / Plan your trip**.
 - On the other side: "Prefer to talk?", "Speak to our trip designers." and a white **Talk to us** pill. It opens WhatsApp, or email when no WhatsApp number is set in Business identity.
+
+**Footer** (owner decision, 30 November 2026, chosen from preview rounds)
+- White, with a hairline above. "Time well travelled." on the left (1.5rem, semibold, ink); the Explore, NoRush, Contact and Follow columns on the right; grey links that darken on hover; the legal line under a hairline.
+- At the foot, the giant name: the yellow road-N mark stands in for the N, then "oRush" in light grey (cloud) fading towards the bottom, as if it sinks into the page. It fills the full content width on every screen (the letter spacing stretches, not the letters) and is decorative (hidden from screen readers).
 
 **Motion**
 - Gentle fade-up reveals on scroll (0.9s) and hover transitions of 0.2–0.35s.
