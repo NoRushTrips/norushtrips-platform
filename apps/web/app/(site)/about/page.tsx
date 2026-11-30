@@ -35,6 +35,7 @@ export default async function AboutPage() {
         crumbs={[{ label: "About" }]}
         title="A good holiday shouldn’t feel like a race."
         intro="We started NoRush with a simple belief: a good holiday shouldn’t feel like a race from one place to the next."
+        tight
       />
 
       {/* The section menu pins under the navigation bar through every section below. */}
@@ -43,7 +44,7 @@ export default async function AboutPage() {
           <SectionTabs sections={sections} label="About sections" besideSidebar={false} />
         </Container>
 
-        <PhilosophySection id="philosophy" />
+        <PhilosophySection id="philosophy" under="menu" />
 
         <section
           id="story"

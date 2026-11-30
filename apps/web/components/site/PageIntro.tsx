@@ -15,16 +15,20 @@ export type PageIntroProps = {
   actions?: ReactNode;
   /** Content shown below the intro in the same section, e.g. a card grid. */
   children?: ReactNode;
+  /** Less space below, when a section menu follows straight after (About). */
+  tight?: boolean;
 };
 
 /**
  * The opening of an inner page (docs/05 §4, §6): breadcrumb, page title and lead, on white. No
  * eyebrow above the title.
  */
-export function PageIntro({ crumbs, title, intro, image, actions, children }: PageIntroProps) {
+export function PageIntro({ crumbs, title, intro, image, actions, children, tight = false }: PageIntroProps) {
   return (
     <section aria-labelledby="page-title" className="bg-white">
-      <Container className="flex flex-col gap-12 pt-5 pb-16 lg:gap-16 lg:pt-7 lg:pb-24">
+      <Container
+        className={`flex flex-col gap-12 pt-5 lg:gap-16 lg:pt-7 ${tight ? "pb-8 lg:pb-10" : "pb-16 lg:pb-24"}`}
+      >
         <div>
           <Breadcrumb items={crumbs} />
           <h1 id="page-title" className="mt-3 max-w-[18ch] text-h1 font-headline text-balance">

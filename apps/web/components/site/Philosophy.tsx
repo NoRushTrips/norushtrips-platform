@@ -9,10 +9,26 @@ import { philosophy, statementImage } from "../home/home-content";
  * a taped postcard. On the home page under the hero, and on About as #philosophy (the blueprint's
  * Philosophy link; owner decision, 30 November 2026). The link leads to About #different.
  */
-export function PhilosophySection({ id, className }: { id?: string; className?: string }) {
+export function PhilosophySection({
+  id,
+  className,
+  under = "hero",
+}: {
+  id?: string;
+  className?: string;
+  /** "hero": generous space, the words centred on the postcard (home). "menu": straight under a
+   * section menu, so the words start at the top with less space above (About). */
+  under?: "hero" | "menu";
+}) {
   return (
-    <section id={id} aria-labelledby="philosophy-title" className={cn("scroll-mt-[calc(var(--nav-bottom)+var(--subnav-h))] bg-white py-24 lg:py-36", className)}>
-      <Container className="grid items-center gap-14 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-24">
+    <section id={id} aria-labelledby="philosophy-title" className={cn(
+        "scroll-mt-[calc(var(--nav-bottom)+var(--subnav-h))] bg-white",
+        under === "menu" ? "pt-12 pb-16 lg:pt-16 lg:pb-24" : "py-24 lg:py-36",
+        className,
+      )}>
+      <Container
+        className={`grid gap-14 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-24 ${under === "menu" ? "items-start md:pt-4" : "items-center"}`}
+      >
         <div>
           <p className="text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase">Our philosophy</p>
           <h2 id="philosophy-title" className="mt-3.5 text-feature font-headline">
