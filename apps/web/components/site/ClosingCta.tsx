@@ -27,7 +27,7 @@ export async function ClosingCta({ eyebrow, title, text, action }: ClosingCtaPro
 
   return (
     <section aria-labelledby="closing-title" className="grid bg-pine text-white lg:grid-cols-2">
-      <div className="flex flex-col items-start gap-5 px-5 py-20 md:px-8 lg:py-28 lg:pr-16 lg:pl-[max(2rem,calc((100vw-82rem)/2+2rem))]">
+      <div className="flex flex-col items-start gap-5 px-5 py-20 md:px-8 lg:py-28 lg:pr-16 lg:pl-[max(4rem,calc((100vw-82rem)/2+4rem))]">
         {eyebrow && <p className={eyebrowClass}>{eyebrow}</p>}
         <h2 id="closing-title" className="max-w-[13ch] text-feature font-headline">
           {title}
@@ -36,7 +36,7 @@ export async function ClosingCta({ eyebrow, title, text, action }: ClosingCtaPro
         <div className="mt-2">{action}</div>
       </div>
       {talkHref && (
-        <div className="flex flex-col items-start gap-5 bg-pine-2 px-5 py-20 md:px-8 lg:py-28 lg:pr-[max(2rem,calc((100vw-82rem)/2+2rem))] lg:pl-16">
+        <div className="flex flex-col items-start gap-5 bg-pine-2 px-5 py-20 md:px-8 lg:py-28 lg:pr-[max(4rem,calc((100vw-82rem)/2+4rem))] lg:pl-16">
           <p className={eyebrowClass}>Prefer to talk?</p>
           <h2 className="max-w-[13ch] text-feature font-headline">Speak to our trip designers.</h2>
           <p className="max-w-[34ch] text-body-lg text-on-pine">

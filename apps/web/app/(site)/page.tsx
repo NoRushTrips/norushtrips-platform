@@ -1,18 +1,15 @@
-// Homepage. Journeys and destinations come from the database (Phase 9).
+// Home page (V1 redesign, docs/05 §7). Journeys come from the database; the hero photograph is
+// chosen in the admin.
 import type { Metadata } from "next";
 import {
-  HomeDestinations,
-  HomeEditorialStatement,
-  HomeFeaturedJourneys,
   HomeFinalCta,
   HomeHero,
-  HomeWaysToTravel,
+  HomeJourneys,
+  HomePhilosophy,
 } from "@/components/home/HomeSections";
 import { getBusiness } from "@/lib/business";
-import { getDestinationCards } from "@/lib/destinations";
 import { getHomeHero } from "@/lib/home";
 import { getFeaturedJourneyCards } from "@/lib/journeys";
-import { getWaysToTravel } from "@/lib/ways-to-travel";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
@@ -21,22 +18,18 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [business, heroMedia, featuredJourneys, destinations, waysToTravel] = await Promise.all([
+  const [business, heroMedia, featuredJourneys] = await Promise.all([
     getBusiness(),
     getHomeHero(),
     getFeaturedJourneyCards(),
-    getDestinationCards(),
-    getWaysToTravel(),
   ]);
   return (
     <>
       <JsonLd data={organizationJsonLd(business)} />
       <JsonLd data={websiteJsonLd()} />
-      <HomeHero image={heroMedia.image} video={heroMedia.video} />
-      <HomeFeaturedJourneys journeys={featuredJourneys} />
-      <HomeDestinations destinations={destinations} />
-      <HomeWaysToTravel waysToTravel={waysToTravel} />
-      <HomeEditorialStatement />
+      <HomeHero image={heroMedia.image} />
+      <HomePhilosophy />
+      <HomeJourneys journeys={featuredJourneys} />
       <HomeFinalCta />
     </>
   );

@@ -1,161 +1,151 @@
-// Homepage sections (design-skill run, 25 November 2026; decision log). On large screens the
-// sections from journeys to Ways to Travel each fill a screen of their own.
+// Home page, V1 redesign (docs/05 §7): the hero, "Why fewer places?", the signature journeys and
+// the closing section. Explanations live on their own pages, not here. Stories join when real ones
+// exist in the admin.
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { Container, Heading, SectionHeading, Text, cn, textLinkClasses } from "@norush/ui";
-import { DestinationGrid } from "../destination/DestinationGrid";
-import type { DestinationCardData } from "../destination/types";
-import { JourneyGrid } from "../journey/JourneyGrid";
-import type { HeroVideo, JourneyCardData, JourneyImage } from "../journey/types";
-import { CardPhotoShade } from "../site/CardPhotoShade";
+import { Container } from "@norush/ui";
+import type { JourneyCardData, JourneyImage } from "../journey/types";
 import { ClosingCta } from "../site/ClosingCta";
 import { HeroTextCta, PrimaryCta } from "../site/Cta";
-import { PageHero } from "../site/PageHero";
-import type { WayToTravel } from "../ways-to-travel/types";
-import { hero, statementImage } from "./home-content";
+import { PLAN_YOUR_TRIP_HREF } from "../site/navigation";
+import { FillStatement } from "./FillStatement";
+import { JourneyRail } from "./JourneyRail";
+import { RoadHero } from "./RoadHero";
+import { hero, philosophy, statementImage } from "./home-content";
 
-/** A homepage section: one screen tall on large screens, its heading at the top. */
-function Screen({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <section className={cn("bg-mist py-16 text-ink lg:min-h-svh lg:pt-30 lg:pb-16", className)}>
-      <Container className="flex flex-col gap-10">{children}</Container>
-    </section>
-  );
-}
+const eyebrowClass = "text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase";
 
-/** 1 · Hero. The image and video are chosen in the admin; the bundled image is the fallback. */
-export function HomeHero({ image, video }: { image?: JourneyImage; video?: HeroVideo }) {
+/** 1 · Hero. The photograph is the one chosen in the admin; the bundled one is the fallback. */
+export function HomeHero({ image }: { image?: JourneyImage }) {
   return (
-    <PageHero
-      title={hero.headline}
-      intro={hero.supporting}
-      image={image ?? hero.image}
-      video={video}
-      statement
-      actions={
+    <RoadHero
+      image={image ?? statementImage}
+      intro={
         <>
-          <PrimaryCta />
-          <HeroTextCta href="/journeys">Explore journeys</HeroTextCta>
+          <h1 className="text-display font-headline">{hero.headline}</h1>
+          <p className="text-[clamp(1.15rem,1.75vw,1.5rem)] leading-snug font-medium tracking-[-0.02em] text-dusk">
+            {hero.supporting}
+          </p>
+          <div className="mt-1.5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <PrimaryCta />
+            <HeroTextCta href="#journeys">Our signature journeys</HeroTextCta>
+          </div>
+        </>
+      }
+      end={
+        <>
+          <h2 className="max-w-[14ch] text-[clamp(2.5rem,6vw,5rem)] leading-none font-bold tracking-[-0.05em]">
+            {hero.endHeading}
+          </h2>
+          <p className="mt-4 max-w-[41ch] text-body-lg text-white">{hero.endText}</p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <PrimaryCta />
+            <HeroTextCta href="#journeys">Our signature journeys</HeroTextCta>
+          </div>
         </>
       }
     />
   );
 }
 
-/** 2 · Featured Journeys — reuses the canonical JourneyCard. */
-export function HomeFeaturedJourneys({ journeys }: { journeys: JourneyCardData[] }) {
-  if (journeys.length === 0) return null;
+/** 2 · Why fewer places? A statement that fills in as you read, beside a postcard. */
+export function HomePhilosophy() {
   return (
-    <Screen>
-      <SectionHeading
-        className="md:items-baseline!"
-        title="Recommended journeys"
-        intro={
-          <span className="text-ink">
-            The nights are already where we think they belong. From there, we shape the route around
-            you.
-          </span>
-        }
-      />
-      <JourneyGrid journeys={journeys} wideImages />
-    </Screen>
-  );
-}
-
-/** 3 · Destinations */
-export function HomeDestinations({ destinations }: { destinations: DestinationCardData[] }) {
-  if (destinations.length === 0) return null;
-  return (
-    <Screen>
-      <SectionHeading
-        className="md:items-baseline!"
-        title="Places worth staying longer"
-        action={
-          <Link href="/destinations" className={textLinkClasses("tap-target font-medium")}>
-            All destinations
-          </Link>
-        }
-      />
-      <DestinationGrid destinations={destinations} twoOnPhones />
-    </Screen>
-  );
-}
-
-/** 4 · Ways to Travel */
-export function HomeWaysToTravel({ waysToTravel }: { waysToTravel: WayToTravel[] }) {
-  return (
-    <Screen>
-      <SectionHeading title="Journeys for families and couples" />
-      <ul className="grid gap-7 md:grid-cols-2">
-        {waysToTravel.map((w) => (
-          <li
-            key={w.slug}
-            className="group relative flex flex-col overflow-hidden rounded-card border border-cloud bg-white transition-[translate,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-dusk motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+    <section aria-labelledby="philosophy-title" className="bg-white py-24 lg:py-36">
+      <Container className="grid items-center gap-14 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-24">
+        <div>
+          <p className={eyebrowClass}>Our philosophy</p>
+          <h2 id="philosophy-title" className="mt-3.5 text-feature font-headline">
+            Why fewer places?
+          </h2>
+          <FillStatement
+            text={philosophy.statement}
+            className="mt-8 max-w-[30em] text-[clamp(1.45rem,2.5vw,2.15rem)] leading-[1.3] font-semibold tracking-[-0.025em] text-pretty"
+          />
+          <Link
+            href="/about"
+            className="mt-6 inline-flex min-h-11 items-center gap-1.5 font-semibold transition-colors hover:text-mustard"
           >
-            <div className="relative aspect-[3/2] overflow-hidden bg-cloud">
-              <Image
-                src={w.image.src}
-                alt={w.image.alt}
-                fill
-                sizes="(min-width: 1312px) 36rem, (min-width: 768px) 50vw, 100vw"
-                unoptimized={w.image.src.endsWith(".svg")}
-                className="card-photo object-cover object-[50%_20%] transition-transform duration-700 ease-out group-focus-within:scale-[1.03] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-focus-within:scale-100 motion-reduce:group-hover:scale-100"
-              />
-              <CardPhotoShade edge={false} />
-            </div>
-            <div className="flex flex-1 flex-col gap-2.5 p-6 md:p-7">
-              <Heading size="h3" as="h3">
-                <Link
-                  href={`/ways-to-travel/${w.slug}`}
-                  className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-card focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-terracotta-deep"
-                >
-                  {w.title}
-                </Link>
-              </Heading>
-              <Text>{w.summary}</Text>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </Screen>
-  );
-}
-
-/** 5 · Editorial “another night” statement, set on a full-width photograph. */
-export function HomeEditorialStatement() {
-  return (
-    <section className="relative isolate flex min-h-[32rem] items-end overflow-hidden bg-ink text-white lg:min-h-[44rem]">
-      <Image
-        src={statementImage.src}
-        alt={statementImage.alt}
-        fill
-        // The photo fills the height on small screens, so it is drawn wider than the screen.
-        sizes="(min-width: 910px) 100vw, 910px"
-        className="-z-10 object-cover"
-      />
-      {/* Ink shade rising from the bottom keeps the words readable (WCAG 1.4.3); the trees stay clear. */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(29_36_48/0.74)_0%,rgb(29_36_48/0.56)_38%,rgb(29_36_48/0.12)_70%,transparent_100%)]"
-      />
-      <Container className="pt-40 pb-16 lg:pb-24">
-        <blockquote className="max-w-4xl">
-          <p className="text-h1 font-light">
-            Sometimes, the best thing we can add to your itinerary is another night.
-          </p>
-        </blockquote>
+            How NoRush trips are different
+            <svg viewBox="0 0 8 13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-3 w-2">
+              <path d="M1.5 1.5l5 5-5 5" />
+            </svg>
+          </Link>
+        </div>
+        <figure className="relative mx-auto w-full max-w-[26rem] rotate-2 bg-white p-3.5 pb-16 shadow-[0_14px_36px_rgb(14_30_30/0.16)]">
+          <span aria-hidden="true" className="absolute -top-4 left-1/2 z-10 h-[2.125rem] w-[7.5rem] -translate-x-1/2 -rotate-4 bg-[rgb(232_224_204/0.85)]" />
+          <div className="relative aspect-[4/5] overflow-hidden">
+            <Image src={statementImage.src} alt={statementImage.alt} fill sizes="(min-width: 768px) 26rem, 100vw" className="object-cover" />
+          </div>
+          <figcaption className="absolute bottom-4 left-5 font-hand text-[1.875rem] leading-none text-pine">
+            {philosophy.caption}
+          </figcaption>
+        </figure>
       </Container>
     </section>
   );
 }
 
-/** 6 · Final CTA */
+/** 3 · Our signature journeys: postcard cards in a sideways row. */
+export function HomeJourneys({ journeys }: { journeys: JourneyCardData[] }) {
+  if (journeys.length === 0) return null;
+  return (
+    <section id="journeys" aria-labelledby="journeys-title" className="scroll-mt-16 overflow-hidden bg-yellow-tint py-24 lg:py-32">
+      <Container className="flex flex-col gap-3.5 pb-8">
+        <h2 id="journeys-title" className="text-feature font-headline">
+          Our signature journeys.
+        </h2>
+        <p className="max-w-[44ch] text-body-lg text-ink">
+          The nights are already where we think they belong. From there, we shape the route around
+          you.
+        </p>
+      </Container>
+      <JourneyRail label="Signature journeys">
+        {journeys.map((j) => (
+          <li key={j.slug} className="flex shrink-0 snap-start">
+            <Link
+              href={j.hasPage ? `/journeys/${j.slug}` : { pathname: PLAN_YOUR_TRIP_HREF, query: { journey: j.slug } }}
+              className="group relative block aspect-[3/4.3] w-[clamp(16.875rem,29vw,24rem)] rounded-[3px] bg-white text-ink shadow-[0_10px_28px_rgb(14_30_30/0.12)] transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-14px_rgb(255_197_51/0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            >
+              <span className="absolute inset-x-3 top-3 bottom-[5.5rem] overflow-hidden bg-mist">
+                <Image
+                  src={j.heroImage.src}
+                  alt={j.heroImage.alt}
+                  fill
+                  sizes="(min-width: 768px) 29vw, 80vw"
+                  unoptimized={j.heroImage.src.endsWith(".svg")}
+                  className="object-cover"
+                />
+              </span>
+              <span className="absolute right-[4.25rem] bottom-3.5 left-[1.125rem] grid gap-0.5">
+                <span className="font-hand text-[2rem] leading-none">{j.geography.destination}</span>
+                <span className="truncate text-[0.84375rem] text-dusk">
+                  {j.title} · {j.duration} days
+                </span>
+              </span>
+              <span
+                aria-hidden="true"
+                className="absolute right-4 bottom-[1.125rem] flex size-10 items-center justify-center rounded-full bg-yellow text-pine transition-[rotate,background-color,color] duration-300 group-hover:rotate-90 group-hover:bg-pine group-hover:text-white motion-reduce:transition-none"
+              >
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" className="size-[1.125rem]">
+                  <path d="M9 2v14M2 9h14" />
+                </svg>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </JourneyRail>
+    </section>
+  );
+}
+
+/** 4 · Closing section */
 export function HomeFinalCta() {
   return (
     <ClosingCta
-      title="Take your time."
-      text="Start with our recommended journey, then shape it around how you like to travel."
+      eyebrow="Ready when you are"
+      title="Take the slow road."
+      text="Choose where, when and who’s coming. We’ll plan the stays around your pace."
       action={<PrimaryCta />}
     />
   );
