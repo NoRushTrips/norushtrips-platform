@@ -49,9 +49,11 @@ export function PhilosophySection({
           </div>
         </div>
         {/* Under a section menu the bottom space is the postcard's margin, inside the grid, so the
-            pinned words stay until the next section starts. */}
+            pinned words stay until the next section starts. On phones the postcard is smaller and
+            sized to the screen's height, so by the time the eyebrow scrolls away under the
+            navigation bar the statement below is already coming into view. */}
         <figure
-          className={`relative mx-auto w-full max-w-[26rem] rotate-2 bg-white p-3.5 pb-16 shadow-[0_14px_36px_rgb(14_30_30/0.16)] max-md:order-1 max-md:mt-10 max-md:mb-2 ${under === "menu" ? "md:mb-16 lg:mb-24" : ""}`}
+          className={`relative mx-auto w-full max-w-[26rem] rotate-2 bg-white p-3.5 pb-16 shadow-[0_14px_36px_rgb(14_30_30/0.16)] max-md:order-1 max-md:mt-8 max-md:mb-1 max-md:max-w-[min(18.5rem,calc(80svh-15.5rem))] ${under === "menu" ? "md:mb-16 lg:mb-24" : ""}`}
         >
           <span aria-hidden="true" className="absolute -top-4 left-1/2 z-10 h-[2.125rem] w-[7.5rem] -translate-x-1/2 -rotate-4 bg-[rgb(232_224_204/0.85)]" />
           <div className="relative aspect-[4/5] overflow-hidden">
