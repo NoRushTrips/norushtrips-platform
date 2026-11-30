@@ -15,7 +15,7 @@ export type PageIntroProps = {
   actions?: ReactNode;
   /** Content shown below the intro in the same section, e.g. a card grid. */
   children?: ReactNode;
-  /** Less space below, when a section menu follows straight after (About). */
+  /** Less space below, when a section menu or a card grid follows straight after. */
   tight?: boolean;
 };
 
@@ -34,7 +34,8 @@ export function PageIntro({ crumbs, title, intro, image, actions, children, tigh
           <h1 id="page-title" className="mt-3 max-w-[18ch] text-h1 font-headline text-balance">
             {title}
           </h1>
-          <p className="mt-5 max-w-[34em] text-body-lg text-ink">{intro}</p>
+          {/* Wide enough that a two-sentence lead runs to two lines on a large screen. */}
+          <p className="mt-5 max-w-[48em] text-body-lg text-ink">{intro}</p>
           {actions && <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">{actions}</div>}
           {image && (
             <figure className="relative mt-10 aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-mist md:aspect-auto md:h-[clamp(320px,calc(100svh-420px),540px)]">

@@ -20,6 +20,7 @@ export default async function DestinationsPage() {
         crumbs={[{ label: "Destinations" }]}
         title="Places worth staying longer."
         intro="Not a directory of everywhere — a small number of places we know well, and how we think each one is worth experiencing."
+        tight
       />
       <PageSection tone="tint">
         {destinations.length > 0 ? (

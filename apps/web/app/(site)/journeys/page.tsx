@@ -21,6 +21,7 @@ export default async function JourneysPage() {
         crumbs={[{ label: "Journeys" }]}
         title="Fewer stops. More of each place."
         intro="Each journey is our recommendation for how a destination is best experienced — a starting point you can shape around how you like to travel."
+        tight
       />
       <PageSection tone="tint">
         {journeys.length > 0 ? (
