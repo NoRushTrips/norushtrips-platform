@@ -33,9 +33,13 @@ export const noRushQuestions: QuestionItem[] = [
 export function NoRushWaySection({
   title = "Four questions every journey has to pass.",
   aside,
+  id,
+  belowSectionMenu,
 }: {
   title?: string;
   aside?: ReactNode;
+  id?: string;
+  belowSectionMenu?: boolean;
 }) {
   return (
     <QuestionSection
@@ -44,6 +48,8 @@ export function NoRushWaySection({
       aside={aside}
       items={noRushQuestions}
       name="norush-way"
+      id={id}
+      belowSectionMenu={belowSectionMenu}
     />
   );
 }

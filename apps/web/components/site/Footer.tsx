@@ -13,7 +13,7 @@ const explore: NavLink[] = mainNav
 
 const company: NavLink[] = [
   { label: "About", href: "/about" },
-  { label: "How we’re different", href: "/how-norush-is-different" },
+  { label: "How we’re different", href: "/about#different" },
   { label: "Plan your trip", href: PLAN_YOUR_TRIP_HREF },
   { label: "Privacy", href: "/privacy" },
 ];

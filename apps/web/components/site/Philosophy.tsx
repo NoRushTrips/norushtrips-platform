@@ -7,11 +7,11 @@ import { philosophy, statementImage } from "../home/home-content";
 /**
  * Our philosophy, "Why fewer places?" (docs/05 §7): a statement that fills in as you read, beside
  * a taped postcard. On the home page under the hero, and on About as #philosophy (the blueprint's
- * Philosophy link; owner decision, 30 November 2026).
+ * Philosophy link; owner decision, 30 November 2026). The link leads to About #different.
  */
 export function PhilosophySection({ id, className }: { id?: string; className?: string }) {
   return (
-    <section id={id} aria-labelledby="philosophy-title" className={cn("bg-white py-24 lg:py-36", className)}>
+    <section id={id} aria-labelledby="philosophy-title" className={cn("scroll-mt-[calc(var(--nav-bottom)+var(--subnav-h))] bg-white py-24 lg:py-36", className)}>
       <Container className="grid items-center gap-14 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-24">
         <div>
           <p className="text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase">Our philosophy</p>
@@ -23,7 +23,7 @@ export function PhilosophySection({ id, className }: { id?: string; className?: 
             className="mt-8 max-w-[30em] text-[clamp(1.45rem,2.5vw,2.15rem)] leading-[1.3] font-semibold tracking-[-0.025em] text-pretty"
           />
           <Link
-            href="/how-norush-is-different"
+            href="/about#different"
             className="mt-6 inline-flex min-h-11 items-center gap-1.5 font-semibold transition-colors hover:text-mustard"
           >
             How NoRush trips are different

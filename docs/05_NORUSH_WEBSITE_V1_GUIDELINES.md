@@ -10,7 +10,7 @@ This document defines the look, voice and page structure of the redesigned publi
 | --- | --- |
 | `index.html` | Home page |
 | `tour.html` | Journey page (Harbour and Hills, Italy) |
-| `how-norush-is-different.html` | How NoRush trips are different |
+| `how-norush-is-different.html` | How NoRush trips are different (on the website, a section of About: `/about#different`) |
 
 The prototypes use sample content. In the build, all content (journeys, days, prices, stays, FAQs, stories) comes from the database and the admin. These guidelines govern presentation only.
 
@@ -253,7 +253,7 @@ No icons in the facts.
 
 **Home** (`/`)
 1. Hero: "Unrushed trips.", subline, Plan your trip and Our signature journeys, then the road-N photo window that opens as you scroll.
-2. "Why fewer places?": a statement whose words fill in as you read, a postcard photo, and a link to "How NoRush trips are different".
+2. "Why fewer places?": a statement whose words fill in as you read, a postcard photo, and a link to "How NoRush trips are different" (`/about#different`).
 3. Where would you like to go?: destination postcards in a scroll row, each opening its destination page, with a link to all destinations (owner decision, 30 November 2026). The arrows hide when every card fits.
 4. Our signature journeys: journey cards in a scroll row, each leading to its journey page.
 5. From people who stayed: shown only when real stories exist. Stories are added in the admin (Stories) and published by an ADMIN; up to three, as taped notes in Caveat (decision log, 30 November 2026).
@@ -294,21 +294,16 @@ No icons in the facts.
 3. Every section at full width, with **no sidebar** (owner decision, 30 November 2026): Overview (summary, the NoRush view, what makes it special), When to go, Journeys (journey cards), Places worth time, Visa, Good to know, FAQ.
 4. Closing section and footer.
 
-**About** (`/about`)
+**About** (`/about`): one page with a section menu, holding what the blueprint splits over About and How NoRush trips are different. There is no separate How-different page (owner decision, 30 November 2026).
 1. Breadcrumb, page title, lead.
-2. "Our philosophy · Why fewer places?" at `#philosophy`: the same section as on the home page, the statement filling in as you read, beside the taped postcard, with the link to How NoRush trips are different. It takes the place of the blueprint's Philosophy menu link (owner decision, 30 November 2026).
-3. "That is what NoRush is about.": the approved About text.
-4. The line band: "NoRush. Time well travelled."
-5. The NoRush way: four questions every journey has to pass.
-6. Closing section and footer.
-
-**How NoRush trips are different** (`/how-norush-is-different`; final URL to be confirmed)
-- Breadcrumb, page title, lead.
-- "Fewer stops. Longer stays.":
-  - the street photo tile
-  - the "A typical tour vs a NoRush trip" comparison
-- Closing section and footer.
-- Linked from the "Why fewer places?" section (home and About) and the footer.
+2. Section menu, pinned under the navigation bar as on journey and destination pages: Our philosophy, Our story, How we’re different, The NoRush Way.
+3. Our philosophy (`#philosophy`): "Why fewer places?", the same section as on the home page (the statement filling in as you read, beside the taped postcard). It takes the place of the blueprint's Philosophy menu link.
+4. Our story (`#story`): "That is what NoRush is about.", the approved About text.
+5. The line band: "NoRush. Time well travelled."
+6. How we’re different (`#different`): "Fewer stops. Longer stays." The words pinned on the left; on the right, a typical tour against a NoRush trip, drawn from a real journey's route. No photo here, because the philosophy postcard already uses the river.
+7. The NoRush Way (`#norush-way`): four questions every journey has to pass.
+8. Closing section and footer.
+- The home "Why fewer places?" link and the footer's "How we’re different" lead to `/about#different`.
 
 ---
 
@@ -373,4 +368,3 @@ All of this content comes from the backend.
 - **Tagline.** "Unrushed trips." replacing "Time well travelled.", or both, in different places?
 - **Currency** for indicative prices on the website.
 - **Launch order.** The whole site at once (recommended), or the journey page first?
-- **The URL** for "How NoRush trips are different", and whether it absorbs or replaces `/about`.

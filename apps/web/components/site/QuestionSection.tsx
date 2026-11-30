@@ -14,6 +14,8 @@ export function QuestionSection({
   aside,
   items,
   name,
+  id,
+  belowSectionMenu = false,
 }: {
   eyebrow?: string;
   title: string;
@@ -23,11 +25,21 @@ export function QuestionSection({
   items: QuestionItem[];
   /** Unique per page; ties the answers together so only one is open. */
   name: string;
+  /** Anchor for a section menu. */
+  id?: string;
+  /** On a page with a pinned section menu: the heading pins below it. */
+  belowSectionMenu?: boolean;
 }) {
   return (
-    <section aria-labelledby={`${name}-title`} className="border-t border-cloud bg-white py-14 lg:py-20">
+    <section
+      id={id}
+      aria-labelledby={`${name}-title`}
+      className="scroll-mt-[calc(var(--nav-bottom)+var(--subnav-h))] border-t border-cloud bg-white py-14 lg:py-20"
+    >
       <Container className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <div className="flex flex-col gap-3.5 lg:sticky lg:top-28 lg:self-start">
+        <div
+          className={`flex flex-col gap-3.5 lg:sticky lg:self-start ${belowSectionMenu ? "lg:top-[calc(var(--nav-bottom)+var(--subnav-h)+2rem)]" : "lg:top-28"}`}
+        >
           {eyebrow && (
             <p className="text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase">{eyebrow}</p>
           )}
