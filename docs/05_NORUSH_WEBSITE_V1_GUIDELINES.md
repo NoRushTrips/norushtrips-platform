@@ -260,12 +260,13 @@ No icons in the facts.
 
 **Home** (`/`)
 1. Hero: "Unrushed trips.", subline, Plan your trip and Our signature journeys, then the road-N photo window that opens as you scroll. On phones the journeys link sits above the button. The closing statement over the photo: on phones the headline is 48px and the text one short line ("Several nights in each place. No group, no packed schedule.") over a deeper shade; from 640px, the full paragraph.
-2. "Why fewer places?": a statement whose words fill in as you read, a postcard photo, and a link to "How NoRush trips are different" (`/about#different`).
-3. Where would you like to go?: destination postcards in a scroll row, each opening its destination page, with a link to all destinations (owner decision, 30 November 2026). The arrows hide when every card fits.
-4. Our signature journeys: journey cards in a scroll row, each leading to its journey page.
-5. From people who stayed: shown only when real stories exist. Stories are added in the admin (Stories) and published by an ADMIN; up to three, as taped notes in Caveat (decision log, 30 November 2026).
-6. Closing section.
+2. Our philosophy · "Why fewer places?": a statement whose words fill in as you read, a postcard photo, and a link to "How NoRush trips are different" (`/about#different`).
+3. Destinations · "Where would you like to go?" and one line: destination cards in a scroll row, each opening its destination page, with a link to all destinations (owner decision, 30 November 2026). The arrows hide when every card fits.
+4. Signature journeys · "Start with a journey we’d take ourselves." and one line: journey cards in a scroll row, each leading to its journey page, with a link to all journeys.
+5. In their words · "From people who stayed." and "Short notes from travellers, shared with their permission.": shown only when real stories exist. Stories are added in the admin (Stories) and published by an ADMIN; up to three, as taped notes in Caveat (decision log, 30 November 2026).
+6. Closing section (Ready when you are · "Take the slow road.").
 7. Footer.
+- Every section opens the same way (owner decision, 30 November 2026): an eyebrow in small pine capitals, the headline, then one line, with the same spacing (14px between each).
 
 **Explanations do not live on the home page.** They belong on dedicated pages.
 

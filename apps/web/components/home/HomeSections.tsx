@@ -73,16 +73,24 @@ function HeroActions({ align }: { align: "center" | "start" }) {
 }
 
 /**
+ * The small label over every home section's headline (owner decision, 30 November 2026: every
+ * section has an eyebrow, a headline and one line), as on "Why fewer places?".
+ */
+const homeEyebrowClass = "text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase";
+
+/**
  * The heading of a home row of cards: title and lead on the left, the link to the full list on the
  * right (under them on small screens). Shared by destinations and journeys so both read the same.
  */
 function RailHead({
   id,
+  eyebrow,
   title,
   lead,
   link,
 }: {
   id: string;
+  eyebrow: string;
   title: string;
   lead: string;
   link: { href: string; label: string };
@@ -90,6 +98,7 @@ function RailHead({
   return (
     <Container className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pb-8">
       <div className="flex flex-col gap-3.5">
+        <p className={homeEyebrowClass}>{eyebrow}</p>
         <h2 id={id} className="text-feature font-headline">
           {title}
         </h2>
@@ -118,6 +127,7 @@ export function HomeDestinations({ destinations }: { destinations: DestinationCa
     <section aria-labelledby="destinations-title" className="overflow-hidden border-t border-cloud bg-white py-16 md:py-24 lg:py-32">
       <RailHead
         id="destinations-title"
+        eyebrow="Destinations"
         title="Where would you like to go?"
         lead="A small number of places we know well. Pick one to see how we would plan it."
         link={{ href: "/destinations", label: "All destinations" }}
@@ -144,7 +154,8 @@ export function HomeJourneys({ journeys }: { journeys: JourneyCardData[] }) {
     <section id="journeys" aria-labelledby="journeys-title" className="scroll-mt-16 overflow-hidden bg-yellow-tint py-16 md:py-24 lg:py-32">
       <RailHead
         id="journeys-title"
-        title="Our signature journeys."
+        eyebrow="Signature journeys"
+        title="Start with a journey we’d take ourselves."
         lead="The nights are already where we think they belong. From there, we shape the route around you."
         link={{ href: "/journeys", label: "All journeys" }}
       />

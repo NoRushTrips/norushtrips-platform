@@ -12,16 +12,21 @@ const TAPE = ["", "rotate-3", "-rotate-2"];
 
 /**
  * From people who stayed (docs/05 §7): travellers' own words on taped notes. Shown only when
- * published stories exist in the admin; up to three.
+ * published stories exist in the admin; up to three. Eyebrow, headline and one line, like every
+ * home section.
  */
 export function HomeStories({ stories }: { stories: StoryRecord[] }) {
   if (stories.length === 0) return null;
   return (
     <section aria-labelledby="stories-title" className="bg-white py-16 md:py-24 lg:py-32">
       <Container className="flex flex-col gap-12 lg:gap-16">
-        <h2 id="stories-title" className="text-feature font-headline">
-          From people who stayed.
-        </h2>
+        <div className="flex flex-col gap-3.5">
+          <p className="text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase">In their words</p>
+          <h2 id="stories-title" className="text-feature font-headline">
+            From people who stayed.
+          </h2>
+          <p className="max-w-[44ch] text-body-lg text-ink">Short notes from travellers, shared with their permission.</p>
+        </div>
         <ul className="grid gap-12 md:grid-cols-3 md:gap-[clamp(1.75rem,3.4vw,3.25rem)]">
           {stories.map((s, i) => (
             <li key={`${s.place}-${i}`}>
