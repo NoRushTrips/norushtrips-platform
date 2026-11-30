@@ -46,10 +46,13 @@ export function HowDifferentSection({ id, journey }: { id: string; journey?: Jou
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-[calc(var(--nav-bottom)+var(--subnav-h))] border-t border-cloud bg-white py-14 lg:py-20"
+      className="scroll-mt-[calc(var(--nav-bottom)+var(--subnav-h))] border-t border-cloud bg-white pt-14 lg:pt-20"
     >
+      {/* The bottom space is a margin on the right column, inside the grid, so the pinned left side stays until the next section starts (padding would not count). */}
       <Container className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <div className="flex flex-col gap-3.5 lg:sticky lg:top-[calc(var(--nav-bottom)+var(--subnav-h)+2rem)] lg:self-start">
+        <div
+          className={`flex flex-col gap-3.5 lg:sticky lg:top-[calc(var(--nav-bottom)+var(--subnav-h)+2rem)] lg:self-start ${compare ? "" : "mb-14 lg:mb-20"}`}
+        >
           <p className="text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase">How we’re different</p>
           <h2 id={`${id}-title`} className="text-h2 font-title text-balance">
             <span className="whitespace-nowrap">Fewer stops.</span>{" "}
@@ -65,7 +68,7 @@ export function HowDifferentSection({ id, journey }: { id: string; journey?: Jou
         </div>
 
         {compare && (
-          <div className="flex min-w-0 flex-col gap-8">
+          <div className="mb-14 flex min-w-0 flex-col gap-8 lg:mb-20">
             <div>
               <h3 className="text-h3 font-title">A typical tour vs a NoRush trip</h3>
               <p className="mt-2 max-w-[44ch] text-body text-ink">

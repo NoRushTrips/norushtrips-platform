@@ -34,8 +34,9 @@ export function QuestionSection({
     <section
       id={id}
       aria-labelledby={`${name}-title`}
-      className="scroll-mt-[calc(var(--nav-bottom)+var(--subnav-h))] border-t border-cloud bg-white py-14 lg:py-20"
+      className="scroll-mt-[calc(var(--nav-bottom)+var(--subnav-h))] border-t border-cloud bg-white pt-14 lg:pt-20"
     >
+      {/* The bottom space is a margin on the right column, inside the grid, so the pinned left side stays until the next section starts (padding would not count). */}
       <Container className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div
           className={`flex flex-col gap-3.5 lg:sticky lg:self-start ${belowSectionMenu ? "lg:top-[calc(var(--nav-bottom)+var(--subnav-h)+2rem)]" : "lg:top-28"}`}
@@ -49,7 +50,9 @@ export function QuestionSection({
           {intro && <p className="max-w-[30em] text-body-lg text-ink">{intro}</p>}
           {aside}
         </div>
-        <QuestionList items={items} name={name} openFirst size="large" />
+        <div className="mb-14 lg:mb-20">
+          <QuestionList items={items} name={name} openFirst size="large" />
+        </div>
       </Container>
     </section>
   );

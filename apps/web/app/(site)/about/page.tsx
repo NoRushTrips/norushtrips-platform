@@ -49,8 +49,9 @@ export default async function AboutPage() {
         <section
           id="story"
           aria-labelledby="story-title"
-          className="scroll-mt-[calc(var(--nav-bottom)+var(--subnav-h))] border-t border-cloud bg-white py-14 lg:py-20"
+          className="scroll-mt-[calc(var(--nav-bottom)+var(--subnav-h))] border-t border-cloud bg-white pt-14 lg:pt-20"
         >
+          {/* The bottom space is a margin on the right column, inside the grid, so the pinned left side stays until the next section starts (padding would not count). */}
           <Container className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
             <div className="flex flex-col gap-3.5 lg:sticky lg:top-[calc(var(--nav-bottom)+var(--subnav-h)+2rem)] lg:self-start">
               <p className="text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase">Our story</p>
@@ -58,7 +59,7 @@ export default async function AboutPage() {
                 That is what NoRush is about.
               </h2>
             </div>
-            <div className="flex max-w-[40em] flex-col gap-5 text-body leading-[1.65] text-ink md:text-[1.0625rem]">
+            <div className="mb-14 flex max-w-[40em] flex-col gap-5 text-body leading-[1.65] text-ink md:text-[1.0625rem] lg:mb-20">
               <p>
                 Too often, itineraries are built around how much can be covered — another city,
                 another hotel, another transfer, another box ticked. But some of the best parts of

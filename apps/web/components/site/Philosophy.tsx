@@ -23,13 +23,14 @@ export function PhilosophySection({
   return (
     <section id={id} aria-labelledby="philosophy-title" className={cn(
         "scroll-mt-[calc(var(--nav-bottom)+var(--subnav-h))] bg-white",
-        under === "menu" ? "pt-12 pb-16 lg:pt-16 lg:pb-24" : "py-24 lg:py-36",
+        under === "menu" ? "pt-12 lg:pt-16" : "py-24 lg:py-36",
         className,
       )}>
       <Container
         className={`grid gap-14 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-24 ${under === "menu" ? "items-start md:pt-4" : "items-center"}`}
       >
-        <div>
+        {/* Under a section menu the words stay pinned beside the postcard until the next section. */}
+        <div className={under === "menu" ? "md:sticky md:top-[calc(var(--nav-bottom)+var(--subnav-h)+2rem)]" : undefined}>
           <p className="text-eyebrow font-semibold tracking-[0.1em] text-pine uppercase">Our philosophy</p>
           <h2 id="philosophy-title" className="mt-3.5 text-feature font-headline">
             Why fewer places?
@@ -48,7 +49,11 @@ export function PhilosophySection({
             </svg>
           </Link>
         </div>
-        <figure className="relative mx-auto w-full max-w-[26rem] rotate-2 bg-white p-3.5 pb-16 shadow-[0_14px_36px_rgb(14_30_30/0.16)]">
+        {/* Under a section menu the bottom space is the postcard's margin, inside the grid, so the
+            pinned words stay until the next section starts. */}
+        <figure
+          className={`relative mx-auto w-full max-w-[26rem] rotate-2 bg-white p-3.5 pb-16 shadow-[0_14px_36px_rgb(14_30_30/0.16)] ${under === "menu" ? "mb-16 lg:mb-24" : ""}`}
+        >
           <span aria-hidden="true" className="absolute -top-4 left-1/2 z-10 h-[2.125rem] w-[7.5rem] -translate-x-1/2 -rotate-4 bg-[rgb(232_224_204/0.85)]" />
           <div className="relative aspect-[4/5] overflow-hidden">
             <Image src={statementImage.src} alt={statementImage.alt} fill sizes="(min-width: 768px) 26rem, 100vw" className="object-cover" />
