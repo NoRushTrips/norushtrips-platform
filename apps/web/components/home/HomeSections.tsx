@@ -29,10 +29,7 @@ export function HomeHero({ image, video }: { image?: JourneyImage; video?: HeroV
           <p className="text-[clamp(1.15rem,1.75vw,1.5rem)] leading-snug font-medium tracking-[-0.02em] text-dusk">
             {hero.supporting}
           </p>
-          <div className="mt-1.5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            <PrimaryCta />
-            <HeroTextCta href="#journeys">Our signature journeys</HeroTextCta>
-          </div>
+          <HeroActions align="center" />
         </>
       }
       end={
@@ -41,10 +38,7 @@ export function HomeHero({ image, video }: { image?: JourneyImage; video?: HeroV
             {hero.endHeading}
           </h2>
           <p className="mt-4 max-w-[41ch] text-body-lg text-white">{hero.endText}</p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <PrimaryCta />
-            <HeroTextCta href="#journeys">Our signature journeys</HeroTextCta>
-          </div>
+          <HeroActions align="start" />
         </>
       }
     />
@@ -54,6 +48,25 @@ export function HomeHero({ image, video }: { image?: JourneyImage; video?: HeroV
 /** 2 · Why fewer places? Shared with About (#philosophy). */
 export function HomePhilosophy() {
   return <PhilosophySection />;
+}
+
+/**
+ * The hero's two actions, at their usual sizes. Side by side from 640px, the button first; on
+ * phones they stack with the journeys link above the button (owner decision, 30 November 2026).
+ */
+function HeroActions({ align }: { align: "center" | "start" }) {
+  return (
+    <div
+      className={`flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2 ${
+        align === "center" ? "mt-1.5 items-center sm:justify-center" : "mt-7 items-start sm:items-center"
+      }`}
+    >
+      <PrimaryCta />
+      <HeroTextCta href="#journeys" className="max-sm:order-first">
+        Our signature journeys
+      </HeroTextCta>
+    </div>
+  );
 }
 
 /**
