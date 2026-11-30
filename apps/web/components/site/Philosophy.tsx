@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Container, cn } from "@norush/ui";
 import { FillStatement } from "../home/FillStatement";
+import { HeroTextCta } from "./Cta";
 import { philosophy, statementImage } from "../home/home-content";
 import { SectionEyebrow } from "./SectionEyebrow";
 
@@ -40,15 +40,10 @@ export function PhilosophySection({
             text={philosophy.statement}
             className="mt-8 max-w-[30em] text-[clamp(1.45rem,2.5vw,2.15rem)] leading-[1.3] font-semibold tracking-[-0.025em] text-pretty"
           />
-          <Link
-            href="/about#different"
-            className="mt-6 inline-flex min-h-11 items-center gap-1.5 font-semibold transition-colors hover:text-mustard"
-          >
-            How NoRush trips are different
-            <svg viewBox="0 0 8 13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-3 w-2">
-              <path d="M1.5 1.5l5 5-5 5" />
-            </svg>
-          </Link>
+          {/* The same style as the hero's "Our signature journeys" (owner decision, 30 November 2026). */}
+          <div className="mt-6">
+            <HeroTextCta href="/about#different">How NoRush trips are different</HeroTextCta>
+          </div>
         </div>
         {/* Under a section menu the bottom space is the postcard's margin, inside the grid, so the
             pinned words stay until the next section starts. */}
