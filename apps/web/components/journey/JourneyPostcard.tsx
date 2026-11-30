@@ -5,11 +5,11 @@ import { PLAN_YOUR_TRIP_HREF } from "../site/navigation";
 import type { JourneyCardData } from "./types";
 
 /**
- * A journey card (owner decision, 30 November 2026): the trip leads, not the country. The photo
- * inset in a white postcard frame, the journey's name as the heading, three facts (length, country,
- * best time) and "Explore this trip". The whole card is one link (the heading's link stretches over
- * it); it lifts on hover and the button fills. A journey without its own page leads to Plan your
- * trip with the journey preselected.
+ * A journey card (owner decisions, 30 November 2026): the trip leads, not the country. The photo
+ * is the focus, tall in a white postcard frame; under it the journey's name in handwriting, one
+ * line of facts (length, country, best time) and "Explore this trip". The whole card is one link
+ * (the heading's link stretches over it); it lifts on hover and the button fills. A journey
+ * without its own page leads to Plan your trip with the journey preselected.
  */
 export function JourneyPostcard({
   journey: j,
@@ -25,11 +25,10 @@ export function JourneyPostcard({
   const href = j.hasPage
     ? `/journeys/${j.slug}`
     : { pathname: PLAN_YOUR_TRIP_HREF, query: { journey: j.slug } };
-  const facts = [
-    { label: "Length", value: `${j.duration} days` },
-    { label: "Country", value: j.geography.destination },
-    { label: "Best time", value: j.bestSeason },
-  ].filter((f) => f.value);
+  // One quiet line under the name: length, country, best time.
+  const meta = [`${j.duration} days`, j.geography.destination, j.bestSeason && `Best in ${j.bestSeason}`]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <article
@@ -38,7 +37,8 @@ export function JourneyPostcard({
         className,
       )}
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-mist">
+      {/* The photo leads: a tall frame, most of the card. */}
+      <div className="relative aspect-[4/4.4] overflow-hidden bg-mist">
         <Image
           src={j.heroImage.src}
           alt={j.heroImage.alt}
@@ -48,8 +48,8 @@ export function JourneyPostcard({
           className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       </div>
-      <div className="flex flex-1 flex-col px-2 pt-4 pb-2">
-        <Heading className="text-[1.25rem] leading-tight font-bold tracking-[-0.025em] text-balance">
+      <div className="flex flex-1 flex-col px-1.5 pt-3 pb-0.5">
+        <Heading className="font-hand text-[2rem] leading-[1.02] font-normal text-balance">
           <Link
             href={href}
             className="after:absolute after:inset-0 after:rounded-[3px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-pine"
@@ -57,25 +57,19 @@ export function JourneyPostcard({
             {j.title}
           </Link>
         </Heading>
-        {facts.length > 0 && (
-          <dl className="mt-3.5 grid grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1.25fr)] border-y border-cloud py-3">
-            {facts.map((f, i) => (
-              <div key={f.label} className={cn("min-w-0 px-3 first:pl-0 last:pr-0", i > 0 && "border-l border-cloud")}>
-                <dt className="text-[0.75rem] text-dusk">{f.label}</dt>
-                <dd className="text-[0.875rem] leading-snug font-semibold tracking-[-0.01em]">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        {/* Part of the card's link (above), so not a second control. */}
-        <span aria-hidden="true" className="mt-auto self-start pt-4">
-          <span className="inline-flex min-h-11 items-center gap-2 rounded-full px-5 font-semibold text-pine shadow-[inset_0_0_0_1.5px_var(--color-pine)] transition-colors duration-300 group-hover:bg-pine group-hover:text-white">
+        <div className="mt-auto flex items-end justify-between gap-3 pt-2.5">
+          <p className="min-w-0 text-[0.8125rem] leading-snug text-dusk">{meta}</p>
+          {/* Part of the card's link (above), so not a second control. */}
+          <span
+            aria-hidden="true"
+            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-4 text-[0.875rem] font-semibold whitespace-nowrap text-pine shadow-[inset_0_0_0_1.5px_var(--color-pine)] transition-colors duration-300 group-hover:bg-pine group-hover:text-white"
+          >
             {j.hasPage ? "Explore this trip" : "Plan this trip"}
-            <svg viewBox="0 0 8 13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3 w-2 transition-transform duration-300 group-hover:translate-x-0.5">
+            <svg viewBox="0 0 8 13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-2.5 w-1.5 transition-transform duration-300 group-hover:translate-x-0.5">
               <path d="M1.5 1.5l5 5-5 5" />
             </svg>
           </span>
-        </span>
+        </div>
       </div>
     </article>
   );

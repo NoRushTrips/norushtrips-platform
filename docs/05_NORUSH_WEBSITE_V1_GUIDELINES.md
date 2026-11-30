@@ -227,9 +227,9 @@ No icons in the facts.
 - Use them sparingly: at most one per screen.
 
 **Journey cards** (owner decision, 30 November 2026)
-- The trip leads, not the country: photo inset in a white postcard frame, then the journey's name as the heading.
-- Three facts between hairlines: Length, Country, Best time.
-- An outlined "Explore this trip" pill ("Plan this trip" when the journey has no page yet). The whole card is one link.
+- The trip leads, not the country. The photo is the focus: a tall frame (4:4.4), about three quarters of the card, inset in a white postcard frame.
+- Under it the journey's name in Caveat (2rem), then one line of facts in 13px dusk: length · country · best time.
+- A small outlined "Explore this trip" pill beside the facts ("Plan this trip" when the journey has no page yet). The whole card is one link.
 - On hover the card lifts 4px, the photo zooms slightly and the pill fills pine.
 - Used everywhere a journey is listed: home "Our signature journeys", Journeys, destination pages, Ways to Travel, Plan your trip.
 
