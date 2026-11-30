@@ -20,7 +20,8 @@ const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
  * prefer reduced motion see the photograph and the statement, still.
  *
  * With a video chosen in the admin, it plays in the window over the photograph (which stays as the
- * poster and the fallback), with a pause control above the white screen (WCAG 2.2.2). It does not
+ * poster and the fallback), with a pause control (WCAG 2.2.2) that appears once the photograph fills the screen, so it does
+ * not sit over the white screen and the headline. It does not
  * load for visitors who prefer reduced motion or save data.
  */
 export function RoadHero({
@@ -47,6 +48,8 @@ export function RoadHero({
   const motion = useMotionAllowed();
   const [playing, setPlaying] = useState(false);
   const [paused, setPaused] = useState(false);
+  // The pause control shows only once the photograph fills the screen, not over the white one.
+  const [full, setFull] = useState(false);
   const toggle = () => {
     const el = film.current;
     if (!el) return;
@@ -82,6 +85,7 @@ export function RoadHero({
     let queued = false;
     let last = "";
     let frame = 0;
+    let wasFull = false;
 
     const paint = () => {
       queued = false;
@@ -90,6 +94,10 @@ export function RoadHero({
       if (key === last) return;
       last = key;
       const z = ease(span(p, 0.03, 0.68));
+      if ((z >= 1) !== wasFull) {
+        wasFull = z >= 1;
+        setFull(wasFull);
+      }
       const s0 = box.size / 208;
       const s1 = 1.14 * Math.max(W / 48, H / 78);
       const s = s0 * (s1 / s0) ** z;
@@ -218,7 +226,9 @@ export function RoadHero({
           <div className="mx-auto w-full max-w-page px-5 md:px-8 lg:px-16">{end}</div>
         </div>
         {playing && (
-          <div className="absolute top-[5rem] right-5 z-20 md:right-8 lg:top-[5.5rem] lg:right-16">
+          <div
+            className={`absolute top-[5rem] right-5 z-20 transition-opacity duration-500 md:right-8 lg:top-[5.5rem] lg:right-16 ${full ? "opacity-100" : "invisible opacity-0"}`}
+          >
             <PlaybackButton paused={paused} onClick={toggle} />
           </div>
         )}
