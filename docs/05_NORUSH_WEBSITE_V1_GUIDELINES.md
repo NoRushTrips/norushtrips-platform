@@ -234,9 +234,11 @@ No icons in the facts.
 - On hover the card lifts 4px, the photo zooms slightly, the underline turns pine and the arrow steps forward.
 - Used everywhere a journey is listed: home "Our signature journeys", Journeys, destination pages, Ways to Travel, Plan your trip.
 
-**Destination cards**
-- Postcard cards: photo, Caveat country name, a small line and a yellow "+".
-- On hover the card lifts 4px and the "+" rotates.
+**Destination cards** (owner decision, 30 November 2026: option B, a sibling of the journey card)
+- The journey card's white postcard frame: the photo (4:4.4) with the journey count in a small white pill ("2 journeys"; none when there are none yet).
+- Under it the name in Caveat (2.125rem), then our one line on the place in 14px dusk, two lines at most. Keep summaries short (about 80 characters) so they read in full.
+- "Explore Japan" in pine with an arrow and a full yellow underline ("Plan a trip here" when the destination has no page yet). The whole card is one link.
+- On hover the card lifts 4px, the photo zooms slightly, the underline turns pine and the arrow steps forward.
 
 **Closing section**
 - Pine and dark-pine split, side by side on desktop and stacked on smaller screens, with the yellow road N between them. The road draws itself once (2.8s) when the section comes into view; under reduced motion it is shown drawn.
