@@ -226,8 +226,15 @@ No icons in the facts.
 - Notes in Caveat.
 - Use them sparingly: at most one per screen.
 
-**Similar journeys and destination cards**
-- Postcard cards: photo, Caveat country name, places line and a yellow "+".
+**Journey cards** (owner decision, 30 November 2026)
+- The trip leads, not the country: photo inset in a white postcard frame, then the journey's name as the heading.
+- Three facts between hairlines: Length, Country, Best time.
+- An outlined "Explore this trip" pill ("Plan this trip" when the journey has no page yet). The whole card is one link.
+- On hover the card lifts 4px, the photo zooms slightly and the pill fills pine.
+- Used everywhere a journey is listed: home "Our signature journeys", Journeys, destination pages, Ways to Travel, Plan your trip.
+
+**Destination cards**
+- Postcard cards: photo, Caveat country name, a small line and a yellow "+".
 - On hover the card lifts 4px and the "+" rotates.
 
 **Closing section**
@@ -247,7 +254,7 @@ No icons in the facts.
 **Home** (`/`)
 1. Hero: "Unrushed trips.", subline, Plan your trip and Our signature journeys, then the road-N photo window that opens as you scroll.
 2. "Why fewer places?": a statement whose words fill in as you read, a postcard photo, and a link to "How NoRush trips are different".
-3. Our signature journeys: destination postcard cards in a scroll row; each opens a sheet with its stays.
+3. Our signature journeys: journey cards in a scroll row, each leading to its journey page.
 4. From people who stayed: shown only when real stories exist. Stories are added in the admin (Stories) and published by an ADMIN; up to three, as taped notes in Caveat (decision log, 30 November 2026).
 5. Closing section.
 6. Footer.
