@@ -132,7 +132,7 @@ Mark + wordmark “NoRush Trips”, horizontal: “NoRush” in Plus Jakarta San
 Versions
 Horizontal lockup — the default (website header, documents, email).
 Mark alone — app icon, favicon, social avatar, small sign-offs, watermarks, the website footer’s giant “NoRush” (the road stands in for the N).
-Stacked lockup (mark above wordmark, centred) — square formats and merchandise. **[to produce: outlined artwork, see 12]**
+Stacked lockup (mark above wordmark, centred; mark 2.4 × the font size, gap 0.6 ×) — square formats and merchandise.
 
 Clear space and size
 Keep clear space of at least half the mark’s height on every side. Minimum size: mark 16 px on screen (favicon) and 6 mm in print; horizontal lockup 100 px wide on screen and 25 mm in print.
@@ -194,7 +194,7 @@ Crowded streets and neon as the lead image (it reads as “rush”), hyper-satur
 12 — APPLICATIONS AND STATUS
 
 Website — done (V1, live 1 December 2026). Rules in doc 05.
-Logo files — mark, avatar and app icon done (`docs/brand/logo`, v01). Outlined horizontal and stacked lockups **pending** (the wordmark must be converted to outlines).
+Logo files — done (`docs/brand/logo`, v01): outlined horizontal and stacked lockups (ink and white), the mark in yellow, pine and white, social avatars and the app icon. Always use these files; never retype the wordmark.
 Social media — next: strategy, templates and the Social screen in the admin.
 WhatsApp Business — pending: profile picture (use the avatar), description, greeting style.
 Itinerary / quotation documents — pending.
