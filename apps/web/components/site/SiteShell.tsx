@@ -2,9 +2,14 @@ import { AttributionCapture } from "@/components/enquiry/AttributionCapture";
 import { getBusiness } from "@/lib/business";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { MobileTabBar } from "./MobileTabBar";
 import { WhatsAppFloat } from "./WhatsAppFloat";
 
-/** The public site shell: skip link, header, main content, footer and the floating WhatsApp button. */
+/**
+ * The public site shell: skip link, header, main content, footer, the floating WhatsApp button
+ * (tablet and desktop) and the phone bottom bar, with space under the footer so nothing hides
+ * behind the bar on phones.
+ */
 export async function SiteShell({ children }: { children: React.ReactNode }) {
   const business = await getBusiness();
   return (
@@ -20,7 +25,9 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer business={business} />
+      <div aria-hidden="true" className="h-[calc(5.25rem+env(safe-area-inset-bottom))] bg-white md:hidden" />
       <WhatsAppFloat number={business.whatsapp} />
+      <MobileTabBar whatsapp={business.whatsapp} />
       <AttributionCapture />
     </>
   );

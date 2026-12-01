@@ -223,7 +223,7 @@ export function RoadHero({
         >
           {intro}
         </div>
-        <div ref={endBox} data-tone="dark" className="invisible absolute inset-x-0 bottom-[clamp(2.5rem,9vh,6rem)] text-white opacity-0">
+        <div ref={endBox} data-tone="dark" className="invisible absolute inset-x-0 bottom-[clamp(2.5rem,9vh,6rem)] text-white opacity-0 max-md:bottom-[calc(clamp(1.5rem,5vh,3rem)+5.25rem)]">
           <div className="mx-auto w-full max-w-page px-5 md:px-8 lg:px-16">{end}</div>
         </div>
         {playing && (

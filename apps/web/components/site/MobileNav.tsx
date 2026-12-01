@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Eyebrow, cn } from "@norush/ui";
 import { PrimaryCta } from "./Cta";
+import { OPEN_MENU_EVENT } from "./MobileTabBar";
 import { isActive, mainNav } from "./navigation";
 
 export function MobileNav() {
@@ -13,6 +14,13 @@ export function MobileNav() {
   const button = useRef<HTMLButtonElement>(null);
   const wrapper = useRef<HTMLDivElement>(null);
   const close = () => setOpen(false);
+
+  // The phone bottom bar's Menu button opens the same menu.
+  useEffect(() => {
+    const openMenu = () => setOpen(true);
+    window.addEventListener(OPEN_MENU_EVENT, openMenu);
+    return () => window.removeEventListener(OPEN_MENU_EVENT, openMenu);
+  }, []);
 
   // Escape closes the menu and returns focus to the toggle.
   useEffect(() => {

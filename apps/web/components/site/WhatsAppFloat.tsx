@@ -11,7 +11,8 @@ const GREETING = "Hi NoRush, I have a question.";
  * A floating WhatsApp button on every page (owner decision, 27 October 2026), so visitors can
  * message NoRush at any time. The first message names the page they were on. It steps aside while
  * a page's own WhatsApp button (marked data-whatsapp-inline, e.g. in the journey price panel) is
- * on screen, so the two never show together. Hidden when no number is configured.
+ * on screen, so the two never show together. Hidden when no number is configured, and on phones,
+ * where the bottom bar's "Talk to us" takes its place (owner decision, 1 December 2026).
  */
 export function WhatsAppFloat({ number }: { number?: string | null }) {
   const pathname = usePathname();
@@ -52,7 +53,7 @@ export function WhatsAppFloat({ number }: { number?: string | null }) {
       aria-label="Chat with NoRush on WhatsApp (opens in a new tab)"
       title="Chat with us on WhatsApp"
       inert={inlineVisible}
-      className={`fixed right-5 bottom-5 z-30 flex size-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-[0_10px_24px_-8px_rgb(29_36_48/0.45)] transition-[opacity,translate,background-color] duration-300 hover:bg-[#1EBE5A] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink motion-reduce:transition-none lg:right-8 lg:bottom-8 ${
+      className={`fixed right-5 bottom-5 z-30 flex size-14 max-md:hidden items-center justify-center rounded-full bg-whatsapp text-white shadow-[0_10px_24px_-8px_rgb(29_36_48/0.45)] transition-[opacity,translate,background-color] duration-300 hover:bg-[#1EBE5A] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink motion-reduce:transition-none lg:right-8 lg:bottom-8 ${
         inlineVisible ? "pointer-events-none translate-y-3 opacity-0" : "opacity-100"
       }`}
     >

@@ -245,6 +245,12 @@ No icons in the facts.
 - On one side: eyebrow, feature heading, lead and the page's main action, yellow: **Plan this trip / Plan your trip**.
 - On the other side: "Prefer to talk?", "Speak to our trip designers." and a white **Talk to us** pill. It opens WhatsApp, or email when no WhatsApp number is set in Business identity.
 
+**Phone bottom bar** (owner decision, 1 December 2026: design T6 with 24px icons, chosen from preview rounds)
+- Phones only (under 768px). A fixed rounded white sheet (top corners 1.5rem, soft shadow) with five items: Journeys, Destinations, the road-N logo raised in a 56px yellow circle labelled "Plan trip" (Plan your trip), Talk to us (WhatsApp) and Menu (opens the phone menu). Icons 24px, labels 11px; the current section's item is pine.
+- It slides away while scrolling down and returns on scroll up; it keeps clear of the phone's home indicator, and pages get matching space under the footer.
+- On phones the floating WhatsApp bubble is hidden: "Talk to us" replaces it. The home hero's closing actions sit above the bar.
+- Still to decide: how the journey page's planned phone price bar sits with it.
+
 **Footer** (owner decision, 30 November 2026, chosen from preview rounds)
 - White, with a hairline above. "Time well travelled." on the left (1.5rem, semibold, ink); the Explore, NoRush, Contact and Follow columns on the right; grey links that darken on hover; the legal line under a hairline.
 - At the foot, the giant name: the yellow road-N mark stands in for the N, then "oRush" in light grey (cloud) fading towards the bottom, as if it sinks into the page. It fills the full content width on every screen (the letter spacing stretches, not the letters) and is decorative (hidden from screen readers).
