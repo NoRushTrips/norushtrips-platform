@@ -35,7 +35,7 @@ The prototypes use sample content. In the build, all content (journeys, days, pr
 **Name and line**
 - The name is NoRush Trips, written as NoRush in running text.
 - The home hero line is **"Unrushed trips."**, with the subline "Go to fewer places. Stay longer in each."
-- Whether "Time well travelled." is kept anywhere is an open decision (section 11).
+- The tagline is **"Unrushed trips."** everywhere: hero, page title, footer, About (owner decision, 1 December 2026). "Time well travelled." is retired.
 
 **Logo**
 - The road-N mark plus the wordmark "NoRush Trips".
@@ -252,7 +252,7 @@ No icons in the facts.
 - Still to decide: how the journey page's planned phone price bar sits with it.
 
 **Footer** (owner decision, 30 November 2026, chosen from preview rounds)
-- White, with a hairline above. "Time well travelled." on the left (1.5rem, semibold, ink); the Explore, NoRush, Contact and Follow columns on the right; grey links that darken on hover; the legal line under a hairline.
+- White, with a hairline above. "Unrushed trips." on the left (1.5rem, semibold, ink); the Explore, NoRush, Contact and Follow columns on the right; grey links that darken on hover; the legal line under a hairline.
 - At the foot, the giant name: the yellow road-N mark stands in for the N, then "oRush" in light grey (cloud) fading towards the bottom, as if it sinks into the page. It fills the full content width on every screen (the letter spacing stretches, not the letters) and is decorative (hidden from screen readers).
 
 **Motion**
@@ -313,7 +313,7 @@ No icons in the facts.
 2. Section menu, pinned under the navigation bar as on journey and destination pages: Our philosophy, Our story, How we’re different, The NoRush Way.
 3. Our philosophy (`#philosophy`): "Why fewer places?", the same section as on the home page (the statement filling in as you read, beside the taped postcard). It takes the place of the blueprint's Philosophy menu link.
 4. Our story (`#story`): "That is what NoRush is about.", the approved About text.
-5. The line band: "NoRush. Time well travelled."
+5. The line band: "NoRush. Unrushed trips."
 6. How we’re different (`#different`): "Fewer stops. Longer stays." The words pinned on the left; on the right, a typical tour against a NoRush trip, drawn from a real journey's route. No photo here, because the philosophy postcard already uses the river.
 7. The NoRush Way (`#norush-way`): four questions every journey has to pass.
 8. Closing section and footer.
@@ -379,6 +379,5 @@ All of this content comes from the backend.
 ## 11. Open decisions
 
 - **Fixed departures.** The data model supports them (`FIXED_DEPARTURE`), but V1 presents NoRush as private trips only. Hide them from the website, or drop them from the business?
-- **Tagline.** "Unrushed trips." replacing "Time well travelled.", or both, in different places?
 - **Currency** for indicative prices on the website.
 - **Launch order.** The whole site at once (recommended), or the journey page first?

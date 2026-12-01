@@ -41,7 +41,7 @@ export function Footer({ business: b }: { business: BusinessProfileRecord }) {
       <Container className="flex flex-col gap-14 pt-16">
         <div className="flex flex-col gap-12 md:flex-row md:justify-between">
           <p className="max-w-[16ch] text-[1.5rem] leading-tight font-semibold tracking-[-0.03em] text-ink">
-            Time well travelled.
+            Unrushed trips.
           </p>
           <div className="flex flex-wrap gap-x-16 gap-y-10">
             <FooterColumn title="Explore" links={explore} />

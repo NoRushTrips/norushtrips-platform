@@ -6,7 +6,7 @@ import type { DestinationDetail } from "@/components/destination/types";
 import type { JourneyDetail, JourneyImage } from "@/components/journey/types";
 
 export const SITE_NAME = "NoRush";
-export const SITE_TAGLINE = "Time well travelled.";
+export const SITE_TAGLINE = "Unrushed trips.";
 export const SITE_DESCRIPTION =
   "NoRush creates thoughtfully paced holidays for travellers who would rather experience a place than simply cover it.";
 

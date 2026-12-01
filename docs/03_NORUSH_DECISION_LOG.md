@@ -288,3 +288,7 @@ Ways to Travel tagging on the Journey model, and whether the section stays (see 
 Fixed-departure sales path vs. the Booking → accepted QuoteVersion invariant (decide before Phase 13/14).
 journey_number format, indicative_price currency, public display of selling modes/departures.
 Production logo assets — final vector artwork of the nr monogram (needed from Phase 2/3). Visual direction resolved by ADR-007.
+
+## Tagline and logo final (owner decisions, 1 December 2026)
+
+The tagline is "Unrushed trips." everywhere: the home hero, the browser title ("NoRush · Unrushed trips."), the footer, the About line band and the site's search and AI metadata. "Time well travelled." is retired, which updates the master tagline in 02_NORUSH_BRAND_SYSTEM.md. The road-N mark (a road that bends once, drawn as an N, always yellow) with the wordmark "NoRush Trips" is the final logo. Business facts for the brand guidelines are left unconfirmed for now.
