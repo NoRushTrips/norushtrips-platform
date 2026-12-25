@@ -1,12 +1,15 @@
 // Journey data for the public site: reads published Tours from the database (Phase 9) and shapes
 // them into the presentation models the pages use. Pages call only these functions.
 import {
+  getPublishedDestinationBySlug,
   getPublishedTourBySlug,
   getPublishedTravelInfo,
   listPublishedTourCards,
+  minorDigits,
   type TourCardRecord,
   type TourDetailRecord,
 } from "@norush/database";
+import { bestMonths } from "@norush/domain";
 import type { JourneyCardData, JourneyDetail, JourneyImage } from "@/components/journey/types";
 import { publicDb } from "@/lib/db";
 
@@ -29,6 +32,17 @@ function toCard(record: TourCardRecord): JourneyCardData {
     pacingSummary: record.pacingSummary,
     heroImage: record.heroImage ?? FALLBACK_IMAGE,
     hasPage: record.hasDetail,
+    isPrivate: record.sellingModes.includes("FIT"),
+    isGroup: record.sellingModes.includes("FIXED_DEPARTURE"),
+    tourTypes: record.tourTypes,
+    destinationSlug: record.destination?.slug,
+    bestMonths: bestMonths(record.bestSeason, record.seasons),
+    price: record.priceFrom && {
+      major: Math.floor(
+        record.priceFrom.amountMinor / 10 ** minorDigits(record.priceFrom.currency),
+      ),
+      currency: record.priceFrom.currency,
+    },
   };
 }
 
@@ -52,6 +66,13 @@ function toDetail(record: TourDetailRecord): JourneyDetail {
       title: d.title,
       location: d.location,
       description: d.description,
+      subtitle: d.subtitle ?? undefined,
+      image: d.image,
+      distance: d.distance ?? undefined,
+      travelTime: d.travelTime ?? undefined,
+      altitudeM: d.altitudeM ?? undefined,
+      stay: d.stay ?? undefined,
+      meals: d.meals,
     })),
     experiences: record.experiences,
     stays: record.stays,
@@ -77,11 +98,14 @@ function toDetail(record: TourDetailRecord): JourneyDetail {
 export async function getJourney(slug: string): Promise<JourneyDetail | undefined> {
   const record = await getPublishedTourBySlug(publicDb(), slug);
   if (!record?.hasDetail) return undefined;
-  // Visa rules and must-know points come from the primary destination (when published).
-  const travel = record.destination
-    ? await getPublishedTravelInfo(publicDb(), record.destination.slug)
-    : undefined;
-  return { ...toDetail(record), travel };
+  if (!record.destination) return toDetail(record);
+  // Visa rules, must-know points and a photo come from the primary destination (when published).
+  const { slug: destinationSlug } = record.destination;
+  const [travel, destination] = await Promise.all([
+    getPublishedTravelInfo(publicDb(), destinationSlug),
+    getPublishedDestinationBySlug(publicDb(), destinationSlug),
+  ]);
+  return { ...toDetail(record), travel, destinationImage: destination?.heroImage };
 }
 
 /** Slugs of published journeys that have their own page. */

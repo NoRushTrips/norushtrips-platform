@@ -191,11 +191,19 @@ export function DestinationForm({
                     placeholder: "3–4 nights",
                   },
                   { key: "description", label: "Description", kind: "textarea", span: 12 },
+                  {
+                    key: "media_id",
+                    label: "Photo (optional)",
+                    kind: "image",
+                    library,
+                    span: 12,
+                  },
                 ]}
                 initialRows={d.places.map((p) => ({
                   name: p.name,
                   suggested_stay: p.suggestedStay,
                   description: p.description,
+                  media_id: p.mediaId ?? "",
                 }))}
               />
             </FormSection>

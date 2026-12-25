@@ -48,6 +48,8 @@ const SELECT = `id, kind, folder_id, storage_path, external_url, alt_text, credi
   destination_hero_video:destinations!destinations_hero_video_id_fkey(id, name),
   experiences(id, title),
   accommodations(id, name),
+  itinerary_days(day_number, tour:tours(id, title)),
+  destination_places(name, destination:destinations(id, name)),
   home_hero:site_settings!site_settings_home_hero_media_id_fkey(id),
   home_hero_video:site_settings!site_settings_home_hero_video_id_fkey(id)`;
 
@@ -70,6 +72,8 @@ type Row = {
   destination_hero_video: { id: string; name: string }[];
   experiences: { id: string; title: string }[];
   accommodations: { id: string; name: string }[];
+  itinerary_days: { day_number: number; tour: { id: string; title: string } | null }[];
+  destination_places: { name: string; destination: { id: string; name: string } | null }[];
   home_hero: unknown[];
   home_hero_video: unknown[];
 };
@@ -118,6 +122,22 @@ function toItem(client: NoRushClient, row: Row): AdminMediaItem {
       title: a.name,
       href: `/accommodations/${a.id}`,
     })),
+    ...row.itinerary_days.flatMap((d) =>
+      d.tour
+        ? [{ kind: `Tour (day ${d.day_number})`, title: d.tour.title, href: `/tours/${d.tour.id}` }]
+        : [],
+    ),
+    ...row.destination_places.flatMap((p) =>
+      p.destination
+        ? [
+            {
+              kind: `Destination (${p.name})`,
+              title: p.destination.name,
+              href: `/destinations/${p.destination.id}`,
+            },
+          ]
+        : [],
+    ),
   ];
   return {
     id: row.id,

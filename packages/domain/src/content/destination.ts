@@ -24,7 +24,13 @@ import {
 export type QualityInput = { title: string; body: string };
 /** `recommended` is "true" when ticked. */
 export type SeasonInput = { name: string; months: string; note: string; recommended: string };
-export type PlaceInput = { name: string; suggested_stay: string; description: string };
+export type PlaceInput = {
+  name: string;
+  suggested_stay: string;
+  description: string;
+  /** The place's photo, a media library id; optional. */
+  media_id?: string;
+};
 
 /** Raw editor input: every value as typed. */
 export type DestinationInput = {
@@ -73,7 +79,7 @@ export type ValidDestination = {
   reviewedBy: string | null;
   qualities: { title: string; body: string }[];
   seasons: { name: string; months: string; note: string; recommended: boolean }[];
-  places: { name: string; suggestedStay: string; description: string }[];
+  places: { name: string; suggestedStay: string; description: string; mediaId: string | null }[];
   faqs: { question: string; answer: string }[];
   visa: ValidVisa;
   mustKnow: ValidMustKnow[];
@@ -133,6 +139,7 @@ export function validateDestination(
         name: p.name.trim(),
         suggestedStay: p.suggested_stay.trim(),
         description: p.description.trim(),
+        mediaId: optional(p.media_id ?? ""),
       };
     });
 

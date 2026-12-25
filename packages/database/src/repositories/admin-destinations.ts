@@ -70,7 +70,7 @@ export type AdminDestinationRecord = {
   reviewedBy: string | null;
   qualities: { title: string; body: string }[];
   seasons: { name: string; months: string; note: string; recommended: boolean }[];
-  places: { name: string; suggestedStay: string; description: string }[];
+  places: { name: string; suggestedStay: string; description: string; mediaId: string | null }[];
   faqs: { question: string; answer: string }[];
   /** Visa rules for Indian passport holders. */
   visa: {
@@ -100,7 +100,7 @@ export async function getDestinationForEdit(
       visa_checked_at,
       destination_qualities(position, title, body),
       destination_seasons(position, name, months, note, recommended),
-      destination_places(position, name, suggested_stay, description),
+      destination_places(position, name, suggested_stay, description, media_id),
       faqs(position, question, answer),
       destination_must_know(position, topic, body),
       tour_destinations(is_primary, tour:tours(id, title, journey_number))`,
@@ -151,6 +151,7 @@ export async function getDestinationForEdit(
       name: string;
       suggested_stay: string;
       description: string;
+      media_id: string | null;
     }[];
     faqs: { position: number; question: string; answer: string }[];
     tour_destinations: {
@@ -189,11 +190,14 @@ export async function getDestinationForEdit(
       note,
       recommended,
     })),
-    places: byPosition(d.destination_places).map(({ name, suggested_stay, description }) => ({
-      name,
-      suggestedStay: suggested_stay,
-      description,
-    })),
+    places: byPosition(d.destination_places).map(
+      ({ name, suggested_stay, description, media_id }) => ({
+        name,
+        suggestedStay: suggested_stay,
+        description,
+        mediaId: media_id,
+      }),
+    ),
     faqs: byPosition(d.faqs).map(({ question, answer }) => ({ question, answer })),
     visa: {
       requirement: d.visa_requirement,
@@ -266,6 +270,7 @@ export async function saveDestination(
       name: p.name,
       suggested_stay: p.suggestedStay,
       description: p.description,
+      media_id: p.mediaId ?? "",
     })),
     p_faqs: d.faqs,
     p_must_know: d.mustKnow,

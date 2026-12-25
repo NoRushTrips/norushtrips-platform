@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import type { PublishAction } from "@norush/domain";
 import type { FormState } from "@/lib/forms";
 import { withWebsiteRefresh } from "@/lib/website";
-import { changeTourStatus, createTour, updateTour } from "@/lib/tours";
+import { changeTourStatus, createTour, duplicateTour, updateTour } from "@/lib/tours";
 
 export async function createTourAction(_prev: FormState, fd: FormData): Promise<FormState> {
   const result = await createTour(fd);
@@ -38,4 +38,12 @@ export async function changeTourStatusAction(
     revalidatePath("/");
   }
   return withWebsiteRefresh(result);
+}
+
+/** Duplicates a tour and opens the copy, a draft until someone publishes it. */
+export async function duplicateTourAction(id: string): Promise<FormState> {
+  const result = await duplicateTour(id);
+  if (!("id" in result)) return result;
+  revalidatePath("/tours");
+  redirect(`/tours/${result.id}?duplicated=1`);
 }

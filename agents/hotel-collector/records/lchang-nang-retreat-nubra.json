@@ -1,0 +1,259 @@
+{
+  "id": "lchang-nang-retreat-nubra",
+  "name": "Lchang Nang Retreat - The House of Trees",
+  "short_name": "Lchang Nang Retreat",
+  "destination_slug": "ladakh",
+  "checked_on": "2026-12-25",
+  "summary": "A family-owned eco-resort of 17 cottages among elm and willow trees by the Nubra River in Ladakh. The cottages are built from river stone, mud and poplar, run mostly on solar power, and each has its own garden sit-out with mountain views.",
+  "location": {
+    "address": "Teggar Village, Sumur, Nubra Valley, Leh, Ladakh 194401",
+    "city": "Nubra Valley",
+    "country": "India",
+    "airport": "Leh airport, about 120 km (roughly 4 hours by road)"
+  },
+  "star_rating": 5,
+  "room_count": "17 cottages",
+  "check_in": "14:00",
+  "check_out": "10:00",
+  "season": "Open all year, according to Secret Retreats",
+  "contact": {
+    "phone": "+91 80823 88552",
+    "email": "contact@lchangnang.com",
+    "website": "https://www.lchangnang.com/"
+  },
+  "dining": [
+    "Saltoro (Ladakhi, Indian, Asian and international; breakfast, lunch and dinner)",
+    "Special meals: farm table, dinner under the elms, stargazing dinner, picnics"
+  ],
+  "amenities": [
+    "Free Wi-Fi",
+    "Free parking",
+    "Massage and Ayurvedic treatments",
+    "Yoga and meditation",
+    "Bonfire and stargazing",
+    "Guided village walks",
+    "Bicycles",
+    "Games room and library",
+    "Children's play area",
+    "EV charging",
+    "Laundry",
+    "Heated mattresses",
+    "Pets on request"
+  ],
+  "rooms": [
+    {
+      "name": "Nomad King Cottage",
+      "size_sqm": null,
+      "bed": "King, plus a sunbed",
+      "view": "Snow-capped mountains, private terrace",
+      "max_guests": 3,
+      "source": "https://www.lchangnang.com/accommodation"
+    },
+    {
+      "name": "Tranquil Family Cottage",
+      "size_sqm": 97,
+      "bed": "Two connected cottages, each with a king that splits into twins",
+      "view": "Mountains, private garden",
+      "max_guests": 6,
+      "source": "https://www.lchangnang.com/accommodation"
+    }
+  ],
+  "ratings": [
+    {
+      "platform": "Google",
+      "score": 4.9,
+      "out_of": 5,
+      "review_count": 2747,
+      "url": "https://www.google.com/travel/search?q=Lchang%20Nang%20Retreat%20Nubra%20Valley",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "platform": "Tripadvisor",
+      "score": 4.8,
+      "out_of": 5,
+      "review_count": 735,
+      "url": "https://www.tripadvisor.com/Hotel_Review-g12445658-d9604325-Reviews-Lchang_Nang_Retreat_The_House_of_Trees-Teggur_Nubra_Valley_Leh_District_Ladakh.html",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "platform": "Booking.com",
+      "score": 9.4,
+      "out_of": 10,
+      "review_count": 88,
+      "url": "https://www.booking.com/hotel/in/lchang-nang-retreat.html",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "platform": "Expedia",
+      "score": 8.4,
+      "out_of": 10,
+      "review_count": 10,
+      "url": "https://www.expedia.co.uk/Leh-Hotels-Lchang-Nang-Retreat-The-House-Of-Trees.h15350668.Hotel-Information",
+      "checked_on": "2026-12-25"
+    }
+  ],
+  "good": [
+    {
+      "point": "Warm, attentive staff; the most repeated praise",
+      "seen_on": ["Tripadvisor", "Booking.com", "Expedia"]
+    },
+    {
+      "point": "Quiet setting among trees with mountain views",
+      "seen_on": ["Tripadvisor", "Booking.com"]
+    },
+    {
+      "point": "Clean, comfortable, spacious cottages with heated beds",
+      "seen_on": ["Tripadvisor", "Booking.com", "Expedia"]
+    },
+    {
+      "point": "Food, especially local Ladakhi dishes and breakfast",
+      "seen_on": ["Tripadvisor", "Booking.com"]
+    },
+    {
+      "point": "Bonfires, stargazing, village walks and yoga",
+      "seen_on": ["Tripadvisor"]
+    }
+  ],
+  "bad": [
+    {
+      "point": "Pricey for what you get, according to some guests",
+      "seen_on": ["Tripadvisor", "Expedia"]
+    },
+    {
+      "point": "Slow or disorganised meal service at times",
+      "seen_on": ["Tripadvisor", "Expedia"]
+    },
+    {
+      "point": "Hot water can be unreliable, with brief power cuts",
+      "seen_on": ["Tripadvisor", "Expedia"]
+    },
+    {
+      "point": "A July 2026 guest found upkeep lacking in the room and gardens",
+      "seen_on": ["Tripadvisor"]
+    },
+    {
+      "point": "High steps are hard for some guests, and there is no lift",
+      "seen_on": ["Expedia"]
+    }
+  ],
+  "photos": [
+    {
+      "caption": "Main building with snow peaks behind",
+      "alt_text": "Low stone and mud-plastered building with a wooden door and red columns, set in a green garden with trees, and snow-capped mountains behind.",
+      "image_url": "https://www.lchangnang.com/images/hm-new2.webp",
+      "source_page": "https://www.lchangnang.com/",
+      "credit": "Lchang Nang Retreat",
+      "license": "All rights reserved",
+      "license_url": null,
+      "year_taken": null,
+      "rights": "ask_hotel"
+    },
+    {
+      "caption": "Cottage bedroom",
+      "alt_text": "Bright bedroom with a large bed, white textured walls, a log-beamed ceiling, green wicker chairs and corner windows onto a garden.",
+      "image_url": "https://www.lchangnang.com/images/accom-8.jpg",
+      "source_page": "https://www.lchangnang.com/accommodation",
+      "credit": "Lchang Nang Retreat",
+      "license": "All rights reserved",
+      "license_url": null,
+      "year_taken": null,
+      "rights": "ask_hotel"
+    },
+    {
+      "caption": "Window daybed facing the mountains",
+      "alt_text": "Wide cushioned daybed under yellow blinds in a bay of windows, looking out to a garden, trees and a snow-topped mountain.",
+      "image_url": "https://www.lchangnang.com/images/accom-1.jpg",
+      "source_page": "https://www.lchangnang.com/accommodation",
+      "credit": "Lchang Nang Retreat",
+      "license": "All rights reserved",
+      "license_url": null,
+      "year_taken": null,
+      "rights": "ask_hotel"
+    },
+    {
+      "caption": "Sitting corner opening to the garden",
+      "alt_text": "Round chair with a pink and grey striped cushion beside wooden tables, with an open door to a garden, a stone fire pit and snowy peaks.",
+      "image_url": "https://www.lchangnang.com/images/accommodations-new.jpg",
+      "source_page": "https://www.lchangnang.com/accommodation",
+      "credit": "Lchang Nang Retreat",
+      "license": "All rights reserved",
+      "license_url": null,
+      "year_taken": null,
+      "rights": "ask_hotel"
+    },
+    {
+      "caption": "Bathroom",
+      "alt_text": "Bathroom in grey stone and tile with a white basin on a wooden counter, a wall-hung toilet and a glass-screened shower.",
+      "image_url": "https://www.lchangnang.com/images/accom-13.jpg",
+      "source_page": "https://www.lchangnang.com/accommodation",
+      "credit": "Lchang Nang Retreat",
+      "license": "All rights reserved",
+      "license_url": null,
+      "year_taken": null,
+      "rights": "ask_hotel"
+    },
+    {
+      "caption": "Garden sit-out",
+      "alt_text": "Two wooden loungers under a timber pergola beside a slender tree, with a woven stick fence and high mountains beyond.",
+      "image_url": "https://www.lchangnang.com/images/accom-12.jpg",
+      "source_page": "https://www.lchangnang.com/accommodation",
+      "credit": "Lchang Nang Retreat",
+      "license": "All rights reserved",
+      "license_url": null,
+      "year_taken": null,
+      "rights": "ask_hotel"
+    },
+    {
+      "caption": "Garden and fire pit at night",
+      "alt_text": "Two people sitting under a lit wooden pergola at night, with a stone path, garden torches and an open fire nearby.",
+      "image_url": "https://www.lchangnang.com/images/accom-5.jpg",
+      "source_page": "https://www.lchangnang.com/accommodation",
+      "credit": "Lchang Nang Retreat",
+      "license": "All rights reserved",
+      "license_url": null,
+      "year_taken": null,
+      "rights": "ask_hotel"
+    },
+    {
+      "caption": "Dinner under the stars",
+      "alt_text": "Two people at a small table on pale sand under a starry sky, with a lantern, a telescope and dark mountains behind.",
+      "image_url": "https://www.lchangnang.com/images/hm-ex-new1.webp",
+      "source_page": "https://www.lchangnang.com/",
+      "credit": "Lchang Nang Retreat",
+      "license": "All rights reserved",
+      "license_url": null,
+      "year_taken": null,
+      "rights": "ask_hotel"
+    },
+    {
+      "caption": "Food from the kitchen",
+      "alt_text": "Wooden table seen from above, set with white plates around a large beetroot and pomegranate salad, crackers, pastries, olives and juices.",
+      "image_url": "https://www.lchangnang.com/images/btm1.webp",
+      "source_page": "https://www.lchangnang.com/",
+      "credit": "Lchang Nang Retreat",
+      "license": "All rights reserved",
+      "license_url": null,
+      "year_taken": null,
+      "rights": "ask_hotel"
+    },
+    {
+      "caption": "Bactrian camels in Nubra",
+      "alt_text": "Two brown two-humped camels, one larger than the other, standing on a dry plain with sand dunes and bare mountains behind.",
+      "image_url": "https://www.lchangnang.com/images/hm-things-2.webp",
+      "source_page": "https://www.lchangnang.com/",
+      "credit": "Lchang Nang Retreat",
+      "license": "All rights reserved",
+      "license_url": null,
+      "year_taken": null,
+      "rights": "ask_hotel"
+    }
+  ],
+  "notes": [
+    "Photos belong to the hotel (all rights reserved). Get its written permission before showing them on your website. No free-licence photos of this property were found on Wikimedia Commons.",
+    "Nomad King size left blank because sources disagree: Expedia says 25 sq m, Goibibo 30, Secret Retreats 60. The family cottage size (97) is from Expedia and Goibibo. Ask the hotel.",
+    "Check-in and check-out are from Booking.com; Google shows 13:00 and 10:30.",
+    "Small Luxury Hotels lists 14 rooms; the hotel's own site says 17 cottages.",
+    "Only 10 reviews on Expedia, so that score means little.",
+    "Goibibo is left out of the ratings: its page shows both 4.3 (13 ratings) and 4.7 (8 guests). MakeMyTrip and Agoda scores were not found."
+  ]
+}

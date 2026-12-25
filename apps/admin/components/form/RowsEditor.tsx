@@ -4,15 +4,23 @@
 // in a hidden input named `name`; errors use keys like "route.0.place".
 import { useState } from "react";
 import { cn } from "@norush/ui";
+import type { MediaLibrary } from "@/lib/media-library";
 import { inputClass } from "./fields";
+import { MediaPicker } from "./MediaPicker";
 
 export type RowColumn = {
   key: string;
   label: string;
-  /** "checkbox" stores "true" or ""; "select" stores the chosen option id. */
-  kind?: "text" | "number" | "textarea" | "checkbox" | "select";
-  /** Choices for a "select" column. */
+  /**
+   * "checkbox" stores "true" or ""; "select" stores the chosen option id; "suggest" is free text
+   * that suggests `options` labels as you type; "image" picks from the media `library`.
+   */
+  kind?: "text" | "number" | "textarea" | "checkbox" | "select" | "suggest" | "image";
+  /** Choices for a "select" column, or suggestions for a "suggest" column. */
   options?: { id: string; label: string }[];
+  /** The media library, for an "image" column. */
+  library?: MediaLibrary;
+  hint?: string;
   /** Grid column span on wide screens, out of 12. */
   span?: number;
   placeholder?: string;
@@ -70,6 +78,27 @@ export function RowsEditor({
                   "aria-invalid": error ? true : undefined,
                   className: inputClass,
                 };
+                if (col.kind === "image" && col.library) {
+                  return (
+                    <div
+                      key={col.key}
+                      className="flex flex-col gap-1"
+                      style={{ gridColumn: `span ${col.span ?? 12} / span ${col.span ?? 12}` }}
+                    >
+                      <MediaPicker
+                        // Remount when the row's value changes (rows can move up and down).
+                        key={row[col.key] ?? ""}
+                        label={col.label}
+                        kind="image"
+                        library={col.library}
+                        defaultValue={row[col.key] || null}
+                        hint={col.hint}
+                        onChange={(value) => update(i, col.key, value)}
+                      />
+                      {error && <p className="text-small text-terracotta-deep">{error}</p>}
+                    </div>
+                  );
+                }
                 if (col.kind === "checkbox") {
                   return (
                     <label
@@ -107,6 +136,22 @@ export function RowsEditor({
                           </option>
                         ))}
                       </select>
+                    ) : col.kind === "suggest" ? (
+                      <>
+                        <input
+                          type="text"
+                          list={`${name}-${col.key}-options`}
+                          {...common}
+                          onChange={(e) => update(i, col.key, e.target.value)}
+                        />
+                        {i === 0 && (
+                          <datalist id={`${name}-${col.key}-options`}>
+                            {col.options?.map((o) => (
+                              <option key={o.id} value={o.label} />
+                            ))}
+                          </datalist>
+                        )}
+                      </>
                     ) : col.kind === "textarea" ? (
                       <textarea
                         rows={2}
@@ -121,6 +166,7 @@ export function RowsEditor({
                         onChange={(e) => update(i, col.key, e.target.value)}
                       />
                     )}
+                    {col.hint && <p className="text-small text-dusk">{col.hint}</p>}
                     {error && <p className="text-small text-terracotta-deep">{error}</p>}
                   </div>
                 );

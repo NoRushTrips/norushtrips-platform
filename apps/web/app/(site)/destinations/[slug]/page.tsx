@@ -3,21 +3,24 @@ import type { Metadata } from "next";
 import { Container } from "@norush/ui";
 import { notFound } from "next/navigation";
 import {
+  DestinationBeforeYouGo,
   DestinationHero,
   DestinationJourneys,
-  DestinationMustKnow,
   DestinationOverview,
   DestinationPlaces,
   DestinationPlanCta,
   DestinationQuestions,
-  DestinationVisa,
-  DestinationWhenToGo,
   destinationSections,
 } from "@/components/destination/detail/DestinationSections";
 import { Band } from "@/components/detail/Band";
 import { SectionTabs } from "@/components/detail/SectionTabs";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getDestination, getDestinationSlugs, getRecommendedJourneys } from "@/lib/destinations";
+import {
+  getDestination,
+  getDestinationSlugs,
+  getRecommendedJourneys,
+  getSectionImages,
+} from "@/lib/destinations";
 import { breadcrumbJsonLd, destinationJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -44,6 +47,7 @@ export default async function DestinationPage({ params }: PageProps) {
   const destination = await getDestination((await params).slug);
   if (!destination) notFound();
   const journeys = await getRecommendedJourneys(destination);
+  const images = await getSectionImages(destination, journeys);
   const sections = destinationSections(destination);
   // A band only for sections with content, so an empty one leaves no gap.
   const shown = new Set(sections.map((s) => s.id));
@@ -60,18 +64,15 @@ export default async function DestinationPage({ params }: PageProps) {
       />
       <JsonLd data={faqJsonLd(destination.faqs)} />
 
-      {/* Breadcrumb, title, lead, facts and the photograph. */}
+      {/* The photograph with the title, lead and facts over it, then the breadcrumb. */}
       <DestinationHero destination={destination} journeys={journeys} />
       {/* No sidebar (owner decision, 30 November 2026): the section menu, then every section at
           full width. */}
       <div className="bg-white">
-        <Container className="pt-10 pb-16">
+        <Container className="pb-16">
           <SectionTabs sections={sections} label="Destination sections" besideSidebar={false} />
           <Band tone="white">
-            <DestinationOverview destination={destination} />
-          </Band>
-          <Band tone={tone("when-to-go")}>
-            <DestinationWhenToGo destination={destination} />
+            <DestinationOverview destination={destination} image={images.overview} />
           </Band>
           <Band tone="white">
             <DestinationJourneys destination={destination} journeys={journeys} />
@@ -79,11 +80,8 @@ export default async function DestinationPage({ params }: PageProps) {
           <Band tone={tone("places")}>
             <DestinationPlaces destination={destination} />
           </Band>
-          <Band tone={tone("visa")}>
-            <DestinationVisa destination={destination} />
-          </Band>
           <Band tone={tone("must-know")}>
-            <DestinationMustKnow destination={destination} />
+            <DestinationBeforeYouGo destination={destination} image={images.beforeYouGo} />
           </Band>
           <Band tone={tone("questions")}>
             <DestinationQuestions destination={destination} />

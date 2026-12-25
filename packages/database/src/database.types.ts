@@ -3,6 +3,125 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      accommodation_photos: {
+        Row: {
+          accommodation_id: string;
+          bytes: number;
+          caption: string;
+          content_type: string;
+          created_at: string;
+          credit: string;
+          height: number | null;
+          id: string;
+          license: string;
+          license_url: string | null;
+          media_added_at: string | null;
+          media_id: string | null;
+          position: number;
+          rights: string;
+          source_page: string;
+          source_url: string;
+          storage_path: string;
+          updated_at: string;
+          width: number | null;
+          year_taken: number | null;
+        };
+        Insert: {
+          accommodation_id: string;
+          bytes: number;
+          caption: string;
+          content_type: string;
+          created_at?: string;
+          credit: string;
+          height?: number | null;
+          id?: string;
+          license: string;
+          license_url?: string | null;
+          media_added_at?: string | null;
+          media_id?: string | null;
+          position: number;
+          rights: string;
+          source_page: string;
+          source_url: string;
+          storage_path: string;
+          updated_at?: string;
+          width?: number | null;
+          year_taken?: number | null;
+        };
+        Update: {
+          accommodation_id?: string;
+          bytes?: number;
+          caption?: string;
+          content_type?: string;
+          created_at?: string;
+          credit?: string;
+          height?: number | null;
+          id?: string;
+          license?: string;
+          license_url?: string | null;
+          media_added_at?: string | null;
+          media_id?: string | null;
+          position?: number;
+          rights?: string;
+          source_page?: string;
+          source_url?: string;
+          storage_path?: string;
+          updated_at?: string;
+          width?: number | null;
+          year_taken?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "accommodation_photos_accommodation_id_fkey";
+            columns: ["accommodation_id"];
+            isOneToOne: false;
+            referencedRelation: "accommodations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "accommodation_photos_media_id_fkey";
+            columns: ["media_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      accommodation_research: {
+        Row: {
+          accommodation_id: string;
+          checked_on: string;
+          created_at: string;
+          record: NonNullable<Json>;
+          record_id: string;
+          updated_at: string;
+        };
+        Insert: {
+          accommodation_id: string;
+          checked_on: string;
+          created_at?: string;
+          record: NonNullable<Json>;
+          record_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          accommodation_id?: string;
+          checked_on?: string;
+          created_at?: string;
+          record?: NonNullable<Json>;
+          record_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "accommodation_research_accommodation_id_fkey";
+            columns: ["accommodation_id"];
+            isOneToOne: true;
+            referencedRelation: "accommodations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       accommodations: {
         Row: {
           created_at: string;
@@ -196,10 +315,12 @@ export type Database = {
       };
       departures: {
         Row: {
+          booked_count: number;
           capacity: number | null;
           created_at: string;
           end_date: string;
           id: string;
+          min_group_size: number | null;
           notes: string | null;
           price_amount: number | null;
           price_currency: string | null;
@@ -209,10 +330,12 @@ export type Database = {
           updated_at: string;
         };
         Insert: {
+          booked_count?: number;
           capacity?: number | null;
           created_at?: string;
           end_date: string;
           id?: string;
+          min_group_size?: number | null;
           notes?: string | null;
           price_amount?: number | null;
           price_currency?: string | null;
@@ -222,10 +345,12 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          booked_count?: number;
           capacity?: number | null;
           created_at?: string;
           end_date?: string;
           id?: string;
+          min_group_size?: number | null;
           notes?: string | null;
           price_amount?: number | null;
           price_currency?: string | null;
@@ -288,6 +413,7 @@ export type Database = {
           description: string;
           destination_id: string;
           id: string;
+          media_id: string | null;
           name: string;
           position: number;
           suggested_stay: string;
@@ -298,6 +424,7 @@ export type Database = {
           description: string;
           destination_id: string;
           id?: string;
+          media_id?: string | null;
           name: string;
           position?: number;
           suggested_stay: string;
@@ -308,6 +435,7 @@ export type Database = {
           description?: string;
           destination_id?: string;
           id?: string;
+          media_id?: string | null;
           name?: string;
           position?: number;
           suggested_stay?: string;
@@ -319,6 +447,13 @@ export type Database = {
             columns: ["destination_id"];
             isOneToOne: false;
             referencedRelation: "destinations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "destination_places_media_id_fkey";
+            columns: ["media_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
             referencedColumns: ["id"];
           },
         ];
@@ -612,36 +747,64 @@ export type Database = {
       };
       itinerary_days: {
         Row: {
+          altitude_m: number | null;
           created_at: string;
           day_number: number;
           description: string;
+          distance: string | null;
           id: string;
           location: string;
+          meals: string[];
+          media_id: string | null;
+          stay: string | null;
+          subtitle: string | null;
           title: string;
           tour_id: string;
+          travel_time: string | null;
           updated_at: string;
         };
         Insert: {
+          altitude_m?: number | null;
           created_at?: string;
           day_number: number;
           description: string;
+          distance?: string | null;
           id?: string;
           location: string;
+          meals?: string[];
+          media_id?: string | null;
+          stay?: string | null;
+          subtitle?: string | null;
           title: string;
           tour_id: string;
+          travel_time?: string | null;
           updated_at?: string;
         };
         Update: {
+          altitude_m?: number | null;
           created_at?: string;
           day_number?: number;
           description?: string;
+          distance?: string | null;
           id?: string;
           location?: string;
+          meals?: string[];
+          media_id?: string | null;
+          stay?: string | null;
+          subtitle?: string | null;
           title?: string;
           tour_id?: string;
+          travel_time?: string | null;
           updated_at?: string;
         };
         Relationships: [
+          {
+            foreignKeyName: "itinerary_days_media_id_fkey";
+            columns: ["media_id"];
+            isOneToOne: false;
+            referencedRelation: "media_assets";
+            referencedColumns: ["id"];
+          },
           {
             foreignKeyName: "itinerary_days_tour_id_fkey";
             columns: ["tour_id"];
@@ -1217,6 +1380,7 @@ export type Database = {
           slug: string;
           summary: string[];
           title: string;
+          tour_types: string[];
           updated_at: string;
           ways_to_tailor: string[];
           whats_excluded: string[];
@@ -1254,6 +1418,7 @@ export type Database = {
           slug: string;
           summary?: string[];
           title: string;
+          tour_types?: string[];
           updated_at?: string;
           ways_to_tailor?: string[];
           whats_excluded?: string[];
@@ -1291,6 +1456,7 @@ export type Database = {
           slug?: string;
           summary?: string[];
           title?: string;
+          tour_types?: string[];
           updated_at?: string;
           ways_to_tailor?: string[];
           whats_excluded?: string[];
@@ -1328,6 +1494,8 @@ export type Database = {
           budget: string | null;
           children: number;
           created_at: string;
+          customise: boolean;
+          customise_changes: string[];
           dates_flexible: boolean;
           departure_city: string | null;
           destination_idea: string | null;
@@ -1349,6 +1517,8 @@ export type Database = {
           budget?: string | null;
           children?: number;
           created_at?: string;
+          customise?: boolean;
+          customise_changes?: string[];
           dates_flexible?: boolean;
           departure_city?: string | null;
           destination_idea?: string | null;
@@ -1370,6 +1540,8 @@ export type Database = {
           budget?: string | null;
           children?: number;
           created_at?: string;
+          customise?: boolean;
+          customise_changes?: string[];
           dates_flexible?: boolean;
           departure_city?: string | null;
           destination_idea?: string | null;

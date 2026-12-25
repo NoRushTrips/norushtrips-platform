@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { AdminDeparture } from "@norush/database";
+import { neededToRun, placesLeft } from "@norush/domain";
 import { cn } from "@norush/ui";
 import { formatAmount, formatDay } from "@/lib/format";
 
@@ -34,7 +35,7 @@ export function DepartureTable({
               Status
             </th>
             <th scope="col" className="px-5 py-3 font-medium">
-              Places
+              Booked
             </th>
             <th scope="col" className="px-5 py-3 font-medium">
               Price
@@ -63,7 +64,9 @@ export function DepartureTable({
                   {d.status}
                 </span>
               </td>
-              <td className="px-5 py-3 text-dusk">{d.capacity ?? "—"}</td>
+              <td className="px-5 py-3">
+                <Bookings departure={d} />
+              </td>
               <td className="px-5 py-3 text-dusk">
                 {d.priceAmount && d.priceCurrency
                   ? formatAmount(d.priceAmount, d.priceCurrency)
@@ -80,6 +83,34 @@ export function DepartureTable({
           )}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+/**
+ * "6 / 10" with places left ("Full" at the maximum), and how many more it needs to reach the
+ * minimum group size, or that it has.
+ */
+function Bookings({ departure: d }: { departure: AdminDeparture }) {
+  const left = placesLeft(d);
+  const needed = neededToRun(d);
+  return (
+    <div className="flex flex-col">
+      <span className="font-medium tabular-nums">
+        {d.capacity === null ? d.bookedCount : `${d.bookedCount} / ${d.capacity}`}
+        {left !== null && (
+          <span
+            className={cn("ml-2 text-small", left === 0 ? "text-terracotta-deep" : "text-dusk")}
+          >
+            {left === 0 ? "Full" : `${left} left`}
+          </span>
+        )}
+      </span>
+      {d.minGroupSize !== null && (
+        <span className="text-small text-dusk">
+          {needed > 0 ? `Needs ${needed} more to run (min ${d.minGroupSize})` : "Minimum reached"}
+        </span>
+      )}
     </div>
   );
 }

@@ -17,13 +17,17 @@ export function MediaPicker({
   library,
   defaultValue,
   hint,
+  onChange,
 }: {
   label: string;
-  name: string;
+  /** Submitted as a hidden input with this name; leave out when `onChange` keeps the value. */
+  name?: string;
   kind: MediaKind;
   library: MediaLibrary;
   defaultValue: string | null;
   hint?: string;
+  /** Called with the chosen id ("" when removed), e.g. by a RowsEditor row. */
+  onChange?: (id: string) => void;
 }) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
@@ -46,6 +50,7 @@ export function MediaPicker({
       input.current.dispatchEvent(new Event("input", { bubbles: true }));
     }
     setValue(next);
+    onChange?.(next);
     dialog.current?.close();
   }
 
@@ -54,7 +59,7 @@ export function MediaPicker({
       <span id={`${id}-label`} className="text-small font-medium">
         {label}
       </span>
-      <input ref={input} type="hidden" name={name} value={value} />
+      {name && <input ref={input} type="hidden" name={name} value={value} />}
       <div className="flex items-center gap-3 rounded-input border border-cloud bg-white p-2">
         <Thumb item={selected} className="h-14 w-20 shrink-0 rounded-[8px]" />
         <div className="flex min-w-0 flex-1 flex-col">

@@ -8,7 +8,7 @@ import {
 import type { DestinationCardData, DestinationDetail } from "@/components/destination/types";
 import type { JourneyCardData, JourneyImage } from "@/components/journey/types";
 import { publicDb } from "@/lib/db";
-import { getJourneyCards } from "@/lib/journeys";
+import { getJourney, getJourneyCards } from "@/lib/journeys";
 
 const FALLBACK_IMAGE: JourneyImage = { src: "/mock/journeys/lake.svg", alt: "" };
 
@@ -27,10 +27,6 @@ export async function getDestination(slug: string): Promise<DestinationDetail | 
     heroVideo: record.heroVideo,
     intro: record.intro,
     overview: record.overview,
-    pointOfView: {
-      body: record.pointOfView ?? "",
-      principles: record.pointOfViewPrinciples,
-    },
     keyQualities: record.qualities.map((q) => ({ title: q.title, text: q.body })),
     whenToGo: {
       summary: record.whenToGoSummary ?? "",
@@ -59,6 +55,28 @@ export async function getRecommendedJourneys(
   return destination.recommendedJourneySlugs
     .map((slug) => cards.find((c) => c.slug === slug))
     .filter((c): c is JourneyCardData => c !== undefined);
+}
+
+/**
+ * The photographs beside the Overview and Before you go. Destinations have no photos of their own
+ * besides the hero, so they come from their journeys: experience photos not already on the page,
+ * then the journeys' main photos, then the hero. Two different ones whenever there are two.
+ */
+export async function getSectionImages(
+  destination: DestinationDetail,
+  journeys: JourneyCardData[],
+): Promise<{ overview: JourneyImage; beforeYouGo: JourneyImage }> {
+  const details = await Promise.all(journeys.map((j) => getJourney(j.slug)));
+  const experiences = details.flatMap((d) => d?.experiences.flatMap((e) => e.image ?? []) ?? []);
+  const cards = journeys.map((j) => j.heroImage);
+  const hero = destination.heroImage;
+  const shown = new Set([hero, ...cards].map((i) => i.src));
+  const choices = [
+    ...experiences.filter((i) => !shown.has(i.src)),
+    ...cards.filter((i) => i.src !== hero.src),
+  ];
+  const overview = choices[0] ?? hero;
+  return { overview, beforeYouGo: choices.find((i) => i.src !== overview.src) ?? hero };
 }
 
 /** Destination cards, with journey counts of published tours. */

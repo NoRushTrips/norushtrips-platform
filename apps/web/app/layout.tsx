@@ -4,11 +4,11 @@ import { getBusiness } from "@/lib/business";
 import { SITE_DESCRIPTION, SITE_NAME, indexingEnabled, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-// V1 website typefaces (docs/05 §4): Plus Jakarta Sans 400–700 for everything, Caveat 600 for
+// V1 website typefaces (docs/05 §4): Plus Jakarta Sans 400–800 for everything, Caveat 600 for
 // handwritten touches only.
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
   variable: "--font-jakarta",
 });

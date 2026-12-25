@@ -1,10 +1,15 @@
 // Plan Your Trip (blueprint §11). Entry route A: a blank enquiry. Entry route B: ?journey=<slug>
 // from Plan This Journey carries the preselected journey into the enquiry (Phase 11).
 import type { Metadata } from "next";
-import { EnquiryForm, type MonthOption } from "@/components/enquiry/EnquiryForm";
-import { JourneyPostcard } from "@/components/journey/JourneyPostcard";
+import { Container } from "@norush/ui";
+import { NumberedList } from "@/components/detail/NumberedList";
+import { SubHeading, TwoToneTitle } from "@/components/detail/SplitSection";
+import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
+import { enquiryFormContext } from "@/lib/enquiry-form";
+import { SelectedJourney } from "@/components/enquiry/SelectedJourney";
+import { Breadcrumb } from "@/components/site/Breadcrumb";
 import { NumberedPoints } from "@/components/site/NumberedPoints";
-import { PageIntro, PageSection } from "@/components/site/PageIntro";
+import { PageSection } from "@/components/site/PageIntro";
 import { getJourneyCards } from "@/lib/journeys";
 
 export const metadata: Metadata = {
@@ -14,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 // DRAFT copy.
-const steps = [
+const planningSteps = [
   {
     title: "Tell us how you travel",
     text: "Who is going, when, and what matters most to you on a holiday.",
@@ -33,73 +38,89 @@ const steps = [
   },
 ];
 
-type PageProps = { searchParams: Promise<{ journey?: string | string[] }> };
+/** Replaces "We recommend a journey" when the visitor has already chosen one. */
+const chosenJourneyStep = {
+  title: "We start from your journey",
+  text: "Its route, pace and stays are our first idea for you.",
+};
 
-/** Request-time values for the form: the render time (spam check) and the selectable months. */
-function formContext(now = new Date()) {
-  return { renderedAt: now.getTime(), months: travelMonths(now) };
-}
-
-/** This month and the next 23, for "When would you like to go?". */
-function travelMonths(now: Date): MonthOption[] {
-  const label = new Intl.DateTimeFormat("en-GB", {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-  return Array.from({ length: 24 }, (_, i) => {
-    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + i, 1));
-    return { value: d.toISOString().slice(0, 7), label: label.format(d) };
-  });
-}
+type PageProps = {
+  searchParams: Promise<{ journey?: string | string[]; customise?: string | string[] }>;
+};
 
 export default async function PlanYourTripPage({ searchParams }: PageProps) {
-  const { journey: journeyParam } = await searchParams;
+  const { journey: journeyParam, customise: customiseParam } = await searchParams;
   const slug = Array.isArray(journeyParam) ? journeyParam[0] : journeyParam;
   const journeys = await getJourneyCards();
   const selectedJourney = slug ? journeys.find((j) => j.slug === slug) : undefined;
-  const { renderedAt, months } = formContext();
+  // "Customise for your group" (owner decision, 25 December 2026): only with a journey chosen.
+  const customise = Boolean(selectedJourney) && [customiseParam].flat().includes("1");
+  const { renderedAt, months } = enquiryFormContext();
+  const steps = planningSteps.map((s, i) => (selectedJourney && i === 1 ? chosenJourneyStep : s));
 
   return (
     <>
-      <PageIntro
-        crumbs={[{ label: "Plan your trip" }]}
-        title="Tell us how you like to travel."
-        intro="Start with one of our journeys or with an idea of your own. We will shape a thoughtfully paced trip around you."
-      >
-        {selectedJourney && (
-          <div className="grid gap-6 border-t border-cloud pt-8 lg:grid-cols-[1fr_2fr] lg:items-start">
-            <div className="flex flex-col gap-2">
-              <h2 className="text-[0.75rem] font-bold tracking-[0.16em] text-caps uppercase">
-                Your starting point
-              </h2>
-              <p className="max-w-[30em] text-body text-ink">
-                We will use this journey as the starting point and shape it around you.
-              </p>
-            </div>
-            <div className="w-full max-w-[20rem]">
-              <JourneyPostcard journey={selectedJourney} sizes="20rem" />
-            </div>
+      <section aria-labelledby="page-title" className="bg-white">
+        <Container className="pt-5 pb-16 lg:pt-7 lg:pb-24">
+          <Breadcrumb items={[{ label: "Plan your trip" }]} />
+          <div className="mt-6 lg:mt-8">
+            <EnquiryForm
+              journeys={journeys.map(({ slug, title }) => ({ slug, title }))}
+              months={months}
+              renderedAt={renderedAt}
+              selectedJourney={
+                selectedJourney && { slug: selectedJourney.slug, title: selectedJourney.title }
+              }
+              customise={customise}
+              intro={
+                <>
+                  <h1 id="page-title">
+                    {customise ? (
+                      <TwoToneTitle end="for your group.">Customise it</TwoToneTitle>
+                    ) : (
+                      <TwoToneTitle end="you travel.">Tell us how</TwoToneTitle>
+                    )}
+                  </h1>
+                  <p className="mt-4 max-w-[30em] text-[1.125rem] leading-[1.5] tracking-[-0.01em]">
+                    {customise
+                      ? "Tell us what you would like to change, and we will shape this journey for your own group."
+                      : selectedJourney
+                        ? "We will start from this journey and shape it around you."
+                        : "Start with one of our journeys or with an idea of your own. We will shape a thoughtfully paced trip around you."}
+                  </p>
+                </>
+              }
+              startingPoint={
+                selectedJourney ? (
+                  <div className="mt-6">
+                    <SelectedJourney journey={selectedJourney} />
+                  </div>
+                ) : (
+                  <div className="mt-10 hidden flex-col gap-5 lg:flex">
+                    <SubHeading>How it works</SubHeading>
+                    <NumberedList
+                      items={steps.map((s) => ({ title: s.title, content: <p>{s.text}</p> }))}
+                    />
+                  </div>
+                )
+              }
+              startingPointSmall={
+                selectedJourney && <SelectedJourney journey={selectedJourney} small />
+              }
+            />
           </div>
-        )}
-      </PageIntro>
+        </Container>
+      </section>
 
-      <PageSection eyebrow="How it works" title="From first idea to time well travelled">
-        <NumberedPoints points={steps} />
-      </PageSection>
-
-      <PageSection id="enquiry" tone="tint">
-        <div className="mx-auto w-full max-w-4xl">
-          <EnquiryForm
-            journeys={journeys.map(({ slug, title }) => ({ slug, title }))}
-            months={months}
-            renderedAt={renderedAt}
-            selectedJourney={
-              selectedJourney && { slug: selectedJourney.slug, title: selectedJourney.title }
-            }
-          />
-        </div>
-      </PageSection>
+      {/* Without a journey, laptops show these steps beside the form instead. */}
+      <div className={selectedJourney ? undefined : "lg:hidden"}>
+        <PageSection>
+          <h2>
+            <TwoToneTitle end="in four steps.">How it works</TwoToneTitle>
+          </h2>
+          <NumberedPoints points={steps} />
+        </PageSection>
+      </div>
     </>
   );
 }

@@ -1,9 +1,9 @@
-import Image from "next/image";
 import { Container, cn } from "@norush/ui";
 import { FillStatement } from "../home/FillStatement";
 import { HeroTextCta } from "./Cta";
 import { philosophy, statementImage } from "../home/home-content";
 import { SectionEyebrow } from "./SectionEyebrow";
+import { TapedPostcard } from "./TapedPostcard";
 
 /**
  * Our philosophy, "Why fewer places?" (docs/05 §7): a statement that fills in as you read, beside
@@ -52,17 +52,12 @@ export function PhilosophySection({
             pinned words stay until the next section starts. On phones the postcard is smaller and
             sized to the screen's height, so by the time the eyebrow scrolls away under the
             navigation bar the statement below is already coming into view. */}
-        <figure
-          className={`relative mx-auto w-full max-w-[26rem] rotate-2 bg-white p-3.5 pb-16 shadow-[0_14px_36px_rgb(14_30_30/0.16)] max-md:order-1 max-md:mt-8 max-md:mb-1 max-md:max-w-[min(16.5rem,calc(70svh-15.5rem))] ${under === "menu" ? "md:mb-16 lg:mb-24" : ""}`}
-        >
-          <span aria-hidden="true" className="absolute -top-4 left-1/2 z-10 h-[2.125rem] w-[7.5rem] -translate-x-1/2 -rotate-4 bg-[rgb(232_224_204/0.85)]" />
-          <div className="relative aspect-[4/5] overflow-hidden">
-            <Image src={statementImage.src} alt={statementImage.alt} fill sizes="(min-width: 768px) 26rem, 100vw" className="object-cover" />
-          </div>
-          <figcaption className="absolute bottom-4 left-5 font-hand text-[1.875rem] leading-none text-pine">
-            {philosophy.caption}
-          </figcaption>
-        </figure>
+        <TapedPostcard
+          image={statementImage}
+          caption={philosophy.caption}
+          sizes="(min-width: 768px) 26rem, 100vw"
+          className={`mx-auto max-w-[26rem] max-md:order-1 max-md:mt-8 max-md:mb-1 max-md:max-w-[min(16.5rem,calc(70svh-15.5rem))] ${under === "menu" ? "md:mb-16 lg:mb-24" : ""}`}
+        />
       </Container>
     </section>
   );

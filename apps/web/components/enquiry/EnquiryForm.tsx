@@ -18,6 +18,7 @@ import {
 } from "react";
 import {
   BUDGET_BANDS,
+  CUSTOMISE_CHANGES,
   MAX_ADULTS,
   MAX_CHILDREN,
   MAX_NOTES,
@@ -30,6 +31,7 @@ import { Button, Eyebrow, Heading, Text, cn } from "@norush/ui";
 import { submitEnquiryAction } from "@/app/(site)/plan-your-trip/actions";
 import type { EnquiryState } from "@/lib/enquiries";
 import { readAttribution } from "./attribution";
+import { EnquiryProgress, summariseAnswers } from "./EnquiryProgress";
 
 export type JourneyOption = { slug: string; title: string };
 export type MonthOption = { value: string; label: string };
@@ -41,7 +43,7 @@ const STEPS = [
 ] as const;
 
 const inputClass =
-  "w-full rounded-input border-[1.5px] border-cloud bg-white px-4 py-3 text-body text-ink placeholder:text-dusk/70 focus:border-pine aria-[invalid=true]:border-red";
+  "w-full rounded-input border-[1.5px] border-cloud bg-white px-3.5 py-2.5 text-body text-ink placeholder:text-dusk/70 focus:border-pine aria-[invalid=true]:border-red";
 
 // True once the form runs in the browser; false during server rendering and hydration.
 const noSubscription = () => () => {};
@@ -57,6 +59,10 @@ export function EnquiryForm({
   months,
   renderedAt,
   selectedJourney,
+  customise = false,
+  intro,
+  startingPoint,
+  startingPointSmall,
 }: {
   journeys: JourneyOption[];
   months: MonthOption[];
@@ -64,17 +70,28 @@ export function EnquiryForm({
   renderedAt: number;
   /** Set when the visitor came from Plan This Journey (entry route B). */
   selectedJourney?: JourneyOption;
+  /** "Customise for your group": the chosen journey, changed for the traveller's own group. */
+  customise?: boolean;
+  /** The left column: the page title and lead, always shown. */
+  intro: ReactNode;
+  /** Under the intro on step 1: the chosen journey, or How it works. */
+  startingPoint: ReactNode;
+  /** Under the intro from step 2, above the answers so far: the chosen journey as one short row. */
+  startingPointSmall?: ReactNode;
 }) {
   const [state, formAction, pending] = useActionState<EnquiryState, FormData>(submitEnquiryAction, {
     status: "idle",
   });
   const [, startTransition] = useTransition();
   const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [answers, setAnswers] = useState<string[][]>([]);
   const hydrated = useHydrated();
   const formRef = useRef<HTMLFormElement>(null);
   const stepHeading = useRef<HTMLHeadingElement>(null);
   const doneHeading = useRef<HTMLHeadingElement>(null);
   const e = state.errors ?? {};
+  // A journey chosen before the form is shown as its own card, so the summary leaves it out.
+  const journeyChoices = selectedJourney ? [] : journeys;
 
   // Server-side errors: show the first step that has one (adjusting state while rendering, as
   // React recommends for responding to a new result).
@@ -88,11 +105,27 @@ export function EnquiryForm({
     if (state.status === "sent") doneHeading.current?.focus();
   }, [state]);
 
+  function readAnswers() {
+    if (formRef.current) {
+      setAnswers(summariseAnswers(new FormData(formRef.current), months, journeyChoices));
+    }
+  }
+
+  /** Opens a step with the top of the form in view; the page stays still if it already is. */
   function go(next: 1 | 2 | 3) {
+    readAnswers();
     setStep(next);
     requestAnimationFrame(() => {
-      stepHeading.current?.focus();
-      formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      stepHeading.current?.focus({ preventScroll: true });
+      const form = formRef.current;
+      if (!form) return;
+      const top = form.getBoundingClientRect().top;
+      if (
+        top < parseFloat(getComputedStyle(form).scrollMarginTop) ||
+        top > window.innerHeight / 3
+      ) {
+        form.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
   }
 
@@ -134,40 +167,47 @@ export function EnquiryForm({
     startTransition(() => formAction(fd));
   }
 
-  if (state.status === "sent") {
-    return (
-      <div className="flex flex-col gap-4 rounded-[1.5rem] bg-white shadow-[0_18px_44px_-18px_rgb(14_30_30/0.28),0_0_0_1px_var(--color-cloud)] p-8 md:p-12">
-        <Eyebrow>Enquiry Sent</Eyebrow>
-        <Heading as="h2" size="h2" ref={doneHeading} tabIndex={-1} className="outline-none">
-          We’ve got it.
-        </Heading>
-        <Text size="body-lg" className="max-w-2xl text-ink">
-          We’ll look at what you’ve shared and come back with how we think this journey could work
-          best for you.
-        </Text>
-        <Link href="/journeys" className="self-start text-body underline underline-offset-4">
-          Keep exploring journeys
-        </Link>
-      </div>
-    );
-  }
-
+  const sent = state.status === "sent";
+  const started = hydrated && step > 1 && !sent;
+  const progress = {
+    titles: STEPS.map((s) => s.title),
+    answers,
+    step,
+    onEdit: go,
+  };
   const shown = (n: number) => !hydrated || step === n;
 
-  return (
+  const sentMessage = (
+    <div className="flex flex-col gap-4 rounded-[1.5rem] bg-white shadow-[0_18px_44px_-18px_rgb(14_30_30/0.28),0_0_0_1px_var(--color-cloud)] p-8 md:p-12">
+      <Eyebrow>Enquiry Sent</Eyebrow>
+      <Heading as="h2" size="h2" ref={doneHeading} tabIndex={-1} className="outline-none">
+        We’ve got it.
+      </Heading>
+      <Text size="body-lg" className="max-w-2xl text-ink">
+        We’ll look at what you’ve shared and come back with how we think this journey could work
+        best for you.
+      </Text>
+      <Link href="/journeys" className="self-start text-body underline underline-offset-4">
+        Keep exploring journeys
+      </Link>
+    </div>
+  );
+
+  const form = (
     <form
       ref={formRef}
       onSubmit={onSubmit}
       onKeyDown={onKeyDown}
+      onChange={readAnswers}
       aria-labelledby="enquiry-title"
-      className="flex scroll-mt-28 flex-col gap-8 rounded-[1.5rem] bg-white shadow-[0_18px_44px_-18px_rgb(14_30_30/0.28),0_0_0_1px_var(--color-cloud)] p-6 md:p-10"
+      className="relative flex scroll-mt-[calc(var(--nav-bottom)+1.5rem)] flex-col gap-6 rounded-[1.25rem] bg-white shadow-[0_18px_44px_-18px_rgb(14_30_30/0.28),0_0_0_1px_var(--color-cloud)] p-5 md:p-7"
     >
-      <div className="flex flex-col gap-3">
-        <Heading as="h2" size="h3" id="enquiry-title">
-          Tell us about your trip
-        </Heading>
-        {hydrated && (
-          <ol className="flex gap-2" aria-label="Progress">
+      <h2 id="enquiry-title" className="sr-only">
+        Tell us about your trip
+      </h2>
+      {hydrated && (
+        <div className="flex items-center gap-4">
+          <ol className="flex flex-1 gap-2" aria-label="Progress">
             {STEPS.map((s, i) => (
               <li
                 key={s.title}
@@ -181,8 +221,11 @@ export function EnquiryForm({
               </li>
             ))}
           </ol>
-        )}
-      </div>
+          <span aria-hidden="true" className="text-small text-dusk">
+            Step {step} of 3
+          </span>
+        </div>
+      )}
 
       {/* Spam checks (see lib/enquiries.ts). */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -195,16 +238,25 @@ export function EnquiryForm({
       {/* Step 1 — trip basics */}
       <Step n={1} shown={shown(1)} current={hydrated && step === 1} headingRef={stepHeading}>
         {selectedJourney ? (
-          <div className="flex flex-col gap-1.5 border-l-2 border-yellow pl-4">
-            <span className="text-small text-dusk">Starting from this journey</span>
-            <span className="text-body-lg font-medium">{selectedJourney.title}</span>
+          // The journey itself is shown beside the form (SelectedJourney).
+          <>
             <input type="hidden" name="journeySlug" value={selectedJourney.slug} />
-            <Link href="/plan-your-trip" className="self-start text-small underline">
-              Start from a blank enquiry instead
-            </Link>
-          </div>
+            {customise && (
+              <>
+                <input type="hidden" name="customise" value="1" />
+                <Choices
+                  legend="What would you like to change?"
+                  hint="Optional. Choose any that apply; you can tell us more at the end."
+                  name="customiseChanges"
+                  type="checkbox"
+                  options={CUSTOMISE_CHANGES}
+                  error={e.customiseChanges}
+                />
+              </>
+            )}
+          </>
         ) : (
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid gap-x-4 gap-y-5 md:grid-cols-2">
             <Field label="A journey to start from" name="journeySlug" hint="Optional.">
               <select id="journeySlug" name="journeySlug" defaultValue="" className={inputClass}>
                 <option value="">No particular journey</option>
@@ -231,7 +283,7 @@ export function EnquiryForm({
           </div>
         )}
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-x-4 gap-y-5 md:grid-cols-2">
           <Field label="When would you like to go?" name="travelMonth" error={e.travelMonth}>
             <select id="travelMonth" name="travelMonth" defaultValue="" className={inputClass}>
               <option value="">Not sure yet</option>
@@ -267,7 +319,7 @@ export function EnquiryForm({
           required
         />
 
-        <div className="grid grid-cols-2 gap-5 md:max-w-md">
+        <div className="grid max-w-[20rem] grid-cols-2 gap-4">
           <Field label="Adults" name="adults" error={e.adults}>
             <input
               id="adults"
@@ -324,27 +376,29 @@ export function EnquiryForm({
           options={BUDGET_BANDS}
           error={e.budget}
         />
-        <Field label="Travelling from" name="departureCity" hint="Your departure city. Optional.">
-          <input
-            id="departureCity"
-            name="departureCity"
-            autoComplete="address-level2"
-            maxLength={80}
-            className={inputClass}
-          />
-        </Field>
-        <Field label="Your name" name="fullName" error={e.name}>
-          <input
-            id="fullName"
-            name="fullName"
-            autoComplete="name"
-            maxLength={120}
-            required
-            aria-invalid={e.name ? true : undefined}
-            className={inputClass}
-          />
-        </Field>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-x-4 gap-y-5 md:grid-cols-2">
+          <Field label="Your name" name="fullName" error={e.name}>
+            <input
+              id="fullName"
+              name="fullName"
+              autoComplete="name"
+              maxLength={120}
+              required
+              aria-invalid={e.name ? true : undefined}
+              className={inputClass}
+            />
+          </Field>
+          <Field label="Travelling from" name="departureCity" hint="Your departure city. Optional.">
+            <input
+              id="departureCity"
+              name="departureCity"
+              autoComplete="address-level2"
+              maxLength={80}
+              className={inputClass}
+            />
+          </Field>
+        </div>
+        <div className="grid gap-x-4 gap-y-5 md:grid-cols-2">
           <Field
             label="Mobile / WhatsApp"
             name="phone"
@@ -379,7 +433,7 @@ export function EnquiryForm({
           hint="Occasions, mobility needs, places you have already been. Optional."
           error={e.notes}
         >
-          <textarea id="notes" name="notes" rows={4} maxLength={MAX_NOTES} className={inputClass} />
+          <textarea id="notes" name="notes" rows={2} maxLength={MAX_NOTES} className={inputClass} />
         </Field>
         <p className="text-small text-dusk">
           We use these details only to plan your trip and to contact you about it. See our{" "}
@@ -409,13 +463,30 @@ export function EnquiryForm({
             {pending ? "Sending…" : "Send enquiry"}
           </Button>
         )}
-        {hydrated && (
-          <Text size="small" muted as="span">
-            Step {step} of 3
-          </Text>
-        )}
       </div>
     </form>
+  );
+
+  return (
+    <div className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
+      {/* Stays in view beside the form when the screen is tall enough to show all of it. */}
+      <div className="lg:self-start lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-[calc(var(--nav-bottom)+1.5rem)]">
+        {intro}
+        {started ? (
+          <div className="mt-6 flex flex-col gap-7">
+            {startingPointSmall}
+            <EnquiryProgress {...progress} className="hidden lg:block" />
+          </div>
+        ) : (
+          startingPoint
+        )}
+      </div>
+      <div id="enquiry" className="flex min-w-0 scroll-mt-28 flex-col gap-8">
+        {sent ? sentMessage : form}
+        {/* On phones the answers come after the form, so they never push it down. */}
+        {started && <EnquiryProgress {...progress} className="lg:hidden" />}
+      </div>
+    </div>
   );
 }
 
@@ -434,10 +505,14 @@ function Step({
 }) {
   const { title, intro } = STEPS[n - 1]!;
   return (
-    <fieldset data-step={n} hidden={!shown} className="flex flex-col gap-6">
+    <fieldset data-step={n} hidden={!shown} className="flex flex-col gap-5">
       <legend className="sr-only">{title}</legend>
       <div className="flex flex-col gap-1">
-        <h3 ref={current ? headingRef : undefined} tabIndex={-1} className="text-h3 font-title outline-none">
+        <h3
+          ref={current ? headingRef : undefined}
+          tabIndex={-1}
+          className="text-h3 font-title outline-none"
+        >
           {title}
         </h3>
         <p className="text-body text-ink">{intro}</p>
@@ -461,7 +536,7 @@ function Field({
   children: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-1.5">
       <label htmlFor={name} className="text-body font-medium">
         {label}
       </label>
@@ -494,14 +569,14 @@ function Choices({
   required?: boolean;
 }) {
   return (
-    <fieldset className="flex flex-col gap-3" aria-invalid={error ? true : undefined}>
+    <fieldset className="flex flex-col gap-2.5" aria-invalid={error ? true : undefined}>
       <legend className="mb-1 text-body font-medium">{legend}</legend>
       {hint && <p className="-mt-2 text-small text-dusk">{hint}</p>}
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="flex flex-wrap gap-2">
         {options.map(([value, label], i) => (
           <label
             key={value}
-            className="flex cursor-pointer items-center gap-3 rounded-input border-[1.5px] border-cloud px-4 py-3 text-body transition-colors has-[:checked]:border-pine has-[:checked]:bg-yellow-tint"
+            className="flex cursor-pointer items-center gap-2 rounded-input border-[1.5px] border-cloud px-3 py-2.5 text-[0.9375rem] transition-colors has-[:checked]:border-pine has-[:checked]:bg-yellow-tint"
           >
             <input
               type={type}

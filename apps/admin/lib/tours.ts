@@ -1,9 +1,18 @@
 // Tour application service for the admin: form input → domain validation → repository.
 // Keeps business rules out of React components (CLAUDE.md request flow).
-import { slugify, validateTour, type PublishAction, type TourInput } from "@norush/domain";
 import {
+  copyOfTour,
+  slugify,
+  validateTour,
+  type PublishAction,
+  type TourInput,
+  type ValidTour,
+} from "@norush/domain";
+import {
+  type AdminTourRecord,
   createTourDraft,
   getTourForEdit,
+  listTourSlugs,
   nextJourneyNumber,
   saveTour,
   setTourStatus,
@@ -32,6 +41,7 @@ export function tourInputFromForm(fd: FormData): TourInput {
     whoItsFor: text(fd, "whoItsFor"),
     whatsIncluded: text(fd, "whatsIncluded"),
     whatsExcluded: text(fd, "whatsExcluded"),
+    tourTypes: fd.getAll("tourTypes").map(String),
     priceAmount: text(fd, "priceAmount"),
     priceCurrency: text(fd, "priceCurrency"),
     priceBasis: text(fd, "priceBasis"),
@@ -100,6 +110,84 @@ export async function createTour(fd: FormData): Promise<{ id: string } | FormSta
         pacingSummary: v.pacingSummary,
       }),
     };
+  } catch (error) {
+    return repositoryFailure(error);
+  }
+}
+
+/** A stored tour as the validated shape the repository saves. */
+function storedTour(t: AdminTourRecord): ValidTour {
+  return {
+    title: t.title,
+    slug: t.slug,
+    journeyNumber: t.journeyNumber,
+    durationDays: t.durationDays,
+    paceLabel: t.paceLabel,
+    bestSeason: t.bestSeason,
+    shortDescription: t.shortDescription,
+    pacingSummary: t.pacingSummary,
+    regions: t.regions,
+    summary: t.summary,
+    whyThisJourney: t.whyThisJourney,
+    pacingPoints: t.pacingPoints,
+    highlights: t.highlights,
+    waysToTailor: t.waysToTailor,
+    whoItsFor: t.whoItsFor,
+    whatsIncluded: t.whatsIncluded,
+    whatsExcluded: t.whatsExcluded,
+    tourTypes: t.tourTypes,
+    price:
+      t.priceAmount && t.priceCurrency
+        ? {
+            amount: t.priceAmount,
+            currency: t.priceCurrency,
+            basis: t.priceBasis,
+            note: t.priceNote,
+          }
+        : null,
+    sellingModes: t.sellingModes as ValidTour["sellingModes"],
+    featured: t.featured,
+    heroMediaId: t.heroMediaId,
+    heroVideoId: t.heroVideoId,
+    primaryDestinationId: t.primaryDestinationId,
+    seoTitle: t.seoTitle,
+    seoDescription: t.seoDescription,
+    lastReviewedAt: t.lastReviewedAt,
+    reviewedBy: t.reviewedBy,
+    route: t.route,
+    itinerary: t.itinerary,
+    notes: t.notes,
+    faqs: t.faqs,
+    experiences: t.experiences,
+    stays: t.stays,
+  };
+}
+
+/**
+ * Duplicates a tour (owner request, 23 December 2026): a new draft with all of its content, which
+ * stays off the website until someone publishes it. Returns the copy's id.
+ */
+export async function duplicateTour(id: string): Promise<{ id: string } | FormState> {
+  await requirePermission("content.edit");
+  const db = await staffDb();
+  const source = await getTourForEdit(db, id);
+  if (!source) return { message: "That tour no longer exists." };
+  const [journeyNumber, slugs] = await Promise.all([nextJourneyNumber(db), listTourSlugs(db)]);
+  const copy = copyOfTour(storedTour(source), { journeyNumber, takenSlugs: new Set(slugs) });
+  try {
+    // Created as a draft first, then filled with the whole tour in one transaction.
+    const copyId = await createTourDraft(db, {
+      title: copy.title,
+      slug: copy.slug,
+      journeyNumber: copy.journeyNumber,
+      durationDays: copy.durationDays,
+      paceLabel: copy.paceLabel,
+      bestSeason: copy.bestSeason,
+      shortDescription: copy.shortDescription,
+      pacingSummary: copy.pacingSummary,
+    });
+    await saveTour(db, copyId, copy);
+    return { id: copyId };
   } catch (error) {
     return repositoryFailure(error);
   }

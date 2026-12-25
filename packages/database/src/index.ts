@@ -25,6 +25,7 @@ export {
   getTourForEdit,
   listDestinationOptions,
   listToursForAdmin,
+  listTourSlugs,
   nextJourneyNumber,
   saveTour,
   setTourStatus,
@@ -68,6 +69,14 @@ export type {
   AdminExperienceRecord,
   UsedBy,
 } from "./repositories/admin-library";
+export {
+  getAccommodationResearch,
+  listAccommodationPhotos,
+} from "./repositories/accommodation-research";
+export type {
+  AccommodationPhoto,
+  AccommodationResearch,
+} from "./repositories/accommodation-research";
 export {
   createIncomingUpload,
   createMediaFolder,

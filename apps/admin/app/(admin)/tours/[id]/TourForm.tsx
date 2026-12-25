@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, type ReactNode } from "react";
 import type { AdminTourRecord, Option } from "@norush/database";
+import { TOUR_TYPES } from "@norush/domain";
 import { Button } from "@norush/ui";
 import {
   CheckboxField,
@@ -50,6 +51,11 @@ export function TourForm({
   const onSubmit = useSubmitWithoutReset(action);
   const { dirty, formRef } = useUnsavedChanges(state);
   const e = state.errors ?? {};
+  // The places to stay by name ("Leh: Grand Dragon" → "Grand Dragon"), suggested for each day.
+  const stayNames = accommodations.map((a) => ({
+    id: a.id,
+    label: a.label.replace(/^[^:]*:\s*/, ""),
+  }));
   const tabs: FormTab[] = [
     {
       id: "basics",
@@ -64,6 +70,7 @@ export function TourForm({
         "shortDescription",
         "pacingSummary",
         "sellingModes",
+        "tourTypes",
       ],
     },
     { id: "page", label: "Journey page" },
@@ -189,13 +196,13 @@ export function TourForm({
                 <span className="text-small font-medium">Selling modes</span>
                 <div className="flex flex-wrap gap-5">
                   <CheckboxField
-                    label="FIT (private, tailored)"
+                    label="Private journey (FIT, any dates)"
                     name="sellingModes"
                     value="FIT"
                     defaultChecked={tour.sellingModes.includes("FIT")}
                   />
                   <CheckboxField
-                    label="Fixed departure"
+                    label="Group departure (fixed dates)"
                     name="sellingModes"
                     value="FIXED_DEPARTURE"
                     defaultChecked={tour.sellingModes.includes("FIXED_DEPARTURE")}
@@ -204,6 +211,24 @@ export function TourForm({
                 {e.sellingModes && (
                   <p className="text-small text-terracotta-deep">{e.sellingModes}</p>
                 )}
+              </div>
+              <div className="flex flex-col gap-2">
+                <span className="text-small font-medium">Type of journey</span>
+                <div className="flex flex-wrap gap-x-5 gap-y-3">
+                  {TOUR_TYPES.map(([value, label]) => (
+                    <CheckboxField
+                      key={value}
+                      label={label}
+                      name="tourTypes"
+                      value={value}
+                      defaultChecked={tour.tourTypes.includes(value)}
+                    />
+                  ))}
+                </div>
+                <p className="text-small text-dusk">
+                  For the Journeys page filter. Tick all that fit.
+                </p>
+                {e.tourTypes && <p className="text-small text-terracotta-deep">{e.tourTypes}</p>}
               </div>
               <CheckboxField
                 label="Featured on the homepage"
@@ -298,21 +323,78 @@ export function TourForm({
                 errors={e}
                 columns={[
                   { key: "day_number", label: "Day", kind: "number", span: 2 },
-                  { key: "title", label: "Title", span: 6 },
-                  { key: "location", label: "Location", span: 4 },
+                  { key: "title", label: "Title", span: 6, placeholder: "e.g. Arrival in Leh" },
+                  { key: "location", label: "Location", span: 4, placeholder: "e.g. Leh" },
+                  {
+                    key: "subtitle",
+                    label: "Subtitle (optional)",
+                    span: 12,
+                    placeholder: "e.g. First breath of the Himalayas",
+                  },
                   { key: "description", label: "Description", kind: "textarea", span: 12 },
+                  {
+                    key: "media_id",
+                    label: "Photo (optional)",
+                    kind: "image",
+                    library,
+                    span: 12,
+                  },
+                  { key: "distance", label: "Distance", span: 3, placeholder: "e.g. 120 km" },
+                  {
+                    key: "travel_time",
+                    label: "Travel time",
+                    span: 3,
+                    placeholder: "e.g. 4–5 hrs",
+                  },
+                  {
+                    key: "altitude_m",
+                    label: "Altitude (metres)",
+                    span: 3,
+                    placeholder: "e.g. 3500",
+                    hint: "The website also shows feet.",
+                  },
+                  {
+                    key: "stay",
+                    label: "Hotel / stay",
+                    kind: "suggest",
+                    options: stayNames,
+                    span: 3,
+                    placeholder: "Pick or type",
+                    hint: "Pick a place to stay, or type a new name.",
+                  },
+                  { key: "meal_b", label: "Breakfast", kind: "checkbox", span: 2 },
+                  { key: "meal_l", label: "Lunch", kind: "checkbox", span: 2 },
+                  { key: "meal_d", label: "Dinner", kind: "checkbox", span: 2 },
                 ]}
                 initialRows={tour.itinerary.map((d) => ({
                   day_number: String(d.dayNumber),
                   title: d.title,
                   location: d.location,
+                  subtitle: d.subtitle ?? "",
                   description: d.description,
+                  media_id: d.mediaId ?? "",
+                  distance: d.distance ?? "",
+                  travel_time: d.travelTime ?? "",
+                  altitude_m: d.altitudeM === null ? "" : String(d.altitudeM),
+                  stay: d.stay ?? "",
+                  meal_b: d.meals.includes("B") ? "true" : "",
+                  meal_l: d.meals.includes("L") ? "true" : "",
+                  meal_d: d.meals.includes("D") ? "true" : "",
                 }))}
                 newRow={(rows) => ({
                   day_number: String(rows.length + 1),
                   title: "",
                   location: "",
+                  subtitle: "",
                   description: "",
+                  media_id: "",
+                  distance: "",
+                  travel_time: "",
+                  altitude_m: "",
+                  stay: "",
+                  meal_b: "",
+                  meal_l: "",
+                  meal_d: "",
                 })}
               />
             </FormSection>

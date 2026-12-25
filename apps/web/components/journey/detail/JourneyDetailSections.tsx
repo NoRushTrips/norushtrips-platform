@@ -1,23 +1,33 @@
-// Journey page, V1 redesign (docs/05_NORUSH_WEBSITE_V1_GUIDELINES.md §6–7). The hero (breadcrumb,
-// title, facts, gallery) runs full width; then the section menu and the Overview and Itinerary
-// beside the trip card, which stops at the end of the itinerary; then full-width sections and the
-// closing section. Every block renders from typed JourneyDetail data; nothing here is
-// journey-specific. Sections without content are left out.
+// Journey page, V1 redesign (docs/05_NORUSH_WEBSITE_V1_GUIDELINES.md §6–7), in the same look as the
+// destination page (owner decision, 17 December 2026). The full-screen photo hero and the
+// breadcrumb; then the section menu and the Overview and Itinerary beside the trip card, which
+// stops at the end of the itinerary; then full-width sections and the closing section. Every block
+// renders from typed JourneyDetail data; nothing here is journey-specific. Sections without content
+// are left out.
 import Image from "next/image";
 import Link from "next/link";
-import { Container } from "@norush/ui";
+import { Container, buttonClasses, cn } from "@norush/ui";
 import { formatDate, formatMoney, plural } from "@/lib/format";
 import { getBusiness } from "@/lib/business";
 import { whatsAppLink } from "@/lib/contact";
 import { absoluteUrl } from "@/lib/seo";
 import { ClosingCta } from "../../site/ClosingCta";
 import { PlanThisJourneyCta } from "../../site/Cta";
-import { QuestionList } from "../../site/QuestionList";
+import { customiseHref } from "../../site/navigation";
+import { QuestionSection } from "../../site/QuestionSection";
+import { WhatsAppIcon } from "../../site/WhatsAppIcon";
 import { DetailBlock, sectionText } from "../../detail/DetailBlock";
-import { MustKnowBlock, VisaBlock, hasMustKnow, hasVisa } from "../../detail/TravelInfo";
+import { NumberedList } from "../../detail/NumberedList";
+import { PhotoCard } from "../../detail/PhotoCard";
+import { PhotoHero, type HeroFact } from "../../detail/PhotoHero";
+import { SplitSection, SubHeading, TwoToneTitle } from "../../detail/SplitSection";
+import { VisaPart, goodToKnowItems, hasVisa } from "../../detail/TravelInfo";
 import type { JourneyDetail, JourneyImage } from "../types";
 import { ExpandAll } from "./ExpandAll";
+import { MomentsRow } from "./MomentsRow";
+import { PhotoGallery, type GalleryPhoto } from "./PhotoGallery";
 import { PriceHelp } from "./PriceHelp";
+import { RevealBar } from "./RevealBar";
 
 type Props = { journey: JourneyDetail };
 
@@ -26,41 +36,20 @@ const journeyNo = (n: number) => String(n).padStart(2, "0");
 // Small spaced capitals (docs/05 §4): itinerary details and list labels.
 const capsClass = "text-[0.75rem] font-bold tracking-[0.16em] text-caps uppercase";
 
-/**
- * Section headings: plain, naming the destination and length where people search for them
- * ("10-day Japan itinerary"), but not in every heading. Menu labels stay short.
- */
+/** The destination's name, for headings. */
 const where = (journey: JourneyDetail) => journey.geography.destination.trim();
-export const journeyHeadings = {
-  overview: (j: JourneyDetail) =>
-    where(j) ? `What makes this ${where(j)} journey special` : "What makes this journey special",
-  highlights: "Moments you’ll remember",
-  itinerary: (j: JourneyDetail) =>
-    `Your ${j.duration}-day ${where(j) ? `${where(j)} ` : ""}itinerary, day by day`,
-  included: (j: JourneyDetail) =>
-    j.whatsExcluded.length > 0 ? "What’s included, and what’s not" : "What’s included",
-  experiences: "Experiences we’ve chosen for you",
-  visa: (j: JourneyDetail) =>
-    where(j)
-      ? `Do Indian passport holders need a visa for ${where(j)}?`
-      : "Visa for Indian passport holders",
-  mustKnow: (j: JourneyDetail) =>
-    where(j) ? `Good to know before you go to ${where(j)}` : "Good to know before you go",
-  pacing: "Why we’ve paced it this way",
-  questions: (j: JourneyDetail) =>
-    where(j)
-      ? `Your questions about travelling in ${where(j)}`
-      : "Your questions about this journey",
-  booking: "How booking works",
-};
 
 /** Nights across the route, and stays and moves between them. */
 function routeFacts(journey: JourneyDetail) {
   const nights = journey.route.reduce((sum, stop) => sum + stop.nights, 0);
   const stays = journey.route.length;
   return {
-    length: nights > 0 ? `${plural(journey.duration, "day")}, ${plural(nights, "night")}` : plural(journey.duration, "day"),
-    stays: stays > 0 ? `${plural(stays, "stay")}, ${plural(Math.max(stays - 1, 0), "move")}` : undefined,
+    length:
+      nights > 0
+        ? `${plural(journey.duration, "day")}, ${plural(nights, "night")}`
+        : plural(journey.duration, "day"),
+    stays:
+      stays > 0 ? `${plural(stays, "stay")}, ${plural(Math.max(stays - 1, 0), "move")}` : undefined,
   };
 }
 
@@ -82,11 +71,12 @@ export function journeySections(journey: JourneyDetail): { id: string; label: st
       show: journey.whatsIncluded.length > 0 || journey.whatsExcluded.length > 0,
     },
     { id: "experiences", label: "Experiences", show: journey.experiences.length > 0 },
-    { id: "visa", label: "Visa", show: hasVisa(journey.travel) },
+    { id: "photos", label: "Photos", show: galleryPhotos(journey).length >= MIN_GALLERY },
     {
       id: "must-know",
       label: "Good to know",
-      show: hasMustKnow(journey.travel, journey.goodToKnow) || Boolean(journey.lastReviewedAt),
+      show:
+        hasVisa(journey.travel) || goodToKnowItems(journey.travel, journey.goodToKnow).length > 0,
     },
     { id: "questions", label: "FAQ", show: journey.faqs.length > 0 },
     { id: "booking", label: "Booking", show: true },
@@ -95,7 +85,7 @@ export function journeySections(journey: JourneyDetail): { id: string; label: st
     .map(({ id, label }) => ({ id, label }));
 }
 
-/** Hero: breadcrumb, title, the fact row and the gallery (the first focus). */
+/** Hero: the photograph, with the title, the short description and the fact row over it. */
 export function JourneyHero({ journey }: Props) {
   const { length, stays } = routeFacts(journey);
   const facts = [
@@ -103,133 +93,204 @@ export function JourneyHero({ journey }: Props) {
     { label: "Stays", value: stays },
     { label: "Best time", value: journey.bestSeason },
     { label: "Pace", value: journey.paceLabel },
-  ].filter((f): f is { label: string; value: string } => Boolean(f.value));
-  // The gallery: the hero photograph large, and up to two experience photographs beside it.
-  const side = journey.experiences
-    .map((e) => e.image)
-    .filter((img): img is JourneyImage => Boolean(img))
-    .slice(0, 2);
+  ].filter((f): f is HeroFact => Boolean(f.value));
 
   return (
-    <section aria-labelledby="journey-title" className="bg-white">
-      <Container className="pt-5 lg:pt-7">
-        <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.875rem] text-dusk">
-            <li>
-              <Link href="/" className="inline-flex min-h-11 items-center transition-colors hover:text-ink">
-                Home
-              </Link>
-            </li>
-            <Chevron />
-            <li>
-              <Link href="/journeys" className="inline-flex min-h-11 items-center transition-colors hover:text-ink">
-                Journeys
-              </Link>
-            </li>
-            <Chevron />
-            <li aria-current="page">{journey.title}</li>
-          </ol>
-        </nav>
-        <h1 id="journey-title" className="mt-1 text-h1 font-headline">
-          {journey.title}
-        </h1>
-        {facts.length > 0 && (
-          <dl className="mt-5 grid grid-cols-2 border-y border-cloud md:grid-cols-4">
-            {facts.map((f, i) => (
-              <div
-                key={f.label}
-                className={`grid content-start gap-0.5 py-3 pr-4 ${i % 2 === 1 ? "border-l border-cloud pl-4" : ""} ${i > 1 ? "border-t border-cloud md:border-t-0" : ""} md:border-l md:pl-4 md:first:border-l-0 md:first:pl-0`}
+    <PhotoHero
+      titleId="journey-title"
+      title={journey.title}
+      image={journey.heroImage}
+      facts={facts}
+      crumbs={[{ label: "Journeys", href: "/journeys" }, { label: journey.title }]}
+    >
+      {journey.shortDescription && (
+        <p className="mt-4 max-w-[40em] text-body-lg">{journey.shortDescription}</p>
+      )}
+    </PhotoHero>
+  );
+}
+
+/** The promises in the talk strip, ticked. DRAFT copy. */
+const talkPoints = ["Customisable pace", "Private trips", "Direct designer support"];
+
+/**
+ * "Prefer to talk?" right after the hero (owner decisions, 18 December 2026: option B, with yellow
+ * ticks). Pale yellow: the offer and three promises on the left; on the right the message people
+ * will send, drawn as a WhatsApp bubble, and Start this chat on the brand yellow. Without a WhatsApp number in Business
+ * identity it offers email instead, without the bubble; with neither it is left out.
+ */
+export async function JourneyTalkStrip({ journey }: Props) {
+  const business = await getBusiness();
+  const whatsapp = whatsAppLink(
+    `Hi NoRush, I have a question about ${journey.title}: ${absoluteUrl(`/journeys/${journey.slug}`)}`,
+    business.whatsapp,
+  );
+  const href = whatsapp ?? (business.email ? `mailto:${business.email}` : undefined);
+  if (!href) return null;
+
+  return (
+    <section
+      aria-labelledby="talk-title"
+      className="mt-4 flex flex-col gap-6 rounded-[1.25rem] bg-yellow-tint px-6 py-6 md:flex-row md:items-center md:justify-between md:gap-10 md:px-9 lg:mb-3"
+    >
+      <div className="flex flex-col gap-1">
+        <h2 id="talk-title" className="text-[1.25rem] leading-snug font-bold tracking-[-0.02em]">
+          Prefer to talk? Speak to our trip designers.
+        </h2>
+        <p className="text-[0.9375rem] leading-[1.5] text-ink">
+          Ask about the stays, the dates or changing the plan. We’ll help you shape it.
+        </p>
+        <ul className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1.5 text-[0.9375rem] font-semibold">
+          {talkPoints.map((point) => (
+            <li key={point} className="flex items-center gap-2">
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="size-3.5 shrink-0 text-yellow"
               >
-                <dt className="text-small text-dusk">{f.label}</dt>
-                <dd className="text-body font-bold tracking-[-0.02em]">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <div
-          className={`mt-4 grid gap-3 md:h-[clamp(320px,calc(100svh-360px),600px)] ${side.length > 0 ? "md:grid-cols-[2fr_1fr] md:grid-rows-2" : ""}`}
-        >
-          <GalleryPhoto image={journey.heroImage} priority className={side.length > 0 ? "md:row-span-2" : ""} sizes="(min-width: 768px) 66vw, 100vw" />
-          {side.map((image) => (
-            <GalleryPhoto key={image.src} image={image} sizes="(min-width: 768px) 33vw, 100vw" className="hidden md:block" />
+                <path d="M3 8.5l3.2 3.2L13 4.5" />
+              </svg>
+              {point}
+            </li>
           ))}
-        </div>
-      </Container>
+        </ul>
+      </div>
+      <div className="flex shrink-0 flex-col items-start gap-2.5 md:w-[20.5rem] md:items-end">
+        {whatsapp && (
+          // A picture of the message, so it is clear what happens next; the link below sends it.
+          <p
+            aria-hidden="true"
+            className="rounded-[0.875rem] rounded-br-[0.25rem] bg-[#DCF8C6] px-3.5 pt-2.5 pb-2 text-[0.90625rem] leading-[1.4] shadow-[0_1px_2px_rgb(0_0_0/0.12)]"
+          >
+            Hi NoRush, I have a question about <b>{journey.title}</b>
+            <span className="mt-0.5 block text-right text-[0.6875rem] text-[#5d7a6b]">✓✓</span>
+          </p>
+        )}
+        <a
+          href={href}
+          {...(whatsapp
+            ? { target: "_blank", rel: "noopener noreferrer", "data-whatsapp-inline": true }
+            : {})}
+          className={buttonClasses("primary")}
+        >
+          {whatsapp && <WhatsAppIcon className="size-5" />}
+          {whatsapp ? "Start this chat" : "Email us"}
+          {whatsapp && <span className="sr-only"> on WhatsApp (opens in a new tab)</span>}
+        </a>
+        <small className="text-[0.8125rem] text-dusk">We reply within 1 working day.</small>
+      </div>
     </section>
   );
 }
 
-function Chevron() {
-  return (
-    <li aria-hidden="true">
-      <svg viewBox="0 0 6 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-2.5 w-1.5 opacity-60">
-        <path d="M1 1l4 4-4 4" />
-      </svg>
-    </li>
-  );
-}
-
-function GalleryPhoto({
-  image,
-  sizes,
-  priority,
-  className = "",
-}: {
-  image: JourneyImage;
-  sizes: string;
-  priority?: boolean;
-  className?: string;
-}) {
-  return (
-    <figure className={`relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-mist md:aspect-auto ${className}`}>
-      <Image
-        src={image.src}
-        alt={image.alt}
-        fill
-        priority={priority}
-        sizes={sizes}
-        unoptimized={image.src.endsWith(".svg")}
-        className="object-cover"
-      />
-    </figure>
-  );
-}
-
-/** Overview: the summary in full, then who it's for. */
+/**
+ * Overview, beside the trip card (so one column, no postcard; owner decision, 17 December 2026):
+ * about the journey, why it is paced this way, then the moments to remember as photo cards.
+ */
 export function JourneyOverview({ journey }: Props) {
+  const { summary, whoItsFor, whyThisJourney: why, highlights } = journey;
   return (
-    <DetailBlock id="overview" title={journeyHeadings.overview(journey)}>
-      <div className="flex flex-col gap-3">
-        {journey.summary.map((paragraph) => (
-          <p key={paragraph} className={sectionText.body}>
-            {paragraph}
-          </p>
-        ))}
+    <DetailBlock
+      id="overview"
+      title={<TwoToneTitle end="the NoRush way.">{journey.title}</TwoToneTitle>}
+    >
+      <div className="flex flex-col gap-10">
+        {(summary.length > 0 || whoItsFor) && (
+          <div className="flex flex-col gap-3">
+            <SubHeading>About this journey</SubHeading>
+            {summary.map((paragraph) => (
+              <p key={paragraph} className={sectionText.body}>
+                {paragraph}
+              </p>
+            ))}
+            {whoItsFor && (
+              <p className={sectionText.body}>
+                <span className="font-bold">Who it’s for: </span>
+                {whoItsFor}
+              </p>
+            )}
+          </div>
+        )}
+        {(why.body || why.pacingPoints.length > 0) && (
+          <div className="flex flex-col gap-3">
+            <SubHeading>Why we’ve paced it this way</SubHeading>
+            {why.body && <p className={sectionText.body}>{why.body}</p>}
+            {why.pacingPoints.length > 0 && (
+              <ul className="mt-1 flex flex-wrap gap-2">
+                {why.pacingPoints.map((p) => (
+                  <li
+                    key={p}
+                    className="rounded-full bg-mist px-3.5 py-1.5 text-[0.875rem] font-semibold text-pine"
+                  >
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+        {highlights.length > 0 && (
+          <div className="flex flex-col gap-4">
+            <SubHeading>Moments you’ll remember</SubHeading>
+            <MomentCards journey={journey} />
+          </div>
+        )}
       </div>
-      {journey.whoItsFor && (
-        <div className="flex flex-col gap-1.5">
-          <p className={capsClass}>Who it’s for</p>
-          <p className={sectionText.body}>{journey.whoItsFor}</p>
-        </div>
-      )}
     </DetailBlock>
   );
 }
 
-/** Highlights: what makes the journey, inside the Overview's part of the page. */
-export function JourneyHighlights({ journey }: Props) {
-  if (journey.highlights.length === 0) return null;
+/** The journey's photos for the moment cards: experiences first, then the destination and hero. */
+function momentPhotos(journey: JourneyDetail): JourneyImage[] {
+  const all = [
+    ...journey.experiences.flatMap((e) => (e.image ? [e.image] : [])),
+    ...(journey.destinationImage ? [journey.destinationImage] : []),
+    journey.heroImage,
+  ];
+  return all.filter((p, i) => all.findIndex((q) => q.src === p.src) === i);
+}
+
+/**
+ * Moments you'll remember as cards (owner decision, 23 December 2026): a photo above each moment's
+ * title, two in view beside the trip card, moved along by "Next moment" or a swipe. Moments have
+ * no photo of their own in the admin yet, so the journey's photos stand in, repeating when there
+ * are fewer photos than moments.
+ */
+function MomentCards({ journey }: Props) {
+  const { highlights } = journey;
+  const photos = momentPhotos(journey);
   return (
-    <DetailBlock id="highlights" title={journeyHeadings.highlights}>
-      <ul className="grid gap-x-10 md:grid-cols-2">
-        {journey.highlights.map((h) => (
-          <li key={h} className={`flex gap-3.5 border-t border-cloud py-3.5 ${sectionText.body}`}>
-            <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-yellow" />
-            {h}
+    <MomentsRow count={highlights.length} perRow={2}>
+      {highlights.map((title, i) => {
+        // The hero photo is always there, so photos is never empty.
+        const photo = photos[i % photos.length]!;
+        return (
+          <li
+            key={title}
+            className="flex w-[82%] shrink-0 snap-start flex-col gap-4 rounded-[1rem] bg-mist p-4 sm:w-[calc((100%-1.5rem)/2)]"
+          >
+            <div className="relative aspect-[3/2] overflow-hidden rounded-[0.875rem] bg-cloud">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 80vw"
+                unoptimized={photo.src.endsWith(".svg")}
+                className="object-cover"
+              />
+            </div>
+            <h3 className="px-1 pb-1 text-[1.0625rem] leading-snug font-semibold tracking-[-0.015em]">
+              {title}
+            </h3>
           </li>
-        ))}
-      </ul>
-    </DetailBlock>
+        );
+      })}
+    </MomentsRow>
   );
 }
 
@@ -238,9 +299,18 @@ export function JourneyInclusions({ journey }: Props) {
   const { whatsIncluded, whatsExcluded } = journey;
   if (whatsIncluded.length === 0 && whatsExcluded.length === 0) return null;
   return (
-    <DetailBlock id="included" title={journeyHeadings.included(journey)}>
+    <DetailBlock
+      id="included"
+      title={
+        <TwoToneTitle end={whatsExcluded.length > 0 ? "and what’s not." : "in your trip."}>
+          What’s included
+        </TwoToneTitle>
+      }
+    >
       <div className="grid gap-x-16 gap-y-9 md:grid-cols-2">
-        {whatsIncluded.length > 0 && <InclusionList title="Included" items={whatsIncluded} included />}
+        {whatsIncluded.length > 0 && (
+          <InclusionList title="Included" items={whatsIncluded} included />
+        )}
         {whatsExcluded.length > 0 && (
           <InclusionList title="Not included" items={whatsExcluded} included={false} />
         )}
@@ -263,8 +333,15 @@ function InclusionList({
       <h3 className={`border-b border-cloud pb-3 ${capsClass}`}>{title}</h3>
       <ul>
         {items.map((item) => (
-          <li key={item} className={`grid grid-cols-[1rem_minmax(0,1fr)] gap-3.5 border-b border-cloud py-3.5 ${sectionText.body}`}>
-            <svg aria-hidden="true" viewBox="0 0 16 16" className={`mt-1 size-4 ${included ? "text-green" : "text-red"}`}>
+          <li
+            key={item}
+            className={`grid grid-cols-[1rem_minmax(0,1fr)] gap-3.5 border-b border-cloud py-3.5 ${sectionText.body}`}
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              className={`mt-1 size-4 ${included ? "text-green" : "text-red"}`}
+            >
               <path
                 d={included ? "M2.5 8.5l3.5 3.5L13.5 4" : "M3.5 8h9"}
                 fill="none"
@@ -285,13 +362,80 @@ function InclusionList({
   );
 }
 
+const MEAL_NAMES: Record<string, string> = { B: "Breakfast", L: "Lunch", D: "Dinner" };
+const altitudeFormat = new Intl.NumberFormat("en-GB");
+
+/** "3,500 m (11,483 ft)": metres as entered, and feet for those who think in feet. */
+const altitudeText = (metres: number) =>
+  `${altitudeFormat.format(metres)} m (${altitudeFormat.format(Math.round(metres * 3.28084))} ft)`;
+
+/**
+ * An open itinerary day (owner request, 23 December 2026): the subtitle, the description, then the
+ * day's facts (distance, travel time, altitude, stay, meals), with its photo beside them on wide
+ * screens and below on phones. Anything not filled in is left out.
+ */
+function DayDetails({ day }: { day: JourneyDetail["itinerary"][number] }) {
+  const facts = [
+    { label: "Distance", value: day.distance },
+    { label: "Travel time", value: day.travelTime },
+    { label: "Altitude", value: day.altitudeM ? altitudeText(day.altitudeM) : undefined },
+    { label: "Stay", value: day.stay },
+    {
+      label: "Meals",
+      value: day.meals.length > 0 ? day.meals.map((m) => MEAL_NAMES[m] ?? m).join(", ") : undefined,
+    },
+  ].filter((f): f is { label: string; value: string } => Boolean(f.value));
+
+  return (
+    <div
+      className={cn(
+        "mb-6 ml-[3.625rem] grid gap-5 border-l-2 border-yellow/45 pl-4 md:ml-[5.25rem] md:pr-14 md:pl-[1.375rem]",
+        day.image && "lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-8",
+      )}
+    >
+      <div className={`flex flex-col gap-3 ${sectionText.measure}`}>
+        {day.subtitle && (
+          <p className="text-[1.0625rem] leading-snug font-semibold tracking-[-0.01em]">
+            {day.subtitle}
+          </p>
+        )}
+        <p className={sectionText.body}>{day.description}</p>
+        {facts.length > 0 && (
+          <dl className="mt-2 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-cloud pt-4 sm:grid-cols-3">
+            {facts.map((f) => (
+              <div key={f.label}>
+                <dt className="text-[0.78125rem] text-dusk">{f.label}</dt>
+                <dd className="text-[0.90625rem] leading-snug font-bold tracking-[-0.015em]">
+                  {f.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+      {day.image && (
+        <div className="relative aspect-[3/2] self-start overflow-hidden rounded-[0.875rem] bg-mist">
+          <Image
+            src={day.image.src}
+            alt={day.image.alt}
+            fill
+            sizes="(min-width: 1024px) 18rem, 80vw"
+            unoptimized={day.image.src.endsWith(".svg")}
+            className="object-cover"
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
 /** Itinerary: the numbered day list (docs/05 §6), with an "Open all days" control. */
 export function JourneyItinerary({ journey }: Props) {
   const { route, itinerary } = journey;
   if (route.length === 0 && itinerary.length === 0) return null;
   const nights = route.reduce((sum, stop) => sum + stop.nights, 0);
+  // The days are in the title.
   const summary = [
-    plural(journey.duration, "day"),
     nights > 0 && plural(nights, "night"),
     route.length > 0 && plural(route.length, "stay"),
   ]
@@ -299,7 +443,15 @@ export function JourneyItinerary({ journey }: Props) {
     .join(" · ");
 
   return (
-    <DetailBlock id="itinerary" title={journeyHeadings.itinerary(journey)} intro={summary}>
+    <DetailBlock
+      id="itinerary"
+      title={
+        <TwoToneTitle end={where(journey) ? `in ${where(journey)}.` : "day by day."}>
+          Your {plural(journey.duration, "day")}
+        </TwoToneTitle>
+      }
+      intro={summary}
+    >
       {itinerary.length > 0 && (
         <div className="flex flex-col gap-4">
           <ExpandAll targetId="itinerary-days" />
@@ -334,9 +486,7 @@ export function JourneyItinerary({ journey }: Props) {
                       <path d="M2.5 5l4.5 4.5L11.5 5" />
                     </svg>
                   </summary>
-                  <p className={`mb-6 ml-[3.625rem] border-l-2 border-yellow/45 pl-4 md:mb-6 md:ml-[5.25rem] md:pr-14 md:pl-[1.375rem] ${sectionText.body} ${sectionText.measure}`}>
-                    {d.description}
-                  </p>
+                  <DayDetails day={d} />
                 </details>
               </li>
             ))}
@@ -347,89 +497,117 @@ export function JourneyItinerary({ journey }: Props) {
   );
 }
 
-/** Experiences */
+/** Experiences, as cards in the home page's postcard frame. */
 export function JourneyExperiences({ journey }: Props) {
   if (journey.experiences.length === 0) return null;
   return (
-    <DetailBlock id="experiences" title={journeyHeadings.experiences}>
-      <ul className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+    <DetailBlock
+      id="experiences"
+      title={<TwoToneTitle end="chosen for you.">Experiences</TwoToneTitle>}
+    >
+      <ul className="mt-2 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {journey.experiences.map((e) => (
-          <li key={e.title} className="flex flex-col gap-3.5">
-            {e.image && (
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-mist">
-                <Image
-                  src={e.image.src}
-                  alt={e.image.alt}
-                  fill
-                  sizes="(min-width: 1024px) 28vw, (min-width: 640px) 50vw, 100vw"
-                  unoptimized={e.image.src.endsWith(".svg")}
-                  className="object-cover"
-                />
-              </div>
-            )}
-            <h3 className="text-[1.1875rem] font-bold tracking-[-0.02em]">{e.title}</h3>
-            <p className={sectionText.body}>{e.description}</p>
-          </li>
+          <PhotoCard
+            key={e.title}
+            image={e.image}
+            title={e.title}
+            text={e.description}
+            sizes="(min-width: 1024px) 28vw, (min-width: 640px) 50vw, 100vw"
+          />
         ))}
       </ul>
     </DetailBlock>
   );
 }
 
-/** Visa rules for Indian passport holders, from the primary destination. */
-export function JourneyVisa({ journey }: Props) {
-  return <VisaBlock id="visa" title={journeyHeadings.visa(journey)} travel={journey.travel} />;
+/** The gallery shows only when the journey has at least this many photos. */
+const MIN_GALLERY = 3;
+
+/**
+ * Every distinct photo the journey has, for the gallery: the hero, the experiences (captioned with
+ * their names), then the destination. There is no gallery field in the admin (owner decision,
+ * 23 December 2026: existing photos only).
+ */
+function galleryPhotos(journey: JourneyDetail): GalleryPhoto[] {
+  const all: GalleryPhoto[] = [
+    { ...journey.heroImage, caption: journey.title },
+    ...journey.experiences.flatMap((e) => (e.image ? [{ ...e.image, caption: e.title }] : [])),
+    ...(journey.destinationImage
+      ? [{ ...journey.destinationImage, caption: where(journey) || undefined }]
+      : []),
+  ];
+  return all.filter((p, i) => all.findIndex((q) => q.src === p.src) === i);
 }
 
-/** Good to know: this journey's notes, the destination's points by topic, then the review date. */
-export function JourneyMustKnow({ journey }: Props) {
-  const { goodToKnow, lastReviewedAt } = journey;
-  const footer = lastReviewedAt ? (
-    <p className="text-small text-dusk">
-      Last reviewed <time dateTime={lastReviewedAt}>{formatDate(lastReviewedAt)}</time>
-    </p>
-  ) : undefined;
+/** Photos: one large photo with thumbnails (owner decision, 23 December 2026: design D). */
+export function JourneyGallery({ journey }: Props) {
+  const photos = galleryPhotos(journey);
+  if (photos.length < MIN_GALLERY) return null;
   return (
-    <MustKnowBlock
-      id="must-know"
-      title={journeyHeadings.mustKnow(journey)}
-      travel={journey.travel}
-      notes={goodToKnow}
-      footer={footer}
-    />
-  );
-}
-
-/** Why this journey is paced the way it is: the reasoning, then the pacing points. */
-export function JourneyPacing({ journey }: Props) {
-  const { whyThisJourney } = journey;
-  if (!whyThisJourney.body && whyThisJourney.pacingPoints.length === 0) return null;
-  return (
-    <DetailBlock id="pacing" title={journeyHeadings.pacing}>
-      {whyThisJourney.body && (
-        <p className={`${sectionText.body} ${sectionText.measure}`}>{whyThisJourney.body}</p>
-      )}
-      {whyThisJourney.pacingPoints.length > 0 && (
-        <ul className="grid gap-x-10 md:grid-cols-2">
-          {whyThisJourney.pacingPoints.map((p) => (
-            <li key={p} className={`flex gap-3.5 border-t border-cloud py-3.5 ${sectionText.body}`}>
-              <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-yellow" />
-              {p}
-            </li>
-          ))}
-        </ul>
-      )}
+    <DetailBlock id="photos" title={<TwoToneTitle end="from the journey.">Photos</TwoToneTitle>}>
+      <PhotoGallery photos={photos} />
     </DetailBlock>
   );
 }
 
-/** Questions */
+/**
+ * The destination's photo, unless it is already on this page. Then the hero again, which is far
+ * above, rather than one of the experience cards just above.
+ */
+function beforeYouGoImage({ heroImage, destinationImage, experiences }: JourneyDetail) {
+  const shown = experiences.some((e) => e.image?.src === destinationImage?.src);
+  return destinationImage && !shown ? destinationImage : heroImage;
+}
+
+/** Before you go: this journey's notes and the destination's points, numbered; then the visa rules. */
+export function JourneyBeforeYouGo({ journey }: Props) {
+  const { travel, goodToKnow, lastReviewedAt } = journey;
+  const items = goodToKnowItems(travel, goodToKnow);
+  const visa = hasVisa(travel);
+  if (items.length === 0 && !visa) return null;
+  const place = where(journey);
+  return (
+    <SplitSection
+      id="must-know"
+      title="Before you go"
+      titleEnd={place ? `to ${place}.` : "on this journey."}
+      lead={`The practical things worth knowing${visa ? ", and the visa rules" : ""}.`}
+      image={beforeYouGoImage(journey)}
+      caption={place || journey.title}
+    >
+      {items.length > 0 && (
+        <div className="flex flex-col gap-4">
+          <SubHeading>Good to know</SubHeading>
+          <NumberedList
+            items={items.map((i) => ({
+              title: i.title,
+              content: <p className={sectionText.body}>{i.text}</p>,
+            }))}
+          />
+        </div>
+      )}
+      <VisaPart travel={travel} place={place} />
+      {lastReviewedAt && (
+        <p className="text-small text-dusk">
+          Last reviewed <time dateTime={lastReviewedAt}>{formatDate(lastReviewedAt)}</time>
+        </p>
+      )}
+    </SplitSection>
+  );
+}
+
+/** FAQ, split like The NoRush Way on the home and About pages; the first answer starts open. */
 export function JourneyQuestions({ journey }: Props) {
   if (journey.faqs.length === 0) return null;
   return (
-    <DetailBlock id="questions" title={journeyHeadings.questions(journey)}>
-      <QuestionList items={journey.faqs} name="faq" />
-    </DetailBlock>
+    <QuestionSection
+      id="questions"
+      name="faq"
+      title={<TwoToneTitle end="about this journey.">Your questions</TwoToneTitle>}
+      items={journey.faqs}
+      belowSectionMenu
+      inPage
+    />
   );
 }
 
@@ -443,11 +621,19 @@ const bookingSteps = [
 /** How booking works: the same four steps for every journey. */
 export function JourneyBookingSteps() {
   return (
-    <DetailBlock id="booking" title={journeyHeadings.booking}>
+    <DetailBlock
+      id="booking"
+      title={<TwoToneTitle end="in four steps.">How booking works</TwoToneTitle>}
+    >
       <ol className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
         {bookingSteps.map((step, i) => (
           <li key={step.title} className="flex flex-col gap-1.5 border-t border-cloud py-4">
-            <span className={capsClass}>Step {journeyNo(i + 1)}</span>
+            <span
+              aria-hidden="true"
+              className="mb-1.5 text-[1.625rem] leading-none font-bold tracking-[-0.05em] text-yellow tabular-nums"
+            >
+              {journeyNo(i + 1)}
+            </span>
             <span className="text-[1.0625rem] font-bold tracking-[-0.02em]">{step.title}</span>
             <span className="text-body">{step.text}</span>
           </li>
@@ -459,7 +645,8 @@ export function JourneyBookingSteps() {
 
 /**
  * The trip card (docs/05 §6): the price with its helper, the facts as a two-by-two grid, Plan this
- * trip and Talk to us. It sits beside the Overview and Itinerary and stops at the itinerary's end.
+ * trip and Talk to us. It sits beside the Overview and stops where the Itinerary starts, where the
+ * bar at the foot of the screen (JourneyBottomBar) takes over.
  */
 export async function JourneySidebar({ journey }: Props) {
   const { indicativePrice } = journey;
@@ -474,7 +661,7 @@ export async function JourneySidebar({ journey }: Props) {
     { label: "Stays", value: stays },
     { label: "Best months", value: journey.bestSeason },
     { label: "Pace", value: journey.paceLabel },
-  ].filter((f): f is { label: string; value: string } => Boolean(f.value));
+  ].filter((f): f is HeroFact => Boolean(f.value));
   const priceLines = [
     "This is an indicative price. The actual price depends on your travel dates and inclusions.",
     ...(indicativePrice?.note ? [indicativePrice.note] : []),
@@ -489,14 +676,19 @@ export async function JourneySidebar({ journey }: Props) {
             <div className="flex items-center gap-2.5">
               <p className="text-[2.125rem] leading-tight font-bold tracking-[-0.04em]">
                 {formatMoney(indicativePrice.from)}
-                <span aria-hidden="true" className="ml-0.5 align-[0.32em] text-[0.8em] leading-none text-mustard">
+                <span
+                  aria-hidden="true"
+                  className="ml-0.5 align-[0.32em] text-[0.8em] leading-none text-mustard"
+                >
                   *
                 </span>
                 <span className="sr-only"> (indicative price)</span>
               </p>
               <PriceHelp title="What changes the price" lines={priceLines} />
             </div>
-            {indicativePrice.basis && <p className="text-[0.875rem] text-dusk">{indicativePrice.basis}</p>}
+            {indicativePrice.basis && (
+              <p className="text-[0.875rem] text-dusk">{indicativePrice.basis}</p>
+            )}
           </>
         ) : (
           <p className="text-body-lg font-semibold">Priced around your trip</p>
@@ -506,7 +698,9 @@ export async function JourneySidebar({ journey }: Props) {
             {facts.map((f) => (
               <div key={f.label}>
                 <dt className="text-[0.78125rem] text-dusk">{f.label}</dt>
-                <dd className="text-[0.90625rem] leading-snug font-bold tracking-[-0.015em]">{f.value}</dd>
+                <dd className="text-[0.90625rem] leading-snug font-bold tracking-[-0.015em]">
+                  {f.value}
+                </dd>
               </div>
             ))}
           </dl>
@@ -530,11 +724,83 @@ export async function JourneySidebar({ journey }: Props) {
         <p className="mt-3.5 text-center text-small text-dusk">
           We’ll tailor it to you and reply within 1 working day.
         </p>
+        {/* Any journey, group or private, can be changed for the traveller's own group
+            (owner decision, 25 December 2026). */}
+        <p className="mt-2 text-center">
+          <Link
+            href={customiseHref(journey.slug)}
+            className="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-pine underline decoration-yellow decoration-2 underline-offset-4 hover:decoration-pine"
+          >
+            Customise for your group
+          </Link>
+        </p>
       </div>
-      <p aria-hidden="true" className="-rotate-2 text-center font-hand text-[1.75rem] leading-none text-pine">
+      <p
+        aria-hidden="true"
+        className="-rotate-2 text-center font-hand text-[1.75rem] leading-none text-pine"
+      >
         Your dates. Your pace.
       </p>
     </div>
+  );
+}
+
+/**
+ * The trip card as a bar at the foot of the screen (owner decision, 23 December 2026): it takes
+ * over from the trip card once the Itinerary starts, and steps aside at the closing section. The
+ * journey, length and pace, the price, Talk to us and Plan this trip; phones keep the price and
+ * the button. `startId` is where it slides in; without it, once the hero has gone (layout test).
+ */
+export async function JourneyBottomBar({ journey, startId }: Props & { startId?: string }) {
+  const { indicativePrice } = journey;
+  const business = await getBusiness();
+  const talk = whatsAppLink(
+    `Hi NoRush, I have a question about ${journey.title}: ${absoluteUrl(`/journeys/${journey.slug}`)}`,
+    business.whatsapp,
+  );
+  const facts = [plural(journey.duration, "day"), journey.paceLabel].filter(Boolean).join(" · ");
+
+  return (
+    <RevealBar startId={startId}>
+      <Container className="flex items-center justify-between gap-4 py-3 md:gap-8 md:py-3.5">
+        <div className="hidden min-w-0 md:block">
+          <p className="truncate pr-1.5 pb-0.5 font-hand text-[1.625rem] leading-[1.1]">
+            {journey.title}
+          </p>
+          <p className="mt-1 text-[0.8125rem] text-dusk">{facts}</p>
+        </div>
+        <div className="flex min-w-0 items-center gap-4 md:ml-auto md:gap-6">
+          {indicativePrice ? (
+            <p className="leading-tight">
+              <span className="block text-[0.75rem] text-dusk">From</span>
+              <span className="text-[1.375rem] font-bold tracking-[-0.03em] md:text-[1.5rem]">
+                {formatMoney(indicativePrice.from)}
+              </span>
+              {indicativePrice.basis && (
+                <span className="block text-[0.75rem] text-dusk">{indicativePrice.basis}</span>
+              )}
+            </p>
+          ) : (
+            <p className="font-semibold">Priced around your trip</p>
+          )}
+        </div>
+        <div className="flex shrink-0 items-center gap-2.5">
+          {talk && (
+            <a
+              href={talk}
+              data-whatsapp-inline
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden min-h-12 items-center justify-center rounded-full bg-white px-6 font-semibold text-pine shadow-[inset_0_0_0_1.5px_var(--color-pine)] transition-colors hover:bg-pine hover:text-white sm:inline-flex"
+            >
+              Talk to us
+              <span className="sr-only"> on WhatsApp (opens in a new tab)</span>
+            </a>
+          )}
+          <PlanThisJourneyCta journeySlug={journey.slug} />
+        </div>
+      </Container>
+    </RevealBar>
   );
 }
 

@@ -13,7 +13,7 @@ import { StickyUntil } from "./StickyUntil";
  * everything after the itinerary). They run across the sidebar's column, and the sidebar stops
  * pinning where they begin. The section tabs keep pinning through them.
  */
-const SIDEBAR_END = "detail-sidebar-end";
+export const SIDEBAR_END = "detail-sidebar-end";
 
 export function DetailBody({
   about,
@@ -45,7 +45,7 @@ export function DetailBody({
   wide?: ReactNode;
 }) {
   return (
-    <Container className="pt-10 pb-16">
+    <Container className="pb-16">
       {/* Full width: the About card and the lead (overview or introduction). */}
       {about}
       <div className="flex flex-col gap-5 pt-5 lg:hidden">

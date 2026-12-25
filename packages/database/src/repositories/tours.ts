@@ -8,9 +8,9 @@ const MEDIA = "storage_path, external_url, alt_text";
 
 const CARD_FIELDS = `
   slug, title, journey_number, duration_days, pace_label, best_season, short_description,
-  pacing_summary, regions, featured,
+  pacing_summary, regions, featured, selling_modes, tour_types,
   hero:media_assets!tours_hero_media_id_fkey(${MEDIA}),
-  tour_destinations(is_primary, destination:destinations(name, slug))
+  tour_destinations(is_primary, destination:destinations(name, slug, destination_seasons(name, months)))
 `;
 
 export type TourCardRecord = {
@@ -24,10 +24,18 @@ export type TourCardRecord = {
   pacingSummary: string;
   regions: string[];
   featured: boolean;
+  /** How it is sold: FIT (private), FIXED_DEPARTURE (group departures) or both. */
+  sellingModes: string[];
+  /** Kinds of journey, for the Journeys page filter. */
+  tourTypes: string[];
   /** A journey page exists once its overview and itinerary are written. */
   hasDetail: boolean;
   /** Primary destination, when set. */
   destination?: { name: string; slug: string };
+  /** The primary destination's seasons, to read season names in the best time. */
+  seasons: { name: string; months: string }[];
+  /** The indicative "from" price, when set. */
+  priceFrom?: Money;
   heroImage?: Image;
 };
 
@@ -44,7 +52,19 @@ export type TourDetailRecord = TourCardRecord & {
   whatsExcluded: string[];
   indicativePrice?: { from: Money; basis: string | null; note: string | null };
   routeStops: { place: string; nights: number; note: string | null }[];
-  itineraryDays: { dayNumber: number; title: string; location: string; description: string }[];
+  itineraryDays: {
+    dayNumber: number;
+    title: string;
+    location: string;
+    description: string;
+    subtitle: string | null;
+    image?: Image;
+    distance: string | null;
+    travelTime: string | null;
+    altitudeM: number | null;
+    stay: string | null;
+    meals: string[];
+  }[];
   notes: { label: string; body: string }[];
   experiences: { title: string; description: string; image?: Image }[];
   stays: { name: string; location: string; nights: number; description: string }[];
@@ -65,8 +85,19 @@ type CardRow = {
   pacing_summary: string;
   regions: string[];
   featured: boolean;
+  selling_modes: string[];
+  tour_types: string[];
   hero: { storage_path: string | null; external_url: string | null; alt_text: string } | null;
-  tour_destinations: { is_primary: boolean; destination: { name: string; slug: string } | null }[];
+  tour_destinations: {
+    is_primary: boolean;
+    destination: {
+      name: string;
+      slug: string;
+      destination_seasons: { name: string; months: string }[];
+    } | null;
+  }[];
+  indicative_price_amount?: string | null;
+  indicative_price_currency?: string | null;
 };
 
 /** A journey page exists once its overview and itinerary are written. */
@@ -75,6 +106,10 @@ const hasJourneyPage = (summary: string[], itineraryDays: number) =>
 
 function toCard(client: NoRushClient, row: CardRow, hasDetail: boolean): TourCardRecord {
   const primary = row.tour_destinations.find((td) => td.is_primary)?.destination ?? undefined;
+  const price =
+    row.indicative_price_amount && row.indicative_price_currency
+      ? decimalToMoney(row.indicative_price_amount, row.indicative_price_currency)
+      : undefined;
   return {
     slug: row.slug,
     title: row.title,
@@ -86,8 +121,12 @@ function toCard(client: NoRushClient, row: CardRow, hasDetail: boolean): TourCar
     pacingSummary: row.pacing_summary,
     regions: row.regions,
     featured: row.featured,
+    sellingModes: row.selling_modes,
+    tourTypes: row.tour_types,
     hasDetail,
-    destination: primary,
+    destination: primary && { name: primary.name, slug: primary.slug },
+    seasons: primary?.destination_seasons ?? [],
+    priceFrom: price,
     heroImage: toImage(client, row.hero),
   };
 }
@@ -100,7 +139,10 @@ function fail(action: string, error: { message: string }): never {
 export async function listPublishedTourCards(client: NoRushClient): Promise<TourCardRecord[]> {
   const { data, error } = await client
     .from("tours")
-    .select(`${CARD_FIELDS}, summary, itinerary_days(count)`)
+    .select(
+      `${CARD_FIELDS}, summary, itinerary_days(count),
+      indicative_price_amount::text, indicative_price_currency`,
+    )
     .eq("publish_status", "published")
     .order("journey_number");
   if (error) fail("listing tours", error);
@@ -127,7 +169,8 @@ export async function getPublishedTourBySlug(
       whats_included, whats_excluded, indicative_price_amount::text, indicative_price_currency,
       indicative_price_basis, indicative_price_note, seo_title, seo_description, last_reviewed_at,
       tour_route_stops(position, place, nights, note),
-      itinerary_days(day_number, title, location, description),
+      itinerary_days(day_number, title, location, description, subtitle, distance, travel_time,
+        altitude_m, stay, meals, media:media_assets(${MEDIA})),
       tour_notes(position, label, body),
       tour_experiences(position, experience:experiences(title, description, media:media_assets(${MEDIA}))),
       tour_stays(position, nights, accommodation:accommodations(name, location, description)),
@@ -157,7 +200,19 @@ export async function getPublishedTourBySlug(
     seo_description: string | null;
     last_reviewed_at: string | null;
     tour_route_stops: { position: number; place: string; nights: number; note: string | null }[];
-    itinerary_days: { day_number: number; title: string; location: string; description: string }[];
+    itinerary_days: {
+      day_number: number;
+      title: string;
+      location: string;
+      description: string;
+      subtitle: string | null;
+      distance: string | null;
+      travel_time: string | null;
+      altitude_m: number | null;
+      stay: string | null;
+      meals: string[];
+      media: CardRow["hero"];
+    }[];
     tour_notes: { position: number; label: string; body: string }[];
     tour_experiences: {
       position: number;
@@ -209,6 +264,13 @@ export async function getPublishedTourBySlug(
         title: d.title,
         location: d.location,
         description: d.description,
+        subtitle: d.subtitle,
+        image: toImage(client, d.media),
+        distance: d.distance,
+        travelTime: d.travel_time,
+        altitudeM: d.altitude_m,
+        stay: d.stay,
+        meals: d.meals,
       })),
     notes: byPosition(row.tour_notes).map(({ label, body }) => ({ label, body })),
     experiences: byPosition(row.tour_experiences).flatMap(({ experience }) =>

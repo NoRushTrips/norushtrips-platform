@@ -13,7 +13,13 @@ export type AdminDeparture = {
   startDate: string;
   endDate: string;
   status: DepartureStatus;
+  /** Maximum group size. */
   capacity: number | null;
+  minGroupSize: number | null;
+  /** Places booked, counted by hand until bookings exist. */
+  bookedCount: number;
+  /** The tour's length, from which an empty end date is worked out. */
+  durationDays: number;
   /** Exact decimal text, e.g. "285000.00"; null uses the tour's indicative price. */
   priceAmount: string | null;
   priceCurrency: string | null;
@@ -21,8 +27,8 @@ export type AdminDeparture = {
 };
 
 // Price read as text: never through floating point (ADR-010).
-const SELECT = `id, start_date, end_date, status, capacity, price_amount::text, price_currency,
-  notes, tour:tours(id, title, journey_number)`;
+const SELECT = `id, start_date, end_date, status, capacity, min_group_size, booked_count,
+  price_amount::text, price_currency, notes, tour:tours(id, title, journey_number, duration_days)`;
 
 type Row = {
   id: string;
@@ -30,10 +36,12 @@ type Row = {
   end_date: string;
   status: DepartureStatus;
   capacity: number | null;
+  min_group_size: number | null;
+  booked_count: number;
   price_amount: string | null;
   price_currency: string | null;
   notes: string | null;
-  tour: { id: string; title: string; journey_number: number };
+  tour: { id: string; title: string; journey_number: number; duration_days: number };
 };
 
 const toDeparture = (r: Row): AdminDeparture => ({
@@ -43,6 +51,9 @@ const toDeparture = (r: Row): AdminDeparture => ({
   endDate: r.end_date,
   status: r.status,
   capacity: r.capacity,
+  minGroupSize: r.min_group_size,
+  bookedCount: r.booked_count,
+  durationDays: r.tour.duration_days,
   priceAmount: r.price_amount,
   priceCurrency: r.price_currency,
   notes: r.notes,
@@ -114,6 +125,8 @@ function toRow(d: ValidDeparture) {
     end_date: d.endDate,
     status: d.status,
     capacity: d.capacity,
+    min_group_size: d.minGroupSize,
+    booked_count: d.bookedCount,
     // Sent as an exact decimal string; PostgREST casts it to numeric (ADR-010). The generated
     // types describe numeric columns as number.
     price_amount: (d.price?.amount ?? null) as unknown as number | null,
@@ -125,6 +138,21 @@ function toRow(d: ValidDeparture) {
 const duplicateDate = (error: { code?: string; message: string }) =>
   error.code === "23505" && error.message.includes("departures_one_per_day");
 
+/** The database's own group-size checks, as field errors (the domain checks first). */
+function groupSizeError(error: { code?: string; message: string }) {
+  if (error.code !== "23514") return undefined;
+  if (error.message.includes("departures_booked_within_max")) {
+    return new RepositoryError("More places booked than the maximum group size.", "bookedCount");
+  }
+  if (error.message.includes("departures_min_within_max")) {
+    return new RepositoryError(
+      "The minimum is larger than the maximum group size.",
+      "minGroupSize",
+    );
+  }
+  return undefined;
+}
+
 export async function createDeparture(
   client: NoRushClient,
   departure: ValidDeparture,
@@ -135,7 +163,7 @@ export async function createDeparture(
     .select("id")
     .single();
   if (error && duplicateDate(error)) throw dateTaken();
-  if (error) throw fail("create the departure", error);
+  if (error) throw groupSizeError(error) ?? fail("create the departure", error);
   return data.id;
 }
 
@@ -146,7 +174,7 @@ export async function updateDeparture(
 ): Promise<void> {
   const { error } = await client.from("departures").update(toRow(departure)).eq("id", id);
   if (error && duplicateDate(error)) throw dateTaken();
-  if (error) throw fail("save the departure", error);
+  if (error) throw groupSizeError(error) ?? fail("save the departure", error);
 }
 
 export async function deleteDeparture(client: NoRushClient, id: string): Promise<void> {

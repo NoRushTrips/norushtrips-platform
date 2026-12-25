@@ -39,6 +39,8 @@ export async function submitEnquiry(
       phone: enquiry.phone,
       email: enquiry.email,
       notes: enquiry.notes ?? "",
+      customise: enquiry.customise,
+      customise_changes: enquiry.customiseChanges,
     },
     p_attribution: {
       entry_point: attribution.entryPoint,

@@ -32,6 +32,19 @@ export const TRAVEL_PRIORITIES = options([
   ["occasion", "A special occasion"],
 ] as const);
 
+/**
+ * Changes a traveller has in mind when customising a journey for their own group (owner decision,
+ * 25 December 2026).
+ */
+export const CUSTOMISE_CHANGES = options([
+  ["longer", "Make it longer"],
+  ["shorter", "Make it shorter"],
+  ["slower", "A slower pace"],
+  ["stays", "Upgrade the stays"],
+  ["places", "Add or swap places"],
+  ["own_group", "Just our own group"],
+] as const);
+
 /** Pace preference (blueprint §11). */
 export const PACE_PREFERENCES = options([
   ["easy", "Take it easy"],
@@ -54,6 +67,7 @@ export type TravellingWith = Key<typeof TRAVELLING_WITH>;
 export type TravelPriority = Key<typeof TRAVEL_PRIORITIES>;
 export type PacePreference = Key<typeof PACE_PREFERENCES>;
 export type BudgetBand = Key<typeof BUDGET_BANDS>;
+export type CustomiseChange = Key<typeof CUSTOMISE_CHANGES>;
 
 /** How the visitor reached the form (blueprint §11 entry routes A and B). */
 export type EntryPoint = "plan_your_trip" | "plan_this_journey";
@@ -84,6 +98,9 @@ export type EnquiryInput = {
   phone: string;
   email: string;
   notes: string;
+  /** "Customise for your group": the chosen journey, changed for the traveller's own group. */
+  customise?: boolean;
+  customiseChanges?: string[];
 };
 
 export type Attribution = {
@@ -113,6 +130,9 @@ export type ValidEnquiry = {
   /** Lower-cased. */
   email: string;
   notes: string | null;
+  /** True only with a journey chosen. */
+  customise: boolean;
+  customiseChanges: CustomiseChange[];
 };
 
 /** Which form step each field is on, so the form can show the first step with an error. */
@@ -124,6 +144,7 @@ export const ENQUIRY_FIELD_STEP: Record<string, 1 | 2 | 3> = {
   travellingWith: 1,
   adults: 1,
   children: 1,
+  customiseChanges: 1,
   priorities: 2,
   pace: 2,
   budget: 3,
@@ -196,6 +217,13 @@ export function validateEnquiry(input: EnquiryInput, today = new Date()): Result
     errors.children = `Enter between 0 and ${MAX_CHILDREN} children.`;
   }
 
+  // A customisation needs a journey to customise; without one it is an ordinary enquiry.
+  const customise = Boolean(input.customise) && input.journeySlug.trim() !== "";
+  const customiseChanges = customise ? [...new Set(input.customiseChanges ?? [])] : [];
+  if (!customiseChanges.every((c) => isOneOf(CUSTOMISE_CHANGES, c))) {
+    errors.customiseChanges = "Choose from the listed options.";
+  }
+
   // Step 2 — preferences
   const priorities = [...new Set(input.priorities)];
   if (!priorities.every((p) => isOneOf(TRAVEL_PRIORITIES, p))) {
@@ -244,6 +272,8 @@ export function validateEnquiry(input: EnquiryInput, today = new Date()): Result
       phone: phone!,
       email,
       notes: text(input.notes, MAX_NOTES),
+      customise,
+      customiseChanges: customiseChanges as CustomiseChange[],
     },
   };
 }

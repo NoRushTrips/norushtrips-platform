@@ -25,6 +25,8 @@ export async function saveDeparture(
       endDate: text(fd, "endDate"),
       status: text(fd, "status"),
       capacity: text(fd, "capacity"),
+      minGroupSize: text(fd, "minGroupSize"),
+      bookedCount: text(fd, "bookedCount"),
       priceAmount: text(fd, "priceAmount"),
       priceCurrency: text(fd, "priceCurrency"),
       notes: text(fd, "notes"),

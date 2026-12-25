@@ -34,6 +34,8 @@ export type PlaceWorthTime = {
   /** Suggested stay, e.g. "3–4 nights". */
   suggestedStay: string;
   description: string;
+  /** The place's photo; the card keeps a blank photo area without one. */
+  image?: JourneyImage;
 };
 
 export type DestinationDetail = {
@@ -48,12 +50,6 @@ export type DestinationDetail = {
   intro: string;
   /** Overview paragraphs. */
   overview: string[];
-  /** Answers: how does NoRush think this destination is worth experiencing? */
-  pointOfView: {
-    body: string;
-    /** Short, concrete pacing principles for this destination. */
-    principles: string[];
-  };
   keyQualities: DestinationQuality[];
   whenToGo: {
     summary: string;

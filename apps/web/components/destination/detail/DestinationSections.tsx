@@ -1,28 +1,31 @@
-// Destination page, V1 redesign (docs/05_NORUSH_WEBSITE_V1_GUIDELINES.md §5–6): breadcrumb, title,
-// lead, the page's actions, fact row and photograph; then the section menu and every section at
-// full width (no sidebar, owner decision, 30 November 2026); then the closing section.
+// Destination page, V1 redesign (docs/05_NORUSH_WEBSITE_V1_GUIDELINES.md §5–6): the full-screen
+// photo hero and the breadcrumb; then the section menu and every section at full width (no
+// sidebar, owner decision, 30 November 2026); then the closing section.
 // Every block renders from typed DestinationDetail data; nothing here is destination-specific.
-import Image from "next/image";
 import { plural } from "@/lib/format";
-import { MustKnowBlock, VisaBlock, hasMustKnow, hasVisa } from "../../detail/TravelInfo";
+import { VisaPart, goodToKnowItems, hasVisa } from "../../detail/TravelInfo";
 import { DetailBlock, sectionText } from "../../detail/DetailBlock";
+import { NumberedList } from "../../detail/NumberedList";
+import { PhotoCard } from "../../detail/PhotoCard";
+import { PhotoHero, type HeroFact } from "../../detail/PhotoHero";
+import { SplitSection, SubHeading, TwoToneTitle } from "../../detail/SplitSection";
 import { JourneyGrid } from "../../journey/JourneyGrid";
-import type { JourneyCardData } from "../../journey/types";
-import { Breadcrumb } from "../../site/Breadcrumb";
+import type { JourneyCardData, JourneyImage } from "../../journey/types";
 import { ClosingCta } from "../../site/ClosingCta";
 import { EmptyState } from "../../site/EmptyState";
 import { HeroTextCta, PrimaryCta } from "../../site/Cta";
-import { HeroVideo } from "../../site/HeroVideo";
-import { QuestionList } from "../../site/QuestionList";
+import { QuestionSection } from "../../site/QuestionSection";
 import type { DestinationDetail } from "../types";
+import { SeasonTree, seasonOf } from "./SeasonTree";
 
 type Props = { destination: DestinationDetail };
 type WithJourneys = Props & { journeys: JourneyCardData[] };
 
-const capsClass = "text-[0.75rem] font-bold tracking-[0.16em] text-caps uppercase";
-
 const bestSeasons = (d: DestinationDetail) =>
   d.whenToGo.seasons.filter((s) => s.recommended).map((s) => s.name);
+
+const hasWhenToGo = (d: DestinationDetail) =>
+  Boolean(d.whenToGo.summary) || d.whenToGo.seasons.length > 0;
 
 /** The sections that get a tab, in page order; only those with content are shown. */
 export function destinationSections(
@@ -30,27 +33,31 @@ export function destinationSections(
 ): { id: string; label: string }[] {
   return [
     { id: "overview", label: "Overview", show: true },
-    {
-      id: "when-to-go",
-      label: "When to go",
-      show: Boolean(destination.whenToGo.summary) || destination.whenToGo.seasons.length > 0,
-    },
     { id: "journeys", label: "Journeys", show: true },
     { id: "places", label: "Places", show: destination.placesWorthTime.length > 0 },
-    { id: "visa", label: "Visa", show: hasVisa(destination.travel) },
-    { id: "must-know", label: "Good to know", show: hasMustKnow(destination.travel) },
+    {
+      id: "must-know",
+      label: "Good to know",
+      show:
+        hasWhenToGo(destination) ||
+        hasVisa(destination.travel) ||
+        goodToKnowItems(destination.travel).length > 0,
+    },
     { id: "questions", label: "FAQ", show: destination.faqs.length > 0 },
   ]
     .filter((s) => s.show)
     .map(({ id, label }) => ({ id, label }));
 }
 
-/** Hero: breadcrumb, title, lead, actions, the fact row and the photograph. */
+/** Hero: the photograph or video, with the title, lead, actions and fact row over it. */
 export function DestinationHero({ destination, journeys }: WithJourneys) {
   const best = bestSeasons(destination);
   const facts = [
     { label: "Best time", value: best.length > 0 ? best.join(" · ") : undefined },
-    { label: "Journeys", value: journeys.length > 0 ? plural(journeys.length, "journey") : undefined },
+    {
+      label: "Journeys",
+      value: journeys.length > 0 ? plural(journeys.length, "journey") : undefined,
+    },
     {
       label: "Places worth time",
       value:
@@ -58,64 +65,42 @@ export function DestinationHero({ destination, journeys }: WithJourneys) {
           ? plural(destination.placesWorthTime.length, "place")
           : undefined,
     },
-  ].filter((f): f is { label: string; value: string } => Boolean(f.value));
+  ].filter((f): f is HeroFact => Boolean(f.value));
 
   return (
-    <section aria-labelledby="destination-title" className="bg-white">
-      <div className="mx-auto w-full max-w-page px-5 pt-5 md:px-8 lg:px-16 lg:pt-7">
-        <Breadcrumb items={[{ label: "Destinations", href: "/destinations" }, { label: destination.name }]} />
-        <h1 id="destination-title" className="mt-1 text-h1 font-headline">
-          {destination.name}
-        </h1>
-        {destination.intro && (
-          <p className="mt-4 max-w-[40em] text-body-lg text-ink">{destination.intro}</p>
-        )}
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <PrimaryCta />
-          {journeys.length > 0 && <HeroTextCta href="#journeys">See the journeys</HeroTextCta>}
-        </div>
-        {facts.length > 0 && (
-          <dl className="mt-6 grid grid-cols-2 border-y border-cloud md:grid-cols-3">
-            {facts.map((f, i) => (
-              <div
-                key={f.label}
-                className={`grid content-start gap-0.5 py-3 pr-4 ${i % 2 === 1 ? "border-l border-cloud pl-4" : ""} ${i > 1 ? "border-t border-cloud md:border-t-0" : ""} md:border-l md:pl-4 md:first:border-l-0 md:first:pl-0`}
-              >
-                <dt className="text-small text-dusk">{f.label}</dt>
-                <dd className="text-body font-bold tracking-[-0.02em]">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <figure className="relative mt-4 aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-mist md:aspect-auto md:h-[clamp(320px,calc(100svh-380px),560px)]">
-          <Image
-            src={destination.heroImage.src}
-            alt={destination.heroImage.alt}
-            fill
-            priority
-            sizes="100vw"
-            unoptimized={destination.heroImage.src.endsWith(".svg")}
-            className="object-cover"
-          />
-          {destination.heroVideo && <HeroVideo video={destination.heroVideo} controls="card" />}
-        </figure>
+    <PhotoHero
+      titleId="destination-title"
+      title={destination.name}
+      image={destination.heroImage}
+      video={destination.heroVideo}
+      facts={facts}
+      crumbs={[{ label: "Destinations", href: "/destinations" }, { label: destination.name }]}
+    >
+      {destination.intro && <p className="mt-4 max-w-[40em] text-body-lg">{destination.intro}</p>}
+      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <PrimaryCta />
+        {journeys.length > 0 && <HeroTextCta href="#journeys">See the journeys</HeroTextCta>}
       </div>
-    </section>
+    </PhotoHero>
   );
 }
 
-/** Overview: the summary as a lead, the paragraphs, the NoRush view and what makes it special. */
-export function DestinationOverview({ destination }: Props) {
-  const { pointOfView } = destination;
+type WithPhoto = Props & { image: JourneyImage };
+
+/** Overview: about the destination, then what makes it special as numbered points. */
+export function DestinationOverview({ destination, image }: WithPhoto) {
   return (
-    <DetailBlock id="overview" title={`${destination.name}, the NoRush way`}>
-      {destination.summary && (
-        <p className="text-[1.1875rem] leading-[1.5] font-semibold tracking-[-0.015em]">
-          {destination.summary}
-        </p>
-      )}
+    <SplitSection
+      id="overview"
+      title={destination.name}
+      titleEnd="the NoRush way."
+      lead={destination.summary}
+      image={image}
+      caption={destination.name}
+    >
       {destination.overview.length > 0 && (
         <div className="flex flex-col gap-3">
+          <SubHeading>About {destination.name}</SubHeading>
           {destination.overview.map((paragraph) => (
             <p key={paragraph} className={sectionText.body}>
               {paragraph}
@@ -123,78 +108,18 @@ export function DestinationOverview({ destination }: Props) {
           ))}
         </div>
       )}
-
-      {(pointOfView.body || pointOfView.principles.length > 0) && (
-        <div className="mt-3 flex flex-col gap-3">
-          <p className={capsClass}>The NoRush view</p>
-          <h3 className="text-[1.1875rem] leading-snug font-bold tracking-[-0.02em]">
-            How we think {destination.name} is worth experiencing
-          </h3>
-          {pointOfView.body && <p className={sectionText.body}>{pointOfView.body}</p>}
-          {pointOfView.principles.length > 0 && (
-            <ul className="mt-1 grid gap-x-10 md:grid-cols-2">
-              {pointOfView.principles.map((p) => (
-                <li key={p} className={`flex gap-3.5 border-t border-cloud py-3.5 ${sectionText.body}`}>
-                  <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-yellow" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
-
       {destination.keyQualities.length > 0 && (
-        <div className="mt-3 flex flex-col gap-3">
-          <p className={capsClass}>What makes it special</p>
-          <ol className="grid gap-x-10 md:grid-cols-2">
-            {destination.keyQualities.map((q, i) => (
-              <li key={q.title} className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-3 border-t border-cloud py-5">
-                <span aria-hidden="true" className="text-[1.5rem] leading-none font-bold tracking-[-0.05em] text-[#e3e8e6] tabular-nums">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div className="flex flex-col gap-1.5">
-                  <h4 className="text-[1.0625rem] leading-snug font-bold tracking-[-0.015em]">{q.title}</h4>
-                  <p className={sectionText.body}>{q.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+        <div className="flex flex-col gap-4">
+          <SubHeading>What makes {destination.name} special</SubHeading>
+          <NumberedList
+            items={destination.keyQualities.map((q) => ({
+              title: q.title,
+              content: <p className={sectionText.body}>{q.text}</p>,
+            }))}
+          />
         </div>
       )}
-    </DetailBlock>
-  );
-}
-
-/** When to go: one row per season, between hairlines. Our pick is marked in words. */
-export function DestinationWhenToGo({ destination }: Props) {
-  const { whenToGo } = destination;
-  if (!whenToGo.summary && whenToGo.seasons.length === 0) return null;
-  return (
-    <DetailBlock id="when-to-go" title={`When to go to ${destination.name}`} intro={whenToGo.summary || undefined}>
-      {whenToGo.seasons.length > 0 && (
-        <ul className="border-t border-cloud">
-          {whenToGo.seasons.map((s) => (
-            <li
-              key={s.name}
-              className="grid gap-x-6 gap-y-1.5 border-b border-cloud py-5 md:grid-cols-[11rem_minmax(0,1fr)]"
-            >
-              <div className="flex flex-col gap-1">
-                <h3 className="text-[1.0625rem] leading-snug font-bold tracking-[-0.015em]">{s.name}</h3>
-                <span className={capsClass}>{s.months}</span>
-                {s.recommended && (
-                  <span className="mt-1 flex items-center gap-1.5 text-[0.8125rem] font-semibold text-terracotta-deep">
-                    <span aria-hidden="true" className="size-1.5 rounded-full bg-yellow" />
-                    Our pick
-                  </span>
-                )}
-              </div>
-              <p className={sectionText.body}>{s.note}</p>
-            </li>
-          ))}
-        </ul>
-      )}
-    </DetailBlock>
+    </SplitSection>
   );
 }
 
@@ -203,7 +128,7 @@ export function DestinationJourneys({ destination, journeys }: WithJourneys) {
   return (
     <DetailBlock
       id="journeys"
-      title={`Our ${destination.name} journeys`}
+      title={<TwoToneTitle end={`in ${destination.name}.`}>Our journeys</TwoToneTitle>}
       intro="Start with a recommended journey, then shape it around how you like to travel."
     >
       {journeys.length > 0 ? (
@@ -220,59 +145,163 @@ export function DestinationJourneys({ destination, journeys }: WithJourneys) {
   );
 }
 
-/** Places worth time: two open lists, between hairlines. */
+/** Night dots stop at a week, as on the journey cards. */
+const MAX_DOTS = 7;
+
+/** The nights in a suggested stay: "3–4 nights" is 3 to 4. Undefined when it has no number. */
+function stayNights(stay: string): { from: number; to: number } | undefined {
+  const m = stay.match(/(\d+)(?:\s*(?:–|-|to)\s*(\d+))?\s*nights?/i);
+  if (!m) return undefined;
+  const from = Math.min(Number(m[1]), MAX_DOTS);
+  return { from, to: Math.min(Math.max(from, Number(m[2] ?? m[1])), MAX_DOTS) };
+}
+
+/**
+ * Places worth time, in the home page's postcard frame (owner decision, 17 December 2026): the
+ * suggested stay on a white pill over the photo, the place in handwriting, why it is worth it, and
+ * one yellow dot per night (outlined when the night is optional). The photo is chosen per place in
+ * the admin; the photo area stays blank without one. Not links, so no hover effect.
+ */
 export function DestinationPlaces({ destination }: Props) {
   if (destination.placesWorthTime.length === 0) return null;
   return (
     <DetailBlock
       id="places"
-      title="Places worth time"
+      title={<TwoToneTitle end={`in ${destination.name}.`}>Places worth time</TwoToneTitle>}
       intro="Not everywhere: the places we would give a few nights each."
     >
-      <ul className="grid gap-x-16 md:grid-cols-2">
-        {destination.placesWorthTime.map((p) => (
-          <li key={p.name} className="flex flex-col gap-1.5 border-t border-cloud py-5">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 className="text-[1.0625rem] leading-snug font-bold tracking-[-0.015em]">{p.name}</h3>
-              <span className={capsClass}>{p.suggestedStay}</span>
-            </div>
-            <p className={sectionText.body}>{p.description}</p>
-          </li>
-        ))}
+      <ul className="mt-2 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        {destination.placesWorthTime.map((p) => {
+          const nights = stayNights(p.suggestedStay);
+          return (
+            <PhotoCard
+              key={p.name}
+              image={p.image ?? "blank"}
+              pill={p.suggestedStay || undefined}
+              title={p.name}
+              text={p.description}
+            >
+              {nights && (
+                <span aria-hidden="true" className="mt-auto flex gap-1 pt-4">
+                  {Array.from({ length: nights.to }, (_, i) => (
+                    <span
+                      key={i}
+                      className={`size-2 rounded-full border-[1.5px] border-yellow ${i < nights.from ? "bg-yellow" : ""}`}
+                    />
+                  ))}
+                </span>
+              )}
+            </PhotoCard>
+          );
+        })}
       </ul>
     </DetailBlock>
   );
 }
 
-/** Visa rules for Indian passport holders (owner decisions, 26 October 2026). */
-export function DestinationVisa({ destination }: Props) {
+/** "Our pick", as a yellow pill. */
+const pickPill = (
+  <span className="inline-flex rounded-full bg-yellow px-2.5 py-1 text-[0.75rem] leading-none font-bold text-pine">
+    Our pick
+  </span>
+);
+
+/**
+ * When to go: the seasons side by side, each under the same tree at that time of year. A season we
+ * recommend has a pale yellow picture with an "Our pick" pill on it.
+ */
+function WhenToGo({ destination }: Props) {
+  const { whenToGo } = destination;
   return (
-    <VisaBlock
-      id="visa"
-      title={`Do Indian passport holders need a visa for ${destination.name}?`}
-      travel={destination.travel}
-    />
+    <div
+      id="when-to-go"
+      className="flex scroll-mt-[calc(var(--nav-bottom)+var(--subnav-h)+1.5rem)] flex-col gap-3"
+    >
+      <SubHeading>When to go</SubHeading>
+      {whenToGo.summary && (
+        <p className={`${sectionText.body} ${sectionText.measure}`}>{whenToGo.summary}</p>
+      )}
+      {whenToGo.seasons.length > 0 && (
+        <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+          {whenToGo.seasons.map((s) => {
+            const season = seasonOf(s.name);
+            return (
+              <li key={s.name} className="flex flex-col">
+                {season && (
+                  <div
+                    className={`relative mb-3.5 rounded-card px-3 pt-10 pb-3 ${s.recommended ? "bg-yellow-tint" : "bg-mist"}`}
+                  >
+                    {s.recommended && (
+                      <span className="absolute top-2.5 left-2.5 flex">{pickPill}</span>
+                    )}
+                    <SeasonTree season={season} className="mx-auto w-full max-w-36" />
+                  </div>
+                )}
+                <h4 className="text-[1.0625rem] leading-snug font-bold tracking-[-0.015em]">
+                  {s.name}
+                </h4>
+                <p className="mt-0.5 text-[0.8125rem] leading-snug font-semibold text-caps">
+                  {s.months}
+                </p>
+                {!season && s.recommended && <span className="mt-2 flex">{pickPill}</span>}
+                <p className="mt-2 text-[0.9375rem] leading-[1.5]">{s.note}</p>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
   );
 }
 
-/** Good to know before you go, by topic. */
-export function DestinationMustKnow({ destination }: Props) {
+/** Before you go: the practical points by topic, numbered, when to go, then the visa rules. */
+export function DestinationBeforeYouGo({ destination, image }: WithPhoto) {
+  const topics = goodToKnowItems(destination.travel);
+  const when = hasWhenToGo(destination);
+  const visa = hasVisa(destination.travel);
+  if (topics.length === 0 && !when && !visa) return null;
   return (
-    <MustKnowBlock
+    <SplitSection
       id="must-know"
-      title={`Good to know before you go to ${destination.name}`}
-      travel={destination.travel}
-    />
+      title="Before you go"
+      titleEnd={`to ${destination.name}.`}
+      lead={
+        visa
+          ? "The practical things worth knowing, the best months to travel and the visa rules."
+          : "The practical things worth knowing, and the best months to travel."
+      }
+      image={image}
+      caption={destination.name}
+    >
+      {topics.length > 0 && (
+        <div className="flex flex-col gap-4">
+          <SubHeading>Good to know</SubHeading>
+          <NumberedList
+            items={topics.map((t) => ({
+              title: t.title,
+              content: <p className={sectionText.body}>{t.text}</p>,
+            }))}
+          />
+        </div>
+      )}
+      {when && <WhenToGo destination={destination} />}
+      <VisaPart travel={destination.travel} place={destination.name} />
+    </SplitSection>
   );
 }
 
-/** FAQ */
+/** FAQ, split like The NoRush Way on the home and About pages; the first answer starts open. */
 export function DestinationQuestions({ destination }: Props) {
   if (destination.faqs.length === 0) return null;
   return (
-    <DetailBlock id="questions" title={`${destination.name}: questions`}>
-      <QuestionList items={destination.faqs} name="faq" />
-    </DetailBlock>
+    <QuestionSection
+      id="questions"
+      name="faq"
+      title={<TwoToneTitle end={`about ${destination.name}.`}>Your questions</TwoToneTitle>}
+      items={destination.faqs}
+      belowSectionMenu
+      inPage
+    />
   );
 }
 

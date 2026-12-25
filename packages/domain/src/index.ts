@@ -11,17 +11,30 @@ export {
   validateReviewDate,
 } from "./content/validation";
 export type { FaqInput, FieldErrors, Result } from "./content/validation";
-export { MAX_TOUR_DAYS, SELLING_MODES, validateTour } from "./content/tour";
+export {
+  MAX_ALTITUDE_M,
+  MAX_TOUR_DAYS,
+  MEALS,
+  SELLING_MODES,
+  TOUR_TYPES,
+  copyOfTour,
+  validateTour,
+} from "./content/tour";
 export type {
   ExperiencePickInput,
   ItineraryDayInput,
+  Meal,
   NoteInput,
   RouteStopInput,
   SellingMode,
   StayInput,
   TourInput,
+  TourType,
+  ValidItineraryDay,
   ValidTour,
 } from "./content/tour";
+export { MONTH_NAMES, bestMonths } from "./content/best-months";
+export type { SeasonMonths } from "./content/best-months";
 export { validateDestination } from "./content/destination";
 export type {
   DestinationInput,
@@ -67,7 +80,14 @@ export type {
   ValidMediaFolder,
   ValidMediaUpload,
 } from "./content/media";
-export { DEPARTURE_STATUSES, MAX_DEPARTURE_CAPACITY, validateDeparture } from "./content/departure";
+export {
+  DEPARTURE_STATUSES,
+  MAX_DEPARTURE_CAPACITY,
+  departureEndDate,
+  neededToRun,
+  placesLeft,
+  validateDeparture,
+} from "./content/departure";
 export type {
   DepartureInput,
   DepartureStatus,
@@ -76,6 +96,7 @@ export type {
 } from "./content/departure";
 export {
   BUDGET_BANDS,
+  CUSTOMISE_CHANGES,
   ENQUIRY_FIELD_STEP,
   MAX_ADULTS,
   MAX_CHILDREN,
@@ -91,6 +112,7 @@ export {
 export type {
   Attribution,
   BudgetBand,
+  CustomiseChange,
   EnquiryInput,
   EntryPoint,
   PacePreference,

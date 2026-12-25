@@ -30,7 +30,8 @@ export type DestinationDetailRecord = {
   whenToGoSummary: string | null;
   qualities: { title: string; body: string }[];
   seasons: { name: string; months: string; note: string; recommended: boolean }[];
-  places: { name: string; suggestedStay: string; description: string }[];
+  /** `image`: the place's photo, when one is chosen in the admin. */
+  places: { name: string; suggestedStay: string; description: string; image?: Image }[];
   /** Slugs of published tours for this destination, in the destination's order. */
   tourSlugs: string[];
   faqs: { question: string; answer: string }[];
@@ -98,7 +99,7 @@ export async function getPublishedDestinationBySlug(
       hero_video:media_assets!destinations_hero_video_id_fkey(${MEDIA}),
       destination_qualities(position, title, body),
       destination_seasons(position, name, months, note, recommended),
-      destination_places(position, name, suggested_stay, description),
+      destination_places(position, name, suggested_stay, description, media:media_assets(${MEDIA})),
       tour_destinations(position, tour:tours(slug, journey_number)),
       faqs(position, question, answer)`,
     )
@@ -135,6 +136,7 @@ export async function getPublishedDestinationBySlug(
       name: string;
       suggested_stay: string;
       description: string;
+      media: MediaRow;
     }[];
     tour_destinations: {
       position: number;
@@ -162,11 +164,14 @@ export async function getPublishedDestinationBySlug(
       note,
       recommended,
     })),
-    places: byPosition(row.destination_places).map(({ name, suggested_stay, description }) => ({
-      name,
-      suggestedStay: suggested_stay,
-      description,
-    })),
+    places: byPosition(row.destination_places).map(
+      ({ name, suggested_stay, description, media }) => ({
+        name,
+        suggestedStay: suggested_stay,
+        description,
+        image: toImage(client, media),
+      }),
+    ),
     tourSlugs: [...row.tour_destinations]
       .filter((td) => td.tour !== null)
       .sort((a, b) => a.position - b.position || a.tour!.journey_number - b.tour!.journey_number)

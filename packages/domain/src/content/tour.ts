@@ -25,6 +25,51 @@ export type ItineraryDayInput = {
   title: string;
   location: string;
   description: string;
+  // Day details (owner request, 23 December 2026), all optional.
+  subtitle?: string;
+  media_id?: string;
+  distance?: string;
+  travel_time?: string;
+  /** Metres, as typed. */
+  altitude_m?: string;
+  stay?: string;
+  /** Checkboxes: "true" when the meal is included. */
+  meal_b?: string;
+  meal_l?: string;
+  meal_d?: string;
+};
+
+/** Meals a day can include: breakfast, lunch, dinner. */
+export const MEALS = ["B", "L", "D"] as const;
+export type Meal = (typeof MEALS)[number];
+
+/** The highest altitude a day can be at, in metres (above the highest motorable passes). */
+export const MAX_ALTITUDE_M = 9000;
+
+/** Kinds of journey, for the Journeys page filter (owner decision, 25 December 2026). */
+export const TOUR_TYPES = [
+  ["culture", "Culture & heritage"],
+  ["nature", "Nature & landscapes"],
+  ["adventure", "Adventure & road trips"],
+  ["wildlife", "Wildlife"],
+  ["food", "Food & local life"],
+  ["wellness", "Wellness & slow stays"],
+  ["family", "Family"],
+] as const;
+export type TourType = (typeof TOUR_TYPES)[number][0];
+
+export type ValidItineraryDay = {
+  dayNumber: number;
+  title: string;
+  location: string;
+  description: string;
+  subtitle: string | null;
+  mediaId: string | null;
+  distance: string | null;
+  travelTime: string | null;
+  altitudeM: number | null;
+  stay: string | null;
+  meals: Meal[];
 };
 export type NoteInput = { label: string; body: string };
 export type ExperiencePickInput = { experience_id: string };
@@ -49,6 +94,8 @@ export type TourInput = {
   whoItsFor: string;
   whatsIncluded: string;
   whatsExcluded: string;
+  /** Ticked tour types; left out means none. */
+  tourTypes?: string[];
   priceAmount: string;
   priceCurrency: string;
   priceBasis: string;
@@ -88,6 +135,7 @@ export type ValidTour = {
   whoItsFor: string | null;
   whatsIncluded: string[];
   whatsExcluded: string[];
+  tourTypes: TourType[];
   /** Exact decimal string, never a float (ADR-010). */
   price: { amount: string; currency: string; basis: string | null; note: string | null } | null;
   sellingModes: SellingMode[];
@@ -100,7 +148,7 @@ export type ValidTour = {
   lastReviewedAt: string | null;
   reviewedBy: string | null;
   route: { place: string; nights: number; note: string | null }[];
-  itinerary: { dayNumber: number; title: string; location: string; description: string }[];
+  itinerary: ValidItineraryDay[];
   notes: { label: string; body: string }[];
   faqs: { question: string; answer: string }[];
   /** Experience ids, in display order. */
@@ -158,6 +206,11 @@ export function validateTour(input: TourInput): Result<ValidTour> {
     }
   }
 
+  const tourTypes = [...new Set(input.tourTypes ?? [])];
+  if (!tourTypes.every((t) => TOUR_TYPES.some(([key]) => key === t))) {
+    errors.tourTypes = "Choose from the listed types.";
+  }
+
   const sellingModes = input.sellingModes.filter((m): m is SellingMode =>
     (SELLING_MODES as readonly string[]).includes(m),
   );
@@ -187,11 +240,32 @@ export function validateTour(input: TourInput): Result<ValidTour> {
       if (!d.title.trim()) errors[`itinerary.${i}.title`] = "Title is required.";
       if (!d.location.trim()) errors[`itinerary.${i}.location`] = "Location is required.";
       if (!d.description.trim()) errors[`itinerary.${i}.description`] = "Description is required.";
+      const short = (key: "subtitle" | "distance" | "travel_time" | "stay", max: number) => {
+        const v = optional(d[key] ?? "");
+        if (v && v.length > max) errors[`itinerary.${i}.${key}`] = `At most ${max} characters.`;
+        return v;
+      };
+      let altitudeM: number | null = null;
+      if ((d.altitude_m ?? "").trim()) {
+        const metres = parseWholeNumber((d.altitude_m ?? "").replace(/[,\s]/g, ""));
+        if (metres === undefined || metres > MAX_ALTITUDE_M) {
+          errors[`itinerary.${i}.altitude_m`] =
+            `Enter metres as a whole number up to ${MAX_ALTITUDE_M}.`;
+        } else altitudeM = metres;
+      }
+      const ticked = { B: d.meal_b, L: d.meal_l, D: d.meal_d };
       return {
         dayNumber: dayNumber ?? 0,
         title: d.title.trim(),
         location: d.location.trim(),
         description: d.description.trim(),
+        subtitle: short("subtitle", 160),
+        mediaId: optional(d.media_id ?? ""),
+        distance: short("distance", 40),
+        travelTime: short("travel_time", 40),
+        altitudeM,
+        stay: short("stay", 120),
+        meals: MEALS.filter((m) => ticked[m] === "true"),
       };
     });
 
@@ -250,6 +324,7 @@ export function validateTour(input: TourInput): Result<ValidTour> {
       whoItsFor: optional(input.whoItsFor),
       whatsIncluded: lines(input.whatsIncluded),
       whatsExcluded: lines(input.whatsExcluded),
+      tourTypes: tourTypes as TourType[],
       price,
       sellingModes,
       featured: input.featured,
@@ -267,5 +342,36 @@ export function validateTour(input: TourInput): Result<ValidTour> {
       experiences,
       stays,
     },
+  };
+}
+
+const COPY_SUFFIX = " (copy)";
+const MAX_TITLE = 120;
+const MAX_SLUG = 80;
+
+/**
+ * A copy of a tour for the admin's Duplicate (owner request, 23 December 2026): all of its
+ * content, with "(copy)" on the title, the first free slug ending in -copy, -copy-2 and so on,
+ * a new journey number, not featured, and no review date, since nobody has reviewed the copy.
+ * The caller saves it as a draft, so it stays off the website until someone publishes it.
+ */
+export function copyOfTour(
+  tour: ValidTour,
+  { journeyNumber, takenSlugs }: { journeyNumber: number; takenSlugs: ReadonlySet<string> },
+): ValidTour {
+  const title = `${tour.title.slice(0, MAX_TITLE - COPY_SUFFIX.length)}${COPY_SUFFIX}`;
+  let slug = "";
+  for (let n = 1; !slug || takenSlugs.has(slug); n++) {
+    const ending = n === 1 ? "-copy" : `-copy-${n}`;
+    slug = `${tour.slug.slice(0, MAX_SLUG - ending.length).replace(/-+$/, "")}${ending}`;
+  }
+  return {
+    ...tour,
+    title,
+    slug,
+    journeyNumber,
+    featured: false,
+    lastReviewedAt: null,
+    reviewedBy: null,
   };
 }

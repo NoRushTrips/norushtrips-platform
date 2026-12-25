@@ -23,3 +23,12 @@ export const mainNav: NavItem[] = [
 export function isActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
+
+/**
+ * "Customise for your group" (owner decision, 25 December 2026): Plan your trip with the journey
+ * chosen and the enquiry marked as a customisation.
+ */
+export const customiseHref = (slug: string) => ({
+  pathname: PLAN_YOUR_TRIP_HREF,
+  query: { journey: slug, customise: "1" },
+});

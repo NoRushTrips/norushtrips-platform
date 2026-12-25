@@ -1,5 +1,11 @@
 // Tour repository for the admin (staff sessions; RLS lets content editors see and edit all tours).
-import type { PublishStatus, ValidTour } from "@norush/domain";
+import {
+  MEALS,
+  type PublishStatus,
+  type TourType,
+  type ValidItineraryDay,
+  type ValidTour,
+} from "@norush/domain";
 import type { NoRushClient } from "../client";
 import { toRepositoryError } from "./errors";
 
@@ -57,6 +63,7 @@ export type AdminTourRecord = {
   whoItsFor: string | null;
   whatsIncluded: string[];
   whatsExcluded: string[];
+  tourTypes: TourType[];
   /** Exact decimal text, e.g. "345000.00". */
   priceAmount: string | null;
   priceCurrency: string | null;
@@ -72,7 +79,7 @@ export type AdminTourRecord = {
   lastReviewedAt: string | null;
   reviewedBy: string | null;
   route: { place: string; nights: number; note: string | null }[];
-  itinerary: { dayNumber: number; title: string; location: string; description: string }[];
+  itinerary: ValidItineraryDay[];
   notes: { label: string; body: string }[];
   faqs: { question: string; answer: string }[];
   /** Experience ids, in display order. */
@@ -90,13 +97,14 @@ export async function getTourForEdit(
       `id, publish_status, published_at, updated_at, title, slug, journey_number, duration_days,
       pace_label, best_season, short_description, pacing_summary, regions, summary,
       why_this_journey, pacing_points, highlights, ways_to_tailor, who_its_for, whats_included,
-      whats_excluded,
+      whats_excluded, tour_types,
       indicative_price_amount::text, indicative_price_currency, indicative_price_basis,
       indicative_price_note, selling_modes, featured, hero_media_id, hero_video_id, seo_title, seo_description,
       last_reviewed_at, reviewed_by,
       tour_destinations(destination_id, is_primary),
       tour_route_stops(position, place, nights, note),
-      itinerary_days(day_number, title, location, description),
+      itinerary_days(day_number, title, location, description, subtitle, media_id, distance,
+        travel_time, altitude_m, stay, meals),
       tour_notes(position, label, body),
       faqs(position, question, answer),
       tour_experiences(position, experience_id),
@@ -129,6 +137,7 @@ export async function getTourForEdit(
     who_its_for: string | null;
     whats_included: string[];
     whats_excluded: string[];
+    tour_types: string[];
     indicative_price_amount: string | null;
     indicative_price_currency: string | null;
     indicative_price_basis: string | null;
@@ -143,7 +152,19 @@ export async function getTourForEdit(
     reviewed_by: string | null;
     tour_destinations: { destination_id: string; is_primary: boolean }[];
     tour_route_stops: { position: number; place: string; nights: number; note: string | null }[];
-    itinerary_days: { day_number: number; title: string; location: string; description: string }[];
+    itinerary_days: {
+      day_number: number;
+      title: string;
+      location: string;
+      description: string;
+      subtitle: string | null;
+      media_id: string | null;
+      distance: string | null;
+      travel_time: string | null;
+      altitude_m: number | null;
+      stay: string | null;
+      meals: string[];
+    }[];
     tour_notes: { position: number; label: string; body: string }[];
     faqs: { position: number; question: string; answer: string }[];
     tour_experiences: { position: number; experience_id: string }[];
@@ -174,6 +195,7 @@ export async function getTourForEdit(
     whoItsFor: t.who_its_for,
     whatsIncluded: t.whats_included,
     whatsExcluded: t.whats_excluded,
+    tourTypes: t.tour_types as TourType[],
     priceAmount: t.indicative_price_amount,
     priceCurrency: t.indicative_price_currency,
     priceBasis: t.indicative_price_basis,
@@ -199,6 +221,13 @@ export async function getTourForEdit(
         title: d.title,
         location: d.location,
         description: d.description,
+        subtitle: d.subtitle,
+        mediaId: d.media_id,
+        distance: d.distance,
+        travelTime: d.travel_time,
+        altitudeM: d.altitude_m,
+        stay: d.stay,
+        meals: MEALS.filter((m) => d.meals.includes(m)),
       })),
     notes: byPosition(t.tour_notes).map(({ label, body }) => ({ label, body })),
     faqs: byPosition(t.faqs).map(({ question, answer }) => ({ question, answer })),
@@ -264,6 +293,7 @@ export async function saveTour(client: NoRushClient, id: string, tour: ValidTour
       who_its_for: tour.whoItsFor ?? "",
       whats_included: tour.whatsIncluded,
       whats_excluded: tour.whatsExcluded,
+      tour_types: tour.tourTypes,
       // Sent as text so the database casts it straight to numeric (ADR-010).
       indicative_price_amount: tour.price?.amount ?? "",
       indicative_price_currency: tour.price?.currency ?? "",
@@ -284,6 +314,13 @@ export async function saveTour(client: NoRushClient, id: string, tour: ValidTour
       title: d.title,
       location: d.location,
       description: d.description,
+      subtitle: d.subtitle ?? "",
+      media_id: d.mediaId ?? "",
+      distance: d.distance ?? "",
+      travel_time: d.travelTime ?? "",
+      altitude_m: d.altitudeM === null ? "" : String(d.altitudeM),
+      stay: d.stay ?? "",
+      meals: d.meals,
     })),
     p_notes: tour.notes,
     p_faqs: tour.faqs,
@@ -301,6 +338,13 @@ export async function setTourStatus(
 ): Promise<void> {
   const { error } = await client.from("tours").update({ publish_status: status }).eq("id", id);
   if (error) throw fail("change the status", error);
+}
+
+/** Every tour's slug, published or not, so a new one can avoid them. */
+export async function listTourSlugs(client: NoRushClient): Promise<string[]> {
+  const { data, error } = await client.from("tours").select("slug");
+  if (error) throw fail("load the tour slugs", error);
+  return data.map((t) => t.slug);
 }
 
 export async function nextJourneyNumber(client: NoRushClient): Promise<number> {

@@ -99,14 +99,14 @@ export function SectionTabs({
     const ul = list.current;
     const link = ul?.querySelector<HTMLElement>(`[data-section="${active}"]`);
     if (ul && link && ul.scrollWidth > ul.clientWidth) {
-      ul.scrollTo({ left: link.offsetLeft - 16, behavior: "smooth" });
+      ul.scrollTo({ left: link.offsetLeft - 20, behavior: "smooth" });
     }
   }, [active]);
 
   const tabs = (
     <ul
       ref={list}
-      className="flex h-(--subnav-h) items-stretch gap-6 overflow-x-auto px-5 [scrollbar-width:none] md:gap-7 md:px-8 lg:px-0"
+      className="flex h-(--subnav-h) items-stretch gap-6 overflow-x-auto px-5 [scrollbar-width:none] md:gap-7 md:px-8 lg:-mx-3.5 lg:px-3.5"
     >
       {sections.map((s) => {
         const current = s.id === active;
@@ -118,15 +118,20 @@ export function SectionTabs({
               onClick={(e) => go(e, s.id)}
               aria-current={current ? "location" : undefined}
               className={cn(
-                // V1 section menu (docs/05 §5): small grey links; the current one ink, bold and
-                // underlined in pine.
-                "flex items-center border-b-2 text-[0.875rem] whitespace-nowrap transition-colors",
-                current
-                  ? "border-pine font-semibold text-ink"
-                  : "border-transparent text-dusk hover:text-ink",
+                // V1 section menu (docs/05 §5): small grey links; the current one bold pine on a
+                // yellow pill. The pill reaches past the words, so they line up with the page.
+                "flex items-center text-[0.9375rem] whitespace-nowrap transition-colors",
+                current ? "font-bold text-pine" : "text-dusk hover:text-ink",
               )}
             >
-              {s.label}
+              <span
+                className={cn(
+                  "-mx-3.5 rounded-full px-3.5 py-1.5 transition-colors motion-reduce:transition-none",
+                  current && "bg-yellow",
+                )}
+              >
+                {s.label}
+              </span>
             </a>
           </li>
         );

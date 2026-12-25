@@ -1,0 +1,364 @@
+{
+  "checked_on": "2026-12-25",
+  "destination": {
+    "name": "Ladakh",
+    "slug": "ladakh",
+    "summary": "High desert valleys, old monasteries and lakes above 4,000 metres, travelled at the pace the altitude asks for.",
+    "intro": "A high, dry land between the Himalaya and the Karakoram, where the first thing to plan is rest: two quiet days in Leh make everything after them better.",
+    "overview": [
+      "Ladakh is a high plateau in India's far north, cut by the Indus and its tributaries and ringed by passes above 5,000 metres. Villages of whitewashed houses and barley fields follow the rivers, and monasteries such as Thiksey, Hemis and Alchi have looked over the same valleys for centuries.",
+      "It is often planned as a race: land in Leh, cross Khardung La the next morning and see Nubra and Pangong in a few hours each. At 3,500 metres and above, that pace is tiring and can be dangerous; the Ladakh administration asks every visitor to rest for at least 48 hours in Leh before going higher.",
+      "We plan it the other way round: the first days in and around Leh, one high pass at a time, and at least two nights wherever you stay, so there is time to sit in a monastery courtyard or watch the light move across a lake."
+    ],
+    "qualities": [
+      {
+        "title": "Monasteries in the landscape",
+        "body": "Thiksey, Hemis, Alchi and Lamayuru sit on ridges and in valleys as they have for centuries. Early mornings, at prayer time, are the quietest time to visit."
+      },
+      {
+        "title": "Space and light",
+        "body": "Wide, dry valleys under some of the clearest skies in India. Away from Leh, the nights are dark enough to see the Milky Way."
+      },
+      {
+        "title": "High lakes",
+        "body": "Pangong Tso and Tso Moriri lie above 4,000 metres and change colour through the day. They reward a night or two, not a day trip."
+      },
+      {
+        "title": "Life in the villages",
+        "body": "Family homestays in the Sham Valley and beyond open Ladakhi kitchens, barley fields and apricot orchards to guests."
+      },
+      {
+        "title": "Dry when India is wet",
+        "body": "The mountains keep most of the monsoon out, so July and August, rainy across much of India, are among the best months here."
+      }
+    ],
+    "places": [
+      {
+        "name": "Leh",
+        "suggested_stay": "3–4 nights",
+        "description": "The old town, the palace and Shanti Stupa, with Thiksey, Shey and Hemis close by. The place to rest and acclimatise before going higher."
+      },
+      {
+        "name": "Sham Valley",
+        "suggested_stay": "2 nights",
+        "description": "Lower, gentler villages west of Leh: the old temples at Alchi, Likir monastery and apricot orchards, with the meeting of the Indus and Zanskar on the way."
+      },
+      {
+        "name": "Nubra Valley",
+        "suggested_stay": "2–3 nights",
+        "description": "Over Khardung La to sand dunes, Bactrian camels and orchards along the Shyok river, with Diskit monastery above the valley."
+      },
+      {
+        "name": "Pangong Tso",
+        "suggested_stay": "2 nights",
+        "description": "A long, high lake that stretches into Tibet and turns from grey to deep blue through the day. Best once you are well acclimatised; nights are cold even in summer."
+      },
+      {
+        "name": "Tso Moriri",
+        "suggested_stay": "2 nights",
+        "description": "A quieter and higher lake in Changthang, with the village of Korzok on its shore. For travellers already comfortable at altitude."
+      },
+      {
+        "name": "Lamayuru",
+        "suggested_stay": "1–2 nights",
+        "description": "One of Ladakh's oldest monasteries, above eroded hills often called the moonland; an easy stop between the Sham Valley and the road to Kargil."
+      }
+    ],
+    "seasons": [
+      {
+        "name": "Spring",
+        "months": "April – May",
+        "note": "Quiet and cool, with cold nights; the high passes and the road from Manali usually open in May.",
+        "recommended": false
+      },
+      {
+        "name": "Summer",
+        "months": "June – September",
+        "note": "Warm, dry days, every road open and the monasteries' summer festivals. Our favourite time.",
+        "recommended": true
+      },
+      {
+        "name": "Autumn",
+        "months": "October",
+        "note": "Clear skies, golden poplars and far fewer visitors; nights fall below freezing.",
+        "recommended": false
+      },
+      {
+        "name": "Winter",
+        "months": "November – March",
+        "note": "Very cold, as low as -30°C, and mostly reached by air. For experienced winter travellers.",
+        "recommended": false
+      }
+    ],
+    "when_to_go_summary": "June to September is the season: the passes are open, the days are warm and the monsoon that soaks most of India rarely reaches here. May and early October are quieter, with cold nights; in winter Ladakh is very cold and mostly reached by air.",
+    "must_know": [
+      {
+        "topic": "health",
+        "body": "Plan at least 48 hours of rest in Leh before going higher, as the Ladakh administration advises: no strenuous activity, alcohol or smoking in those first days, and plenty of water. Ask your doctor before you travel about medicine for altitude."
+      },
+      {
+        "topic": "getting_around",
+        "body": "Most travellers fly into Leh. The roads from Manali and Srinagar usually open around May and close with the autumn snow; they are long, high drives, so we break them with nights on the way."
+      },
+      {
+        "topic": "culture",
+        "body": "Walk clockwise around monasteries, stupas and prayer wheels, dress modestly in monasteries and ask before photographing people."
+      },
+      {
+        "topic": "money",
+        "body": "Carry cash: ATMs and card payments are few outside Leh."
+      },
+      {
+        "topic": "connectivity",
+        "body": "Prepaid SIM cards from other states do not work in Ladakh; a postpaid connection usually does. Expect little or no signal in Nubra, at the lakes and on the passes."
+      },
+      {
+        "topic": "other",
+        "body": "Ladakh is dry and fragile: carry a refillable bottle, avoid plastic and take your rubbish back with you. Do not drink untreated water from streams."
+      }
+    ],
+    "visa": {
+      "requirement": "not_required",
+      "how_to_apply": "Indian citizens need no visa and no Inner Line Permit. For areas such as Nubra, Pangong and Tso Moriri, pay the environment fee, Red Cross fund and wildlife fee online on the LAHDC Leh portal, then carry the receipt, your ID and, if you flew in, your boarding pass to Leh for the check posts. We arrange this for you.",
+      "processing_time": "Immediate: the receipt is issued online.",
+      "cost": "",
+      "official_url": "https://www.lahdclehpermit.in/",
+      "checked_at": "2026-12-25"
+    },
+    "faqs": [
+      {
+        "question": "How many days do I need in Ladakh?",
+        "answer": "At least seven or eight, so the first two can be spent resting in Leh. Ten to twelve days lets you add Nubra and a lake without rushing, with two nights in each place."
+      },
+      {
+        "question": "When is the best time to visit Ladakh?",
+        "answer": "June to September, when the passes and roads are open and the days are warm and dry. May and October are quieter and colder; winter is very cold."
+      },
+      {
+        "question": "Will the altitude affect me?",
+        "answer": "Most people feel it on arrival in Leh, at about 3,500 metres. The Ladakh administration asks visitors to rest for at least 48 hours before going higher; that, and climbing gradually, make the biggest difference. Check with your doctor before travelling."
+      },
+      {
+        "question": "Do Indian citizens need a permit for Ladakh?",
+        "answer": "No Inner Line Permit is needed. For areas such as Nubra, Pangong and Tso Moriri, Indian visitors pay an environment fee, Red Cross fund and wildlife fee online on the LAHDC Leh portal and carry the receipt. We arrange this for you."
+      },
+      {
+        "question": "How do I get to Ladakh?",
+        "answer": "Most travellers fly to Leh from Delhi or another Indian city. The roads from Manali and Srinagar usually open around May and close with the snow in autumn; they are long, high drives best broken with nights on the way."
+      },
+      {
+        "question": "Is Ladakh suitable for children and older travellers?",
+        "answer": "Often, with care: plan extra rest, stay at lower places such as Leh and the Sham Valley first, and talk to your doctor before booking. We shape the route around everyone in your group."
+      }
+    ],
+    "seo_title": "Ladakh, slowly: monasteries, high lakes and time | NoRush",
+    "seo_description": "Ladakh at an unhurried pace: rest in Leh, then Nubra, the Sham Valley and Pangong, two nights each. Best time, permits and altitude advice.",
+    "point_of_view": "Ladakh is best travelled by letting the altitude set the pace: arrive, rest, and only then go higher. The valleys, monasteries and lakes are still there on day three.",
+    "point_of_view_principles": [
+      "Two full days in Leh before going higher",
+      "At least two nights everywhere you stay",
+      "One high pass at a time",
+      "Lower villages before high lakes"
+    ]
+  },
+  "hero_photo": 1,
+  "share_photo": 1,
+  "photos": [
+    {
+      "caption": "Pangong Tso and its valley",
+      "alt_text": "A deep blue lake curving between brown mountains under a bright sky with white clouds.",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Pangong_Lake%2C_Ladakh_valley.jpg/3840px-Pangong_Lake%2C_Ladakh_valley.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Pangong_Lake,_Ladakh_valley.jpg",
+      "source": "Wikimedia Commons",
+      "credit": "Mohanrangaphotography",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "not_ai": "Sony ILCE-7RM3A in the file details, taken 2021-05-31, no AI category on Commons.",
+      "media_id": "3fe97d7c-d4b6-4597-8fb3-f9465a251e70"
+    },
+    {
+      "caption": "Thiksey Monastery on its ridge",
+      "alt_text": "A white monastery climbing a hill in tiers to red buildings at the top, with green trees below and a clear blue sky.",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Thiksey_Monastery%2C_Ladakh_01.jpg/3840px-Thiksey_Monastery%2C_Ladakh_01.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Thiksey_Monastery,_Ladakh_01.jpg",
+      "source": "Wikimedia Commons",
+      "credit": "Bernard Gagnon",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "not_ai": "Canon Canon EOS REBEL T4i in the file details, taken 2018-05-10, no AI category on Commons.",
+      "media_id": "16937fe5-ed43-4940-a990-b825df7b5f3a"
+    },
+    {
+      "caption": "Shanti Stupa's golden roof above Leh",
+      "alt_text": "A golden pagoda roof in the foreground, with sunlit bare mountains and a small white building on a ridge under a dark sky.",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Leh_Palace_-_Leh_-_Ladakh_-_View_from_Shanti_Stupa.jpg/3840px-Leh_Palace_-_Leh_-_Ladakh_-_View_from_Shanti_Stupa.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Leh_Palace_-_Leh_-_Ladakh_-_View_from_Shanti_Stupa.jpg",
+      "source": "Wikimedia Commons",
+      "credit": "Sumit Das",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "not_ai": "Sony ILCE-7M3 in the file details, taken 2019-06-04, no AI category on Commons.",
+      "media_id": "e3c5df23-4edd-4967-81ff-8208f4f00293"
+    },
+    {
+      "caption": "Leh Palace in the morning",
+      "alt_text": "A tall, many-storeyed palace of mud brick and wooden balconies on a rocky hillside, with a white stupa and a red building in front.",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Leh_Palace_Morning_View.jpg/3840px-Leh_Palace_Morning_View.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Leh_Palace_Morning_View.jpg",
+      "source": "Wikimedia Commons",
+      "credit": "RPSkokie",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "not_ai": "Canon Canon EOS 1100D in the file details, taken 2021-09-25, no AI category on Commons.",
+      "media_id": "0a14ff04-cc32-4540-b9a8-1bc4fdfaa804"
+    },
+    {
+      "caption": "Sand dunes in the Nubra Valley",
+      "alt_text": "Pale grey sand dunes rolling across a valley floor, with a line of green trees and steep mountains behind.",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Nubra_Sand_Dunes.jpg/3840px-Nubra_Sand_Dunes.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Nubra_Sand_Dunes.jpg",
+      "source": "Wikimedia Commons",
+      "credit": "Raghavan V",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "not_ai": "Nikon NIKON D3100 in the file details, taken 2012-08-16, no AI category on Commons.",
+      "media_id": "af7a1b9e-7c29-4478-b32d-c41e5cb29ee8"
+    },
+    {
+      "caption": "The Shyok river at Hunder",
+      "alt_text": "A shallow river reflecting trees and grassland, with clouds hanging low over mountains and snowy peaks above.",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Shyok_river_at_Hunder%2C_Nubra_valley.jpg/3840px-Shyok_river_at_Hunder%2C_Nubra_valley.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Shyok_river_at_Hunder,_Nubra_valley.jpg",
+      "source": "Wikimedia Commons",
+      "credit": "Rupak Sarkar",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "not_ai": "Canon Canon EOS 1000D in the file details, taken 2014-09-06, no AI category on Commons.",
+      "media_id": "f759e052-5a6f-4644-b820-efe1a5cd2219"
+    },
+    {
+      "caption": "Bactrian camels at Hunder",
+      "alt_text": "A two-humped camel with a colourful saddle cloth resting on sand, with more camels and bare mountains behind.",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Bactrian_camels_at_Hunder_sand_dunes_Ladakh.jpg/3840px-Bactrian_camels_at_Hunder_sand_dunes_Ladakh.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Bactrian_camels_at_Hunder_sand_dunes_Ladakh.jpg",
+      "source": "Wikimedia Commons",
+      "credit": "Lianguanlun",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "not_ai": "Sony ILCE-6000 in the file details, taken 2017-07-26, no AI category on Commons.",
+      "media_id": "8ea5ad74-dcb5-4c3c-86f2-0373e78cb3a8"
+    },
+    {
+      "caption": "Lamayuru village and monastery",
+      "alt_text": "A village of white and mud houses on a rocky outcrop, with a monastery on top and dark mountains under clouds behind.",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Lamayuru_view_-_1.jpg/3840px-Lamayuru_view_-_1.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Lamayuru_view_-_1.jpg",
+      "source": "Wikimedia Commons",
+      "credit": "Ingo Mehling",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "not_ai": "Canon Canon EOS 750D in the file details, taken 2018-05-22, no AI category on Commons.",
+      "media_id": "db0dd329-2b33-47e2-9f75-09211cb00d2c"
+    },
+    {
+      "caption": "Prayer wheels at Alchi Monastery",
+      "alt_text": "Four old wooden prayer wheels in a niche of a whitewashed wall, under a weathered red-painted frame.",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Alchi_Monastery_11.jpg/3840px-Alchi_Monastery_11.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Alchi_Monastery_11.jpg",
+      "source": "Wikimedia Commons",
+      "credit": "Bernard Gagnon",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "not_ai": "Canon EOS REBEL T4i in the file details, taken 2018-05-11, no AI category on Commons.",
+      "media_id": "98a80459-db6f-45fc-a299-9238419a37f7"
+    },
+    {
+      "caption": "Hemis Monastery",
+      "alt_text": "A paved monastery courtyard with tall prayer flag poles, whitewashed walls, carved red and green balconies and a rocky hillside behind.",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Hemis_Monastery_02.jpg/3840px-Hemis_Monastery_02.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Hemis_Monastery_02.jpg",
+      "source": "Wikimedia Commons",
+      "credit": "Bernard Gagnon",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "not_ai": "Canon Canon EOS REBEL T4i in the file details, taken 2018-05-10, no AI category on Commons.",
+      "media_id": "087ba422-dcf7-446b-83d9-b24874c78d32"
+    },
+    {
+      "caption": "Where the Indus and Zanskar meet",
+      "alt_text": "A green river and a grey river meeting in a wide valley of bare brown mountains, with a road along the left bank.",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Confluence_of_Indus_and_Zanskar_rivers.jpg/3840px-Confluence_of_Indus_and_Zanskar_rivers.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Confluence_of_Indus_and_Zanskar_rivers.jpg",
+      "source": "Wikimedia Commons",
+      "credit": "Bernard Gagnon",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "not_ai": "Canon Canon EOS REBEL T4i in the file details, taken 2018-05-11, no AI category on Commons.",
+      "media_id": "3c2f699a-2797-4a6d-b9f1-53fd4e8a043a"
+    },
+    {
+      "caption": "Tso Moriri",
+      "alt_text": "A pole wrapped in faded prayer flags on a dry plain, with a deep blue lake, distant snowy peaks and white clouds behind.",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Lake_Tso_Moriri%2C_Ladakh.jpg/3840px-Lake_Tso_Moriri%2C_Ladakh.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Lake_Tso_Moriri,_Ladakh.jpg",
+      "source": "Wikimedia Commons",
+      "credit": "Aloktripathy86",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "not_ai": "Nikon NIKON D3300 in the file details, taken 2025-09-12, no AI category on Commons.",
+      "media_id": "98753e87-e0c4-4051-9e9b-f3436ab554a5"
+    },
+    {
+      "caption": "Tso Moriri from Korzok",
+      "alt_text": "A still lake reflecting brown mountains with snow on their tops, under a dark blue sky streaked with white cloud.",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Tso_Moriri_lake.jpg/3840px-Tso_Moriri_lake.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tso_Moriri_lake.jpg",
+      "source": "Wikimedia Commons",
+      "credit": "Utsav Chatterjee",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "not_ai": "Canon Canon EOS 1100D in the file details, taken 2015-06-20, no AI category on Commons.",
+      "media_id": "bf8fb326-76e6-4bec-9df1-8f06becee97a"
+    },
+    {
+      "caption": "Terraced fields at Lamayuru",
+      "alt_text": "Terraced fields with haystacks, rows of poplar trees and a few houses in a dry valley below steep, eroded slopes.",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Lamayuru%2C_Valley%2C_Terraces%2C_Ladakh%2C_India.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Lamayuru,_Valley,_Terraces,_Ladakh,_India.jpg",
+      "source": "Wikimedia Commons",
+      "credit": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "not_ai": "Olympus C70Z,C7000Z in the file details, taken 2007-09-14, no AI category on Commons.",
+      "media_id": "c0b6ceb2-8109-43ff-bfd5-994f9ca9384c"
+    },
+    {
+      "caption": "Houses at Lamayuru",
+      "alt_text": "Flat-roofed mud and stone houses stacked on a slope, some in ruins, with a wall of eroded grey rock behind.",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Lamayuru%2C_Houses%2C_Ladakh%2C_India.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Lamayuru,_Houses,_Ladakh,_India.jpg",
+      "source": "Wikimedia Commons",
+      "credit": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "not_ai": "Olympus C70Z,C7000Z in the file details, taken 2007-09-14, no AI category on Commons.",
+      "media_id": "a30cdc11-b65b-4502-ad91-0805932de534"
+    }
+  ],
+  "sources": [
+    "https://tourism.ladakh.gov.in/advisory",
+    "https://www.lahdclehpermit.in/",
+    "https://www.lahdclehpermit.in/faq/",
+    "https://www.lahdclehpermit.in/healthadvisory",
+    "https://leh.nic.in/48-hours-acclimatization-for-tourists-arriving-in-leh/",
+    "https://police.ladakh.gov.in/pages/touristsafety.html",
+    "https://www.deccanherald.com/opinion/ladakh-best-enjoyed-responsibly-2641343",
+    "https://en.wikipedia.org/wiki/Protected_and_restricted_areas_of_India"
+  ],
+  "notes": [
+    "The fee amounts for Indian visitors (environment fee, Red Cross fund, wildlife fee) are not stated on the portal pages read; the cost is left empty. Check the official form before quoting a figure.",
+    "Road opening months (Manali and Srinagar roads, usually around May) vary with snow each year; the text says 'usually'.",
+    "Prepaid SIM rule is from travel guides and a 2022 parliamentary answer, not an operator page; worth confirming with an operator.",
+    "Foreign visitors' Protected Area Permit rules changed in December 2026; this record covers Indian passport holders only."
+  ]
+}

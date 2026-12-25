@@ -27,18 +27,9 @@ function motionAllowed() {
  * Plays a hero video over the hero image, which stays as the poster, the largest paint and the
  * fallback. The video loads only after the page does, and not at all for visitors who prefer
  * reduced motion or have data saving on. A labelled control pauses it (WCAG 2.2.2).
- *
- * controls: "page" places the control on the page margins (full-screen hero; below the
- * navigation bar on small screens, level with the text's bottom on large ones); "card" places it
- * in the corner of the image card (split hero).
+ * The control sits at the top right, just below the navigation bar, as on the home hero.
  */
-export function HeroVideo({
-  video,
-  controls = "page",
-}: {
-  video: HeroVideoData;
-  controls?: "page" | "card";
-}) {
+export function HeroVideo({ video }: { video: HeroVideoData }) {
   const ref = useRef<HTMLVideoElement>(null);
   const allowed = useMotionAllowed();
   const [playing, setPlaying] = useState(false);
@@ -74,18 +65,13 @@ export function HeroVideo({
           playing ? "opacity-100" : "opacity-0"
         }`}
       />
-      {playing &&
-        (controls === "page" ? (
-          <div className="pointer-events-none absolute inset-x-0 top-20 z-10 lg:top-auto lg:bottom-0">
-            <Container className="flex justify-end lg:pb-20">
-              <PlaybackButton paused={paused} onClick={toggle} />
-            </Container>
-          </div>
-        ) : (
-          <div className="absolute right-4 bottom-4 z-10">
+      {playing && (
+        <div className="pointer-events-none absolute inset-x-0 top-[calc(var(--nav-bottom)+1rem)] z-10">
+          <Container className="flex justify-end">
             <PlaybackButton paused={paused} onClick={toggle} />
-          </div>
-        ))}
+          </Container>
+        </div>
+      )}
     </>
   );
 }

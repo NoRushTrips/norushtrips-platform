@@ -22,8 +22,12 @@ export function useUnsavedChanges(state: FormState) {
   const formRef = useCallback((form: HTMLFormElement | null) => {
     if (!form) return;
     // Typing in a dialog (e.g. the media picker's search) is not an edit to the form.
+    // Deferred: re-rendering in the middle of the event would undo the first keystroke in a
+    // controlled field (RowsEditor rows) before React has stored it.
     const mark = (event: Event) => {
-      if (!(event.target instanceof Element && event.target.closest("dialog"))) setDirty(true);
+      if (!(event.target instanceof Element && event.target.closest("dialog"))) {
+        setTimeout(() => setDirty(true));
+      }
     };
     form.addEventListener("input", mark);
     form.addEventListener("change", mark);

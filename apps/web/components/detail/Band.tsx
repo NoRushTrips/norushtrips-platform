@@ -19,7 +19,7 @@ export function Band({ tone, children }: { tone?: BandTone; children: ReactNode 
         // dropped (a dark card such as "Why this journey" keeps its look).
         // V1 (docs/05 §5): tight spacing, and a hairline between sections (not under the section
         // tabs, which have their own).
-        "border-t border-cloud py-9 md:py-14 [nav+&]:border-t-0 [&>*]:mt-0!",
+        "border-t border-cloud py-9 md:py-14 [nav+&]:border-t-0 [nav+&]:pt-7 lg:[nav+&]:pt-9 [&>*]:mt-0!",
         "[&>.surface-card]:rounded-none! [&>.surface-card]:border-0! [&>.surface-card]:bg-transparent! [&>.surface-card]:p-0! [&>.surface-card]:shadow-none!",
         tone === "mist" &&
           "bg-mist shadow-[0_0_0_100vmax_var(--color-mist)] [clip-path:inset(0_-100vmax)]",

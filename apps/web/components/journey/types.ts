@@ -41,6 +41,18 @@ export type JourneyCardData = {
   heroImage: JourneyImage;
   /** Whether the journey has its own page yet; without one, the card leads to Plan Your Trip. */
   hasPage: boolean;
+  /** Sold as private journeys (FIT) on the traveller's dates. */
+  isPrivate: boolean;
+  /** Sold as group departures on set dates (FIXED_DEPARTURE). */
+  isGroup: boolean;
+  /** Kinds of journey, e.g. "culture", "nature" (TOUR_TYPES). */
+  tourTypes: string[];
+  /** The primary destination's slug, for the region filter. */
+  destinationSlug?: string;
+  /** Months (1–12) read from the best time, for the Travel month filter; empty when unknown. */
+  bestMonths: number[];
+  /** The indicative "from" price in whole units (e.g. rupees), for the price filter only. */
+  price?: { major: number; currency: string };
 };
 
 // ── Journey Detail (blueprint §10; playbook Phase 6) ──────────────────────────────
@@ -57,6 +69,18 @@ export type ItineraryDay = {
   title: string;
   location: string;
   description: string;
+  /** Day details (owner request, 23 December 2026), each optional. */
+  subtitle?: string;
+  image?: JourneyImage;
+  /** As written, e.g. "120 km". */
+  distance?: string;
+  /** As written, e.g. "4–5 hrs". */
+  travelTime?: string;
+  /** Metres; the page also shows feet. */
+  altitudeM?: number;
+  stay?: string;
+  /** "B", "L" and "D", in that order. */
+  meals: string[];
 };
 
 export type JourneyExperience = {
@@ -111,6 +135,8 @@ export type JourneyDetail = JourneyCardData & {
   goodToKnow: GoodToKnowItem[];
   /** Visa rules and must-know points of the journey's primary destination, when published. */
   travel?: TravelInfo;
+  /** The primary destination's main photo, when published: the postcard in Before you go. */
+  destinationImage?: JourneyImage;
   // ── Search & AI discoverability (ADR-011) ──
   /** Who this journey suits, in one sentence. */
   whoItsFor?: string;

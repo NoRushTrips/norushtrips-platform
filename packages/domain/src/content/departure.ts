@@ -21,7 +21,12 @@ export type DepartureInput = {
   /** Empty means "start date + tour duration − 1". */
   endDate: string;
   status: string;
+  /** Maximum group size. */
   capacity: string;
+  /** Minimum group size; empty for none. */
+  minGroupSize: string;
+  /** Places booked so far; empty means none. */
+  bookedCount: string;
   priceAmount: string;
   priceCurrency: string;
   notes: string;
@@ -35,7 +40,10 @@ export type ValidDeparture = {
   startDate: string;
   endDate: string;
   status: DepartureStatus;
+  /** Maximum group size; null for no limit. */
   capacity: number | null;
+  minGroupSize: number | null;
+  bookedCount: number;
   /** Exact decimal string, never a float (ADR-010); null uses the tour's indicative price. */
   price: { amount: string; currency: string } | null;
   notes: string | null;
@@ -53,6 +61,24 @@ function parseDate(text: string): Date | undefined {
 
 const addDays = (date: Date, days: number) =>
   new Date(date.getTime() + days * 86_400_000).toISOString().slice(0, 10);
+
+/**
+ * The end date of a departure that starts on `startDate` (YYYY-MM-DD) and lasts `durationDays`
+ * days: the start date plus the length minus one. Undefined for an invalid date or length.
+ */
+export function departureEndDate(startDate: string, durationDays: number): string | undefined {
+  const start = parseDate(startDate.trim());
+  if (!start || !Number.isInteger(durationDays) || durationDays < 1) return undefined;
+  return addDays(start, durationDays - 1);
+}
+
+/** Places left, or null when the departure has no maximum. */
+export const placesLeft = (d: { capacity: number | null; bookedCount: number }) =>
+  d.capacity === null ? null : Math.max(d.capacity - d.bookedCount, 0);
+
+/** Travellers still needed to reach the minimum group size (0 once reached or with no minimum). */
+export const neededToRun = (d: { minGroupSize: number | null; bookedCount: number }) =>
+  d.minGroupSize === null ? 0 : Math.max(d.minGroupSize - d.bookedCount, 0);
 
 export function validateDeparture(
   input: DepartureInput,
@@ -84,8 +110,27 @@ export function validateDeparture(
   if (input.capacity.trim()) {
     const n = parseWholeNumber(input.capacity);
     if (!n || n < 1 || n > MAX_DEPARTURE_CAPACITY) {
-      errors.capacity = `Enter a number of places from 1 to ${MAX_DEPARTURE_CAPACITY}.`;
+      errors.capacity = `Enter a group size from 1 to ${MAX_DEPARTURE_CAPACITY}.`;
     } else capacity = n;
+  }
+
+  let minGroupSize: number | null = null;
+  if (input.minGroupSize.trim()) {
+    const n = parseWholeNumber(input.minGroupSize);
+    if (!n || n < 1 || n > MAX_DEPARTURE_CAPACITY) {
+      errors.minGroupSize = `Enter a group size from 1 to ${MAX_DEPARTURE_CAPACITY}.`;
+    } else if (capacity !== null && n > capacity) {
+      errors.minGroupSize = "The minimum is larger than the maximum group size.";
+    } else minGroupSize = n;
+  }
+
+  let bookedCount = 0;
+  if (input.bookedCount.trim()) {
+    const n = parseWholeNumber(input.bookedCount);
+    if (n === undefined) errors.bookedCount = "Enter the number of places booked, e.g. 4.";
+    else if (capacity !== null && n > capacity) {
+      errors.bookedCount = `More places booked than the maximum group size (${capacity}).`;
+    } else bookedCount = n;
   }
 
   // Price: optional, all-or-nothing, exact decimal.
@@ -109,6 +154,8 @@ export function validateDeparture(
       endDate,
       status: status as DepartureStatus,
       capacity,
+      minGroupSize,
+      bookedCount,
       price,
       notes: optional(input.notes),
     },

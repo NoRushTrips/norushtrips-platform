@@ -74,6 +74,8 @@ export async function submitEnquiryForm(fd: FormData): Promise<EnquiryState> {
     phone: text(fd, "phone"),
     email: text(fd, "email"),
     notes: text(fd, "notes"),
+    customise: text(fd, "customise") === "1",
+    customiseChanges: fd.getAll("customiseChanges").map(String),
   });
   if (!result.ok) {
     const steps = Object.keys(result.errors).map((field) => ENQUIRY_FIELD_STEP[field] ?? 3);

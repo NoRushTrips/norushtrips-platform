@@ -25,7 +25,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer business={business} />
-      <div aria-hidden="true" className="h-[calc(5.25rem+env(safe-area-inset-bottom))] bg-white md:hidden" />
+      <div aria-hidden="true" className="h-(--tab-bar-h,4.5rem) bg-white md:hidden" />
       <WhatsAppFloat number={business.whatsapp} />
       <MobileTabBar whatsapp={business.whatsapp} />
       <AttributionCapture />

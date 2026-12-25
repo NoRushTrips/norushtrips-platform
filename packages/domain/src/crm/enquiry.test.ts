@@ -60,6 +60,8 @@ describe("validateEnquiry", () => {
         phone: "+919876543210",
         email: "asha@example.com",
         notes: null,
+        customise: false,
+        customiseChanges: [],
       },
     });
   });
@@ -123,5 +125,44 @@ describe("validateEnquiry", () => {
     const result = validateEnquiry({ ...valid, email: "asha@", children: "11" }, TODAY);
     expect(result.ok).toBe(false);
     if (!result.ok) expect(Object.keys(result.errors).sort()).toEqual(["children", "email"]);
+  });
+});
+
+describe("validateEnquiry: customise for your group", () => {
+  it("keeps a customisation of the chosen journey and its changes, once each", () => {
+    const result = validateEnquiry(
+      {
+        ...valid,
+        journeySlug: "ladakh-land-of-passes",
+        customise: true,
+        customiseChanges: ["slower", "own_group", "slower"],
+      },
+      TODAY,
+    );
+    expect(result.ok && result.value).toMatchObject({
+      customise: true,
+      customiseChanges: ["slower", "own_group"],
+    });
+  });
+
+  it("is an ordinary enquiry without a journey", () => {
+    const result = validateEnquiry(
+      { ...valid, journeySlug: "", customise: true, customiseChanges: ["longer"] },
+      TODAY,
+    );
+    expect(result.ok && result.value).toMatchObject({ customise: false, customiseChanges: [] });
+  });
+
+  it("refuses changes that are not on the list", () => {
+    const result = validateEnquiry(
+      {
+        ...valid,
+        journeySlug: "japan-unhurried",
+        customise: true,
+        customiseChanges: ["helicopter"],
+      },
+      TODAY,
+    );
+    expect(!result.ok && result.errors.customiseChanges).toBe("Choose from the listed options.");
   });
 });

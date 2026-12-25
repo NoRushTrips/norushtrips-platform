@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { can } from "@norush/auth";
-import { getAccommodationForEdit, listDestinationOptions } from "@norush/database";
+import {
+  getAccommodationForEdit,
+  getAccommodationResearch,
+  listAccommodationPhotos,
+  listDestinationOptions,
+} from "@norush/database";
 import { Eyebrow, Heading, Text } from "@norush/ui";
 import { DeleteButton } from "@/components/DeleteButton";
 import { FormSection } from "@/components/form/fields";
@@ -12,6 +17,7 @@ import { requireStaff } from "@/lib/staff";
 import { staffDb } from "@/lib/supabase";
 import { AccommodationForm } from "../AccommodationForm";
 import { deleteAccommodationAction } from "../actions";
+import { HotelResearch } from "../HotelResearch";
 
 type PageProps = { params: Promise<{ id: string }>; searchParams: Promise<{ created?: string }> };
 
@@ -25,10 +31,12 @@ export default async function EditAccommodationPage({ params, searchParams }: Pa
   const { id } = await params;
   const { created } = await searchParams;
   const db = await staffDb();
-  const [accommodation, destinations, library] = await Promise.all([
+  const [accommodation, destinations, library, research, photos] = await Promise.all([
     getAccommodationForEdit(db, id),
     listDestinationOptions(db),
     getMediaLibrary(db),
+    getAccommodationResearch(db, id),
+    listAccommodationPhotos(db, id),
   ]);
   if (!accommodation) notFound();
   const canEdit = can(staff.roles, "content.edit");
@@ -61,6 +69,7 @@ export default async function EditAccommodationPage({ params, searchParams }: Pa
       ) : (
         <Text muted>You can view places to stay but not edit them.</Text>
       )}
+      {research && <HotelResearch research={research} photos={photos} />}
       <FormSection title="Tours">
         <UsedBy tours={accommodation.usedBy} thing="place to stay" />
       </FormSection>

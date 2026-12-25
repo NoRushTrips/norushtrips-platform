@@ -292,3 +292,118 @@ Production logo assets — final vector artwork of the nr monogram (needed from 
 ## Tagline and logo final (owner decisions, 1 December 2026)
 
 The tagline is "Unrushed trips." everywhere: the home hero, the browser title ("NoRush · Unrushed trips."), the footer, the About line band and the site's search and AI metadata. "Time well travelled." is retired, which updates the master tagline in 02_NORUSH_BRAND_SYSTEM.md. The road-N mark (a road that bends once, drawn as an N, always yellow) with the wordmark "NoRush Trips" is the final logo. Business facts for the brand guidelines are left unconfirmed for now.
+
+## Journey and destination hero (owner decision, 17 December 2026)
+
+Journey and destination pages open with a full-screen photograph (or the destination's video) that runs under the navigation bar, with the title and facts over it, and on destinations the lead and actions, like the home hero's closing screen. The breadcrumb moves below the hero. Both pages share one component (PhotoHero). This replaces the title-first hero and the journey page's three-photo gallery; the two smaller photos still appear under Experiences.
+
+## Destination and journey pages share one look (owner decisions, 17 December 2026)
+
+Destination and journey pages are built from the same parts: section titles in extra-bold capitals with a pale grey second line, a yellow pill on the current item of the section menu, large yellow numbers, taped postcards, the home page's postcard frame for cards, and questions split in two with the first one open. The details are in 05_NORUSH_WEBSITE_V1_GUIDELINES.md.
+
+Destination pages no longer show the NoRush view; When to go and the visa rules move into "Before you go", with one tree drawn in four seasons. The NoRush view's text stays in the admin. On journey pages the trip card stays beside the Overview and Itinerary, so the Overview there has one column and no postcard; highlights and pacing move into the Overview, and visa and good to know become one "Before you go" section.
+
+Open: places and the two postcards have no photo field of their own. The postcards borrow photos from journeys and destinations, and the place cards have an empty photo area until the fields exist.
+
+## Plan your trip is split: journey and form (owner decision, 17 December 2026)
+
+The chosen journey stands on the left and the enquiry form on the right, so the form is on the first screen. Before, the journey and "How it works" both came ahead of the form. "How it works" now follows the form, or stands beside it when no journey is chosen. From step 2 the left side shows the answers so far, each finished step with Edit. The form's questions and what it saves are unchanged.
+
+## Journey hero has a lead (owner decision, 18 December 2026)
+
+The journey's short description (admin) sits under the title in the hero, the same way the destination page shows its intro. It moves out of the Overview, so it is said once. This brings back the line under the journey title that was removed earlier.
+
+## Journey page: "Prefer to talk?" after the hero (owner decision, 18 December 2026)
+
+A pale yellow section right after the hero offers a conversation with a trip designer: three short promises with yellow ticks, the message people will send drawn as a WhatsApp bubble, and "Start this chat" on the brand yellow, like every main button (email when no WhatsApp number is set). Chosen from four designs and four variations of the chosen one (option B, with the yellow ticks of option A). The promises are draft copy; "small group" from the reference was left out because the website presents private trips only (fixed departures are still an open decision).
+
+## Journey page layout test (owner request, 18 December 2026; not decided)
+
+A copy of every journey page at /journeys/[slug]/v2, hidden from search (noindex, canonical to the real page) and linked nowhere, to compare a different layout: the Overview and Itinerary at full width; the Overview with the journey's paragraphs and "Why we've paced it this way" as a quote on the left and two photos (the first experience photos, with their names) on the right; Who it's for and the pacing points are removed, and Moments you'll remember is its own full-width section after the Overview (18 December 2026): a card per moment with a photo, then its title (semibold, smaller than a section title) and a line of description (no numbers), three to a row, moved along by "Next moment" or a swipe. Moments have no photo of their own in the admin yet, so the journey's photos stand in one each and the rest show a labelled "Photo to add" slot; the description is sample text for now, and the owner will add a photo and a line per moment to the database later (a database field, still to be approved); the trip card replaced by a bar at the foot of the screen (journey, price, Talk to us, Plan this trip) that appears after the hero and steps aside at the closing section. After the Overview, "at a glance" follows the owner's reference (18 December 2026): fact tiles (length, way to travel, stays, start, end, pace, best time, flexibility, region) beside a price card with Plan this trip and the business phone and hours, the same block as v3; the reference's "View dates and reserve your slot" and GST line are left out because the website presents private trips only and the price shown is the journey's own. The sections below the Itinerary are unchanged. The real journey page is unchanged until the owner chooses; the losing version is then removed.
+
+A third version, /journeys/[slug]/v3 (also hidden, 18 December 2026), follows the owner's reference wireframe section by section in NoRush type, colours and sizes: a hero with photos changed by arrows or dots (never on a timer), the talk strip, the Overview with two photos, "at a glance" facts beside the price card, highlights, the days as cards, included and not, before you go as cards with the visa rules, traveller stories, stays, getting around, photos, the enquiry form, our story, other journeys and questions. Parts with no content in the admin (stay photos, vehicles, the founder video, kilometres and hours per day) show labelled empty slots rather than invented content; departure dates are left out because the website presents private trips only, so the wireframe's "Save me a seat" is the existing enquiry form. Like the wireframe, the page sits on Mist and each section is a white box with rounded corners and a thin Cloud line (the plan section is pale yellow); facts inside the boxes are Mist tiles (owner's choice, 18 December 2026).
+
+## Journey page: moments as cards, the trip card hands over to a bar at the Itinerary (owner decision, 23 December 2026)
+
+The journey page keeps its current layout, with two changes taken from the v2 test. "Moments you'll remember" in the Overview becomes photo cards (a photo above each moment's title, two in view, "Next moment" or a swipe) instead of a numbered list. The trip card stays beside the Overview unchanged and stops where the Itinerary starts; from there the Itinerary and all later sections run full width, and v2's bar at the foot of the screen (journey, length and pace, price, Talk to us, Plan this trip) takes over until the closing section. Moments have no photo of their own in the admin yet, so the journey's photos stand in (experiences first, then the destination and hero), repeating when there are fewer photos than moments. A photo per moment needs a database field, still to be approved. The v2 and v3 test pages are not chosen, and were removed on 25 December 2026 before the push to production.
+
+## Journey page: a photo gallery after Experiences (owner decision, 23 December 2026)
+
+"Photos / from the journey" follows Experiences, with Photos in the section menu: one large photo with thumbnails under it (design D, chosen from four: a mosaic grid, a filmstrip row, taped postcards, and the large photo with thumbnails). It opens full screen and never moves on its own. No gallery field is added to the admin: it shows the journey's existing photos (the hero, the experiences' photos and the destination's) and is left out when there are fewer than three, so for now only Japan shows it.
+
+## Admin: duplicate a tour (owner request, 23 December 2026)
+
+A tour's edit page has a Duplicate button (for staff who can edit content). It makes a new tour with all of the original's content: text, itinerary, route, notes, questions, price, photos, experiences, stays and destination. The title gets "(copy)", the web address the first free one ending in -copy (then -copy-2 and so on), the next journey number, not featured, and no review date. The copy is always a draft, so it stays off the website until someone publishes it, and the admin opens it with a note to change the title and web address first. The rule lives in the domain (copyOfTour); the copy is created as a draft and then saved with the existing save_tour transaction, so no database change was needed. This is the admin copying a Tour; it is not the CRM's FIT Trip cloned from a Tour, which is still parked.
+
+## Itinerary day details (owner decisions, 23 December 2026)
+
+Each itinerary day can now have, besides its title, place and description: a subtitle, one photo from the media library, the distance and the travel time (short text, so "4–5 hrs" works), the altitude in metres (the website also shows feet), where the night is spent and the meals (Breakfast, Lunch, Dinner tick boxes, stored as B, L, D). All are optional. The stay is one text field that suggests the names in Accommodations as you type and also takes a new name; a new name is kept on that day only and is not added to Accommodations. On the journey page an open day shows the subtitle, the description, the facts and the photo; anything empty is left out.
+
+Database: migration 20261223100000_itinerary_day_details adds the columns to itinerary_days and replaces save_tour (same signature) to save them. Apply it to production with `supabase db push` before deploying the code that uses it (runbook §8). A day's photo counts as a use of that image in the media library.
+
+Also fixed in the admin: the first keystroke typed into a row field (itinerary days, qualities, seasons and other row lists) was lost, because marking the form as changed re-rendered it mid-keystroke; that mark is now made just after.
+
+## Departures: worked-out end date, group size and a bookings counter (owner requests, 25 December 2026)
+
+Amends ADR-014. A departure's end date is optional: left empty, it is the start date plus the tour's length minus one day, and the form shows the result as you type ("Ends on 12 Jul 2027 (9 days)"). A typed end date overrides it. A stored end date that matches the tour's length counts as worked out, so changing the start date moves it too.
+
+A departure now has a minimum group size (optional), a maximum group size (the former "Places", optional, up to 99) and a Booked count with − and + buttons. The count is kept by hand: online bookings do not exist yet (Phases 13–14 are parked), and when they arrive the count can be derived from them. The minimum cannot exceed the maximum, and bookings cannot exceed the maximum; the database checks both too. The Departures list shows "2 / 10 · 8 left" ("Full" at the maximum) and "Needs 3 more to run (min 5)" or "Minimum reached". The status (scheduled, closed, cancelled) is still set by hand; a full departure is not closed automatically. Departures stay non-public.
+
+Database: migration 20261225100000_departure_group_size adds min_group_size and booked_count to departures. Apply it to production with `supabase db push` before deploying the code that uses it (runbook §8).
+
+## Journeys page: a journey finder, and "Customise for your group" (owner decisions, 25 December 2026)
+
+The Journeys page becomes a place to choose a journey. Under the title, "How to find your journey" explains the page in four numbered points (DRAFT copy). Then a filter panel above the journey cards:
+
+- How you travel: Group departures (tours sold as FIXED_DEPARTURE) and Private journeys (tours sold as FIT). A tour sold both ways appears under both.
+- Length: Up to 6 days, 7–10, 11–14 and 15+ days.
+- Region: the destinations of the published journeys (shown only when there is more than one).
+- Type: a new list of seven types, set per tour in the admin (Basics, "Type of journey", any number): Culture & heritage, Nature & landscapes, Adventure & road trips, Wildlife, Food & local life, Wellness & slow stays, Family. Only types that a published journey uses are offered.
+
+Choices in one group widen the results (or); choices in different groups narrow them (and). The filters are kept in the address (for example ?travel=group&type=nature), so a filtered list can be shared. The result count is announced to screen readers; when nothing matches, the page offers Clear filters and Plan your own trip. Each card shows a pill for how it travels (Private journey, Group departure or Group or private). In the admin the selling modes now read "Private journey (FIT, any dates)" and "Group departure (fixed dates)".
+
+This ends the website's "private trips only" position (decision log, 18 December 2026, and open decision 11 in docs/05): group departures are now named in public. Departure dates, places left and booking are still not shown; departures stay non-public (ADR-014), and a group departure is enquired about like any journey.
+
+Every journey card, and the trip card on the journey page, has "Customise for your group". It opens Plan your trip with that journey chosen (/plan-your-trip?journey=…&customise=1), titled "Customise it / for your group.", and the first step asks "What would you like to change?" (optional, any of: Make it longer, Make it shorter, A slower pace, Upgrade the stays, Add or swap places, Just our own group). The enquiry is stored as a customisation, with the changes chosen. This is an enquiry, not a FIT Trip: cloning a Trip from the Tour stays in the parked CRM phases. Customisation enquiries have no admin view and no email alert yet; they are in the database only, like every enquiry today.
+
+Database: migration 20261225110000_journey_finder adds tours.tour_types, trip_requests.customise and trip_requests.customise_changes (each list checked against its allowed values), and replaces save_tour and submit_enquiry with the same signatures and grants. submit_enquiry stores customise only when the enquiry names a journey. Apply it to production with `supabase db push` before deploying the code that uses it (runbook §8). Until types are set in the admin, the Type filter is hidden.
+
+### Revised the same day: the reference layout (owner decision, 25 December 2026)
+
+The owner did not like the pill rows and asked for a panel like their reference (a filter card with type buttons, drop-down fields and range sliders). The page title section ("Fewer stops. More of each place.", with its breadcrumb and lead) is removed; "How to find your journey" opens the page, smaller, as its title. The filter card now has: How you travel (All journeys, Group departures, Private journeys), Search, Region, Travel month, Type, Pace, Price from (two-thumb slider) and Length (two-thumb slider, replacing the day ranges), with the count. Choices are one per field; every field narrows the list.
+
+- Pace stands in for the reference's Difficulty level: tours have a pace and no difficulty. A difficulty field would be a new database field, not approved.
+- Travel month is read from each journey's Best time text (domain: bestMonths). Months and ranges ("June – September", wrapping the year) are read directly; season names ("Spring · Autumn") through the primary destination's seasons; "Any" or "Year-round" means every month. A journey whose best time names no month or season is left out when a month is chosen, and only months some journey covers are offered. No database change.
+- Price from uses the tour's existing indicative price, compared in whole units of the currency most journeys use; a journey without a price drops out only once the price slider is narrowed.
+
+## Hotel collector agent and staff-only hotel research (owner decision, 25 December 2026)
+
+Claude Code has a project command, /hotel-collector. Its instructions, save script and hotel records live in agents/hotel-collector; SKILL.md is copied to .claude/skills/hotel-collector so that Claude Code offers the command. Given a hotel's name, it researches the hotel, writes a record file and saves it to the local database: a place to stay in Accommodations (name, location, description, destination) and a private research record (rooms, ratings, good and bad points, amenities, contacts, up to ten photo links with their usage rights, notes). Saving a hotel again refreshes the research only; what was edited in Accommodations is kept. The save script works through the local Supabase container and cannot reach production.
+
+The research is for staff. It shows read-only as "Hotel research" on the place to stay's page in the admin, to content editors only, and has no public access. The research copies of the photos are kept in private storage, because most photos still need the hotel's permission. Ratings are a dated snapshot and are not shown on the website. Nothing changes on the public website, and the Stay by stay section stays removed.
+
+Database: migration 20261225120000_accommodation_research adds the accommodation_research table (additive; deleting a place to stay deletes its research). Apply it to production with `supabase db push` before deploying the admin code that reads it (runbook §8).
+
+Photos are saved too (owner decision, the same day). After saving the hotel, the script downloads its photos (up to ten per run) to ~/Downloads/NoRush Hotels/<record id>/ on the owner's Mac and saves the same files with the hotel, so a place to stay can hold several pictures. Allowed sources: photos supplied by the owner or the hotel, Wikimedia Commons, and the hotel's own website; never booking sites, Google or Tripadvisor. They are for staff review until the hotel gives written permission. The admin shows them in "Hotel research" with caption, credit and usage rights, through signed URLs that expire after 30 minutes; a photo that was not saved shows as a link. Saving again adds no duplicates and removes nothing.
+
+Database: migration 20261225130000_accommodation_photos adds the accommodation_photos table and a private Storage bucket, "hotel-research" (JPEG, PNG, WebP or AVIF, 20 MB each), both readable by content editors only and written only by the save script (additive). Deleting a place to stay deletes its photo rows, but its files stay in the bucket. Apply it to production with `supabase db push` before deploying the admin code that reads it. The script saves to the local database only, so hotels and photos saved there do not appear in production.
+
+Pictures also go to the media library (owner decision, the same day). The agent downloads the photos, looks at each one and writes its alt text; the script then adds them to the local media library in Hotels / <hotel's short name>, creating the folder if needed, as WebP with the admin's own settings. The credit names the hotel, and for a free licence also the author and licence. Each picture is added once: saving the hotel again keeps alt text, credits and folders edited in the admin and does not bring back a deleted picture. No picture is attached to a tour, destination, page or the place to stay's own image. Files and details in the media library are publicly readable by link, so hotel pictures must not be copied to the production library before the hotel gives written permission.
+
+Database: migration 20261225140000_accommodation_photos_media adds media_id and media_added_at to accommodation_photos (additive). Apply it to production together with the two migrations above.
+
+Later the same day the owner found the filter card too big. "How you travel" now sits alone just above the results, and the page splits below it: the other filters in a column on the left (behind a "Filters" button on phones), the journeys on the right, two across.
+
+## Destination places: one photo each (owner request, 25 December 2026)
+
+- Each "Places worth time" row in the admin destination form (Places & journeys tab) has an optional photo, chosen from the media library like an itinerary day's photo.
+- Stored as `destination_places.media_id` (migration `20261225150000_destination_place_photos.sql`, which also replaces `save_destination`); deleting the photo from the library leaves the place without one.
+- The destination page's place cards show the photo; a place without one keeps the blank photo area.
+- The media library lists the use as "Destination (place name)".
+- The destination creator keeps a place photo chosen in the admin when it updates a destination, for a place of the same name.
+
+## Phone bottom bar: always in view, a little shorter (owner decision, 25 December 2026)
+
+- The phone bottom bar no longer slides away while scrolling; it stays in view.
+- Less space above the icons, so the bar is shorter (72px on an iPhone 13, before the home indicator).
+- Its height is shared as `--tab-bar-h`: the journey page's trip bar sits just above it, and the page's bottom space and the home hero's end text follow it.

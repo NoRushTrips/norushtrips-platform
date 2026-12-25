@@ -11,6 +11,7 @@ import {
 } from "@norush/database";
 import { availableActions } from "@norush/domain";
 import { Eyebrow, Heading, Text, buttonClasses } from "@norush/ui";
+import { DuplicateButton } from "@/components/DuplicateButton";
 import { PublishBar } from "@/components/PublishBar";
 import { StatusBadge } from "@/components/StatusBadge";
 import { today } from "@/lib/format";
@@ -18,10 +19,13 @@ import { getMediaLibrary } from "@/lib/media";
 import { requireStaff } from "@/lib/staff";
 import { staffDb } from "@/lib/supabase";
 import { DepartureTable } from "../../departures/DepartureTable";
-import { changeTourStatusAction } from "../actions";
+import { changeTourStatusAction, duplicateTourAction } from "../actions";
 import { TourForm } from "./TourForm";
 
-type PageProps = { params: Promise<{ id: string }>; searchParams: Promise<{ created?: string }> };
+type PageProps = {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ created?: string; duplicated?: string }>;
+};
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const tour = await getTourForEdit(await staffDb(), (await params).id);
@@ -31,7 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function EditTourPage({ params, searchParams }: PageProps) {
   const staff = await requireStaff();
   const { id } = await params;
-  const { created } = await searchParams;
+  const { created, duplicated } = await searchParams;
   const db = await staffDb();
   const [tour, destinations, library, experiences, accommodations] = await Promise.all([
     getTourForEdit(db, id),
@@ -85,7 +89,12 @@ export default async function EditTourPage({ params, searchParams }: PageProps) 
               </Text>
             </div>
           </div>
-          <PublishBar run={changeTourStatusAction.bind(null, tour.id)} actions={actions} />
+          <div className="flex flex-wrap items-start gap-3">
+            <PublishBar run={changeTourStatusAction.bind(null, tour.id)} actions={actions} />
+            {canEdit && (
+              <DuplicateButton run={duplicateTourAction.bind(null, tour.id)} label="Duplicate" />
+            )}
+          </div>
         </div>
         {created && (
           <p
@@ -93,6 +102,15 @@ export default async function EditTourPage({ params, searchParams }: PageProps) 
             className="rounded-input border border-cloud bg-white px-4 py-3 text-small"
           >
             Draft created. Add the content below, then submit it for review or publish it.
+          </p>
+        )}
+        {duplicated && (
+          <p
+            role="status"
+            className="rounded-input border border-cloud bg-white px-4 py-3 text-small"
+          >
+            Copy created as a draft, with everything from the original. It stays off the website
+            until you publish it. Change the title and web address before you do.
           </p>
         )}
       </div>
